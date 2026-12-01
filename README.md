@@ -117,3 +117,5 @@ Server nạp pipeline một lần khi khởi động. Giao diện lấy mã đ�
 ```powershell
 python -m essay_scoring predict --essay-set 1 --run-dir outputs/set-1/ridge-v2 --essay-file path/to/essay.txt
 ```
+
+Kết quả đối chiếu giao diện với CLI và hai bài mẫu để chạy lại có trong [kiểm thử T10](docs/acceptance/t10/README.md).
