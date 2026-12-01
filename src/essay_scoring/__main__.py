@@ -209,8 +209,9 @@ def finalize(args: argparse.Namespace) -> None:
 
 def _predict(run_dir: Path, run: dict, texts: list[str]) -> list[float]:
     if run["model"] == "ridge":
-        with (run_dir / "model.pkl").open("rb") as file:
-            model = pickle.load(file)
+        from essay_scoring.models.ridge import load_ridge
+
+        model = load_ridge(run_dir / "model.pkl")
         return model.predict(texts).tolist()
     from essay_scoring.models.han import predict_han
 
@@ -252,16 +253,21 @@ def predict(args: argparse.Namespace) -> None:
     run = _read_run(args.run_dir)
     if args.essay_set != run["essay_set"]:
         raise ValueError("Input essay set does not match the trained run.")
+    predicted, = _predict(args.run_dir, run, [text])
+    print(json.dumps(prediction_result(run, predicted), indent=2))
+
+
+def prediction_result(run: dict, predicted: float) -> dict:
+    """Use the same rubric clipping and response fields for the CLI and demo."""
     bounds = SCORE_RANGES[run["essay_set"]]
-    clipped = clip_scores(_predict(args.run_dir, run, [text]), bounds)
-    result = {
+    clipped = clip_scores([predicted], bounds)
+    return {
         "essay_set": run["essay_set"],
         "model": run["model"],
         "predicted_score": float(clipped[0]),
         "rounded_score": int(round_scores(clipped)[0]),
         "score_range": {"min": bounds[0], "max": bounds[1]},
     }
-    print(json.dumps(result, indent=2))
 
 
 def _positive_int(value: str) -> int:

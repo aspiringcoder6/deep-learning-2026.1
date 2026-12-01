@@ -1,6 +1,6 @@
 # ASAP-AES · chấm điểm bài luận
 
-Repo này đọc bài luận có nhãn của ASAP-AES, cố định train/validation/test cho từng mã đề, và cung cấp metric QWK/MSE, mô hình Ridge/HAN cùng giao diện mẫu chạy local. Đề đang khảo sát là **essay_set 1**. Giao diện hiện chỉ cho **điểm giả lập**; chưa kết nối mô hình.
+Repo này đọc bài luận có nhãn của ASAP-AES, cố định train/validation/test cho từng mã đề, và cung cấp metric QWK/MSE, mô hình Ridge/HAN cùng demo chấm điểm chạy local. Đề đang khảo sát là **essay_set 1**. Demo nạp pipeline TF-IDF + Ridge đã huấn luyện để chấm bài luận.
 
 ## Cấu trúc
 
@@ -12,7 +12,8 @@ Repo này đọc bài luận có nhãn của ASAP-AES, cố định train/valida
 | `data/splits/set-1-v1.json` | Manifest cố định theo `essay_id`, seed 42 |
 | `data/analysis/set-1-summary.json` | Thống kê đề 1 |
 | `outputs/asap-aes/experiments.xlsx` | Tab **Thí nghiệm**, lý do chọn đề và phân phối điểm |
-| `demo/index.html` | Demo local, điểm giả lập có nhãn |
+| `demo/index.html` | Giao diện nhập bài luận và hiển thị điểm Ridge |
+| `src/essay_scoring/demo.py` | Server local nạp checkpoint và phục vụ giao diện |
 
 ## Cài môi trường
 
@@ -27,7 +28,7 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-Lệnh `prepare`, metric và demo HTML chỉ cần thư viện chuẩn Python. Huấn luyện Ridge/HAN cần các gói trong `pyproject.toml`. Xem [hướng dẫn cài PyTorch](https://pytorch.org/get-started/locally/) nếu dùng GPU.
+Lệnh `prepare` và metric chỉ cần thư viện chuẩn Python. Huấn luyện Ridge/HAN và chạy demo cần các gói trong `pyproject.toml`. Xem [hướng dẫn cài PyTorch](https://pytorch.org/get-started/locally/) nếu dùng GPU.
 
 ## Dữ liệu có nhãn
 
@@ -101,8 +102,18 @@ Metric validation của v2 được tính lại từ checkpoint đã nạp. Ki�
 
 ## Demo local
 
+Tải và giải nén checkpoint theo mục **Checkpoint đề 1**, rồi chạy lệnh sau tại thư mục repo trong môi trường đã cài đặt:
+
 ```powershell
-python -m http.server 8000 --directory demo
+python -m essay_scoring.demo --run-dir outputs/set-1/ridge-v2
 ```
 
-Mở `http://localhost:8000`. Giao diện có mã đề, ô đề bài, ô dán bài luận, nút chấm và vùng kết quả. Điểm giả lập là giá trị cố định theo thang điểm, không phản ánh chất lượng bài; nội dung đề bài trong demo chỉ để hiển thị.
+Mở `http://127.0.0.1:8000`, dán bài luận tiếng Anh của đề 1 rồi bấm **Chấm điểm**. Giao diện hiển thị tên model/run, mã đề, điểm làm tròn theo thang 2–12 và điểm dự đoán liên tục. Ô đề bài có thể dùng để tham khảo khi đọc bài luận. Bài luận trống hoặc chỉ có khoảng trắng sẽ hiện thông báo yêu cầu nhập nội dung.
+
+Server nạp pipeline một lần khi khởi động. Giao diện lấy mã đề và thang điểm từ checkpoint đang dùng qua `GET /api/model`; `POST /api/predict` nhận `essay_set`, `essay` và trả cùng định dạng với lệnh `predict`. Dùng `--run-dir` để chọn run Ridge khác, hoặc `--port 8001` nếu cần đổi cổng.
+
+Để đối chiếu điểm, lưu đúng nội dung đã dán thành file UTF-8 và chạy:
+
+```powershell
+python -m essay_scoring predict --essay-set 1 --run-dir outputs/set-1/ridge-v2 --essay-file path/to/essay.txt
+```
