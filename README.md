@@ -102,10 +102,18 @@ Metric validation của v2 được tính lại từ checkpoint đã nạp. Ki�
 
 ## Demo local
 
-Tải và giải nén checkpoint theo mục **Checkpoint đề 1**, rồi chạy lệnh sau tại thư mục repo trong môi trường đã cài đặt:
+Demo dùng baseline Ridge, nên có thể cài môi trường riêng mà không cần PyTorch. Với Python 3.12 có `pip`, chạy tại thư mục repo:
 
 ```powershell
-python -m essay_scoring.demo --run-dir outputs/set-1/ridge-v2
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
+.\.venv\Scripts\python.exe -m pip install --no-deps -e .
+```
+
+Nếu môi trường `.venv` đã có thì bỏ qua lệnh tạo. Tải và giải nén checkpoint theo mục **Checkpoint đề 1**; có thể bỏ qua bước cài `requirements-cpu.txt` khi chỉ chạy demo Ridge. Sau đó chạy:
+
+```powershell
+.\.venv\Scripts\python.exe -m essay_scoring.demo --run-dir outputs/set-1/ridge-v2
 ```
 
 Mở `http://127.0.0.1:8000`, dán bài luận tiếng Anh của đề 1 rồi bấm **Chấm điểm**. Giao diện hiển thị tên model/run, mã đề, điểm làm tròn theo thang 2–12 và điểm dự đoán liên tục. Ô đề bài có thể dùng để tham khảo khi đọc bài luận. Bài luận trống hoặc chỉ có khoảng trắng sẽ hiện thông báo yêu cầu nhập nội dung.
@@ -115,5 +123,17 @@ Server nạp pipeline một lần khi khởi động. Giao diện lấy mã đ�
 Để đối chiếu điểm, lưu đúng nội dung đã dán thành file UTF-8 và chạy:
 
 ```powershell
-python -m essay_scoring predict --essay-set 1 --run-dir outputs/set-1/ridge-v2 --essay-file path/to/essay.txt
+.\.venv\Scripts\python.exe -m essay_scoring predict --essay-set 1 --run-dir outputs/set-1/ridge-v2 --essay-file path/to/essay.txt
 ```
+
+Bài tự soạn để thử giao diện có tại `demo/examples/essay-set-1.txt`. Có thể đối chiếu bằng:
+
+```powershell
+.\.venv\Scripts\python.exe -m essay_scoring predict --essay-set 1 --run-dir outputs/set-1/ridge-v2 --essay-file demo/examples/essay-set-1.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_demo.py -v
+.\.venv\Scripts\python.exe scripts/check_baseline_demo.py
+```
+
+Lệnh cuối chạy checkpoint thật qua HTTP, đối chiếu hai bài mẫu với CLI, kiểm tra bài trống/sai mã đề, rồi tính lại metric trên 178 bài validation. Kết quả ghi vào `reports/baseline-demo.json`; tập test vẫn giữ riêng. Lệnh này cần file dữ liệu gốc đã tải.
+
+Mở demo bằng server trên; mở trực tiếp file HTML hoặc dùng `python -m http.server` sẽ không có API chấm điểm.

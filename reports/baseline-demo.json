@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-12-10T14:37:31.616523+00:00",
+  "model": {
+    "model": "ridge",
+    "name": "TF-IDF + Ridge",
+    "run": "ridge-v2",
+    "essay_set": 1,
+    "score_range": {
+      "min": 2,
+      "max": 12
+    }
+  },
+  "checkpoint_sha256": "4a9bfdd31a1143b6706713fb4711ad6f0f8bd6cb0602e05986edfd952b918c98",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "http_page_and_metadata": "PASS",
+  "samples": [
+    {
+      "essay_file": "demo\\examples\\essay-set-1.txt",
+      "word_count": 135,
+      "response": {
+        "essay_set": 1,
+        "model": "ridge",
+        "predicted_score": 7.870478947286163,
+        "rounded_score": 8,
+        "score_range": {
+          "min": 2,
+          "max": 12
+        }
+      },
+      "matches_cli": true
+    },
+    {
+      "essay_file": "demo\\examples\\short-essay-set-1.txt",
+      "word_count": 7,
+      "response": {
+        "essay_set": 1,
+        "model": "ridge",
+        "predicted_score": 5.758680015091826,
+        "rounded_score": 6,
+        "score_range": {
+          "min": 2,
+          "max": 12
+        }
+      },
+      "matches_cli": true
+    }
+  ],
+  "input_errors": [
+    {
+      "case": "blank essay",
+      "status": 400,
+      "response": {
+        "error": "Vui lòng nhập nội dung bài luận."
+      }
+    },
+    {
+      "case": "wrong essay set",
+      "status": 400,
+      "response": {
+        "error": "Mô hình đang nạp chỉ chấm đề 1."
+      }
+    }
+  ],
+  "validation_samples_scored_via_http": 178,
+  "validation_metrics": {
+    "qwk": 0.7228346456692913,
+    "mse": 0.9522258391747441
+  },
+  "matches_published_validation_metrics": true,
+  "test_content_and_labels_loaded": false,
+  "scope": "Real-checkpoint HTTP API and CLI; this script does not automate the browser."
+}
