@@ -1,0 +1,12 @@
+{
+  "relative_nmse_improvement": 0.0,
+  "qwk_delta": 0.0,
+  "preliminary_accuracy_pass": false,
+  "paired_bootstrap_nmse_delta_95pct": [
+    0.0,
+    0.0
+  ],
+  "bootstrap_resamples": 1000,
+  "bootstrap_seed": 42,
+  "robustness_gate": "pending expanded suite; selection uncertainty not included"
+}

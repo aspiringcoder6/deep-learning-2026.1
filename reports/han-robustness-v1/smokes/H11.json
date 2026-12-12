@@ -1,0 +1,7 @@
+{
+  "finite_loss_and_gradients": true,
+  "padding_masks": true,
+  "reload_equivalent": true,
+  "toy_backward_seconds": 0.011458290999144083,
+  "peak_process_rss_bytes": 319062016
+}

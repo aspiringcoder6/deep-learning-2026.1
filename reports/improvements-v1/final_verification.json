@@ -1,0 +1,13 @@
+{
+  "protected_hashes_unchanged": 96,
+  "experiment_metrics_recomputed": 22,
+  "unique_robustness_inputs": 1344,
+  "originals_per_set": 12,
+  "length_matching_verified": true,
+  "source_only_folds_verified": [
+    3,
+    8
+  ],
+  "focused_tests_passed": 8,
+  "test_inference": false
+}

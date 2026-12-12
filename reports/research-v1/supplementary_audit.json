@@ -1,0 +1,70 @@
+{
+  "1": {
+    "scope": "train+validation only",
+    "literal_duplicate_excess": 0,
+    "canonical_duplicate_excess_after_cleaning": 0,
+    "essays_with_C1_controls": 77,
+    "tokenization_changed_by_diagnostic_C1_mapping": 68,
+    "raw_conflicting_duplicate_ids_from_manifest": []
+  },
+  "2": {
+    "scope": "train+validation only",
+    "literal_duplicate_excess": 0,
+    "canonical_duplicate_excess_after_cleaning": 0,
+    "essays_with_C1_controls": 0,
+    "tokenization_changed_by_diagnostic_C1_mapping": 0,
+    "raw_conflicting_duplicate_ids_from_manifest": []
+  },
+  "3": {
+    "scope": "train+validation only",
+    "literal_duplicate_excess": 0,
+    "canonical_duplicate_excess_after_cleaning": 0,
+    "essays_with_C1_controls": 1108,
+    "tokenization_changed_by_diagnostic_C1_mapping": 688,
+    "raw_conflicting_duplicate_ids_from_manifest": [
+      7549
+    ]
+  },
+  "4": {
+    "scope": "train+validation only",
+    "literal_duplicate_excess": 0,
+    "canonical_duplicate_excess_after_cleaning": 0,
+    "essays_with_C1_controls": 883,
+    "tokenization_changed_by_diagnostic_C1_mapping": 542,
+    "raw_conflicting_duplicate_ids_from_manifest": [
+      10468
+    ]
+  },
+  "5": {
+    "scope": "train+validation only",
+    "literal_duplicate_excess": 0,
+    "canonical_duplicate_excess_after_cleaning": 0,
+    "essays_with_C1_controls": 20,
+    "tokenization_changed_by_diagnostic_C1_mapping": 0,
+    "raw_conflicting_duplicate_ids_from_manifest": []
+  },
+  "6": {
+    "scope": "train+validation only",
+    "literal_duplicate_excess": 0,
+    "canonical_duplicate_excess_after_cleaning": 0,
+    "essays_with_C1_controls": 1,
+    "tokenization_changed_by_diagnostic_C1_mapping": 0,
+    "raw_conflicting_duplicate_ids_from_manifest": []
+  },
+  "7": {
+    "scope": "train+validation only",
+    "literal_duplicate_excess": 0,
+    "canonical_duplicate_excess_after_cleaning": 0,
+    "essays_with_C1_controls": 931,
+    "tokenization_changed_by_diagnostic_C1_mapping": 817,
+    "raw_conflicting_duplicate_ids_from_manifest": []
+  },
+  "8": {
+    "scope": "train+validation only",
+    "literal_duplicate_excess": 0,
+    "canonical_duplicate_excess_after_cleaning": 0,
+    "essays_with_C1_controls": 0,
+    "tokenization_changed_by_diagnostic_C1_mapping": 0,
+    "raw_conflicting_duplicate_ids_from_manifest": []
+  }
+}

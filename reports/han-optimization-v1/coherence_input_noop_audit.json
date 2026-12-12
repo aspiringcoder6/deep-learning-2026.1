@@ -1,0 +1,42 @@
+[
+  {
+    "essay_set": 1,
+    "variants": 1427,
+    "same_encoded_tokens_after_truncation": 0
+  },
+  {
+    "essay_set": 2,
+    "variants": 1440,
+    "same_encoded_tokens_after_truncation": 0
+  },
+  {
+    "essay_set": 3,
+    "variants": 1380,
+    "same_encoded_tokens_after_truncation": 0
+  },
+  {
+    "essay_set": 4,
+    "variants": 1416,
+    "same_encoded_tokens_after_truncation": 0
+  },
+  {
+    "essay_set": 5,
+    "variants": 1445,
+    "same_encoded_tokens_after_truncation": 0
+  },
+  {
+    "essay_set": 6,
+    "variants": 1440,
+    "same_encoded_tokens_after_truncation": 0
+  },
+  {
+    "essay_set": 7,
+    "variants": 1257,
+    "same_encoded_tokens_after_truncation": 0
+  },
+  {
+    "essay_set": 8,
+    "variants": 579,
+    "same_encoded_tokens_after_truncation": 4
+  }
+]

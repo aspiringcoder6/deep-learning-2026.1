@@ -28,3 +28,16 @@ test_set.*
 *.joblib
 .env
 kaggle.json
+
+# Local delivery archives and full-text experiment inputs
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+robustness_inputs.json
+held_aside_inputs.json
+finalist_robustness_inputs.json
+vocabularies.json
+protected_before.json
+**/drafts/
+*.log

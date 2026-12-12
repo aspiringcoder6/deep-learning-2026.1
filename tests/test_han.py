@@ -1,4 +1,5 @@
 import tempfile
+from unittest.mock import patch
 import unittest
 from pathlib import Path
 
@@ -49,6 +50,32 @@ class HANTrainingTest(unittest.TestCase):
                 legacy.pop(key)
             torch.save(legacy, path)
             self.assertEqual(before, predict_han(path, texts, (2, 12)))
+
+
+class HANInferenceTest(unittest.TestCase):
+    def test_reusable_cpu_predictor_matches_original_helpers_and_loads_once(self):
+        import essay_scoring.models.han as han
+        torch.manual_seed(42)
+        original = HANRegressor(5).eval()
+        checkpoint = {'weights': original.state_dict(), 'vocabulary': {'a': 2, 'short': 3, 'essay': 4},
+                      'max_sentences': 48, 'max_words': 64, 'score_bounds': [2, 12]}
+        texts = ['A short essay.', 'Another sentence. A short essay.']
+        reference = han._predict(original, han._prediction_loader(texts, checkpoint['vocabulary'], 48, 64, 16), torch.device('cpu'), (2, 12))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'model.pt'
+            torch.save(checkpoint, path)
+            with patch.object(torch, 'load', wraps=torch.load) as load, \
+                    patch.object(han, 'HANRegressor', wraps=HANRegressor) as initialize:
+                predictor = han.HANPredictor.from_path(path, (2, 12), device='cpu')
+                self.assertEqual(predictor.predict(texts), reference)
+                self.assertEqual(predictor.predict(texts), reference)
+                self.assertFalse(predictor.model.training)
+                self.assertTrue(all(p.grad is None for p in predictor.model.parameters()))
+                self.assertEqual(load.call_count, 1)
+                self.assertEqual(initialize.call_count, 1)
+            with patch.object(han, 'training_device', return_value=torch.device('cpu')):
+                self.assertEqual(predict_checkpoint(checkpoint, texts, (2, 12)), reference)
+                self.assertEqual(predict_han(path, texts, (2, 12)), reference)
 
 
 if __name__ == "__main__":

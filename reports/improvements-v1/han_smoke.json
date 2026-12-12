@@ -1,0 +1,19 @@
+{
+  "max_chunks": 96,
+  "batch_size": 16,
+  "longest_train_essays": true,
+  "batch_seconds": [
+    0.07803258300009475,
+    0.052455834000284085,
+    0.04512729200087051
+  ],
+  "finite_forward_backward": true,
+  "memory": {
+    "process_peak_rss_bytes": 646479872,
+    "scope": "process lifetime high-water RSS, includes previous fits/inference, not model-exclusive or GPU memory"
+  },
+  "device": "cpu",
+  "threads": 2,
+  "budget_policy": "Proceed if measured longest-batch median <= 2s; at most 20 epochs per run, no grids",
+  "practical": true
+}

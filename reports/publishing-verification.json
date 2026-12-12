@@ -1,0 +1,16 @@
+{
+  "clean_snapshot_tests": {
+    "run": 73,
+    "passed": 71,
+    "skipped": 2,
+    "reason_for_skips": "Packaged-model HTTP tests require excluded local checkpoints"
+  },
+  "robustness_inputs_regenerated_identically": 1344,
+  "train_vocabularies_regenerated_identically": 8,
+  "raw_text_probes_published": false,
+  "checkpoints_published": false,
+  "zip_archives_published": false,
+  "weights_and_data_required_for_application": true,
+  "test_inference": false,
+  "report": "report.md"
+}

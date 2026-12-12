@@ -1,0 +1,110 @@
+{
+  "selection_seed": 42,
+  "held_sample_seed": 20261214,
+  "held_overlap": [
+    {
+      "essay_set": 1,
+      "overlap_ids": [
+        339,
+        496
+      ],
+      "new_sample_n": 12
+    },
+    {
+      "essay_set": 2,
+      "overlap_ids": [
+        3353,
+        4546,
+        4570
+      ],
+      "new_sample_n": 12
+    },
+    {
+      "essay_set": 3,
+      "overlap_ids": [
+        6549,
+        7431,
+        7611
+      ],
+      "new_sample_n": 12
+    },
+    {
+      "essay_set": 4,
+      "overlap_ids": [
+        9466,
+        9641,
+        10147
+      ],
+      "new_sample_n": 12
+    },
+    {
+      "essay_set": 5,
+      "overlap_ids": [
+        12216,
+        12317,
+        12823,
+        13350
+      ],
+      "new_sample_n": 12
+    },
+    {
+      "essay_set": 6,
+      "overlap_ids": [
+        16476
+      ],
+      "new_sample_n": 12
+    },
+    {
+      "essay_set": 7,
+      "overlap_ids": [
+        18219,
+        18498,
+        18941,
+        19052,
+        19500
+      ],
+      "new_sample_n": 12
+    },
+    {
+      "essay_set": 8,
+      "overlap_ids": [
+        20728,
+        20857,
+        21633
+      ],
+      "new_sample_n": 12
+    }
+  ],
+  "near_identical_pair_rule": "relative word-count difference <= 0.01; other disjoint groups split by length sign",
+  "conflict_metric": "all strictly shorter higher-score essays, including near-identical cases",
+  "screening": {
+    "max_relative_nmse_degradation": 0.02,
+    "max_qwk_degradation": 0.01,
+    "max_pairwise_degradation": 0.01,
+    "require_repetition_inflation_reduction": true,
+    "require_conflict_accuracy_improvement": true,
+    "require_gibberish_absolute_score_reduction": true,
+    "max_offtopic_score_degradation": 0.02
+  },
+  "five_epoch_protocol": true,
+  "test_inference": false,
+  "architecture": "unchanged H06 GloVe100 trainable",
+  "H11": {
+    "epsilon": 0.02,
+    "lambda_rep": 0.1,
+    "max_additional_essays_per_update": 4
+  },
+  "H12a": {
+    "training_token_dropout": 0.01
+  },
+  "H12b": {
+    "training_token_dropout": 0.03
+  },
+  "H13": {
+    "margin": 0.1,
+    "lambda_rank": 0.1,
+    "max_additional_pairs_per_update": 4
+  },
+  "held_aside_for_selection": false,
+  "preliminary_selection_uses_existing_suite_only": true
+}

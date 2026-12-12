@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "unit_integration_tests_passed": 42,
+  "http_models": 16,
+  "live_url": "http://127.0.0.1:8000",
+  "default_root": "outputs/application/selected-v1",
+  "default_han_seed": 43,
+  "han_embedding_dim": 100,
+  "ridge_policy": "accuracy",
+  "test_inference": false,
+  "source_checkpoints_preserved": true,
+  "package_validation": {
+    "han": {
+      "validation_qwk": 0.744668310003713,
+      "validation_nmse": 0.01620842549675064
+    },
+    "ridge": {
+      "validation_qwk": 0.6921920145597577,
+      "validation_nmse": 0.018278942449411074
+    }
+  },
+  "frontend_changed": false
+}

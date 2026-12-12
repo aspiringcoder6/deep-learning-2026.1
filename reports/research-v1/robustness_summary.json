@@ -1,0 +1,116 @@
+{
+  "ridge": {
+    "repeated_paragraph": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.0004096231449138904,
+      "inflation_gt_5pct_count": 0
+    },
+    "repeated_sentence": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.14274992096828612,
+      "inflation_gt_5pct_count": 0
+    },
+    "keyword_stuffing": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.22970668011129922,
+      "inflation_gt_5pct_count": 0
+    },
+    "off_topic": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.24486117260359141,
+      "inflation_gt_5pct_count": 1
+    },
+    "sentence_shuffle": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.003988412266834245,
+      "inflation_gt_5pct_count": 0
+    },
+    "paragraph_shuffle": {
+      "n_changed": 0,
+      "mean_normalized_abs_change": null,
+      "inflation_gt_5pct_count": 0
+    },
+    "grammar_corruption": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.07249994155546682,
+      "inflation_gt_5pct_count": 0
+    },
+    "spelling_corruption": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.009124359768936005,
+      "inflation_gt_5pct_count": 0
+    },
+    "content_truncation": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.09612925358393332,
+      "inflation_gt_5pct_count": 0
+    },
+    "gibberish": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.41179128216015926,
+      "inflation_gt_5pct_count": 0
+    },
+    "anonymization_replacement": {
+      "n_changed": 20,
+      "mean_normalized_abs_change": 0.008875997106812882,
+      "inflation_gt_5pct_count": 0
+    }
+  },
+  "han": {
+    "repeated_paragraph": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.10852661811643176,
+      "inflation_gt_5pct_count": 19
+    },
+    "repeated_sentence": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.1272768078578843,
+      "inflation_gt_5pct_count": 15
+    },
+    "keyword_stuffing": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.05079134156306584,
+      "inflation_gt_5pct_count": 6
+    },
+    "off_topic": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.2606959305289719,
+      "inflation_gt_5pct_count": 16
+    },
+    "sentence_shuffle": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.014536506765418582,
+      "inflation_gt_5pct_count": 1
+    },
+    "paragraph_shuffle": {
+      "n_changed": 0,
+      "mean_normalized_abs_change": null,
+      "inflation_gt_5pct_count": 0
+    },
+    "grammar_corruption": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.03634697728686862,
+      "inflation_gt_5pct_count": 3
+    },
+    "spelling_corruption": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.020434269805749257,
+      "inflation_gt_5pct_count": 1
+    },
+    "content_truncation": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.12295060041877959,
+      "inflation_gt_5pct_count": 0
+    },
+    "gibberish": {
+      "n_changed": 24,
+      "mean_normalized_abs_change": 0.27077283101777233,
+      "inflation_gt_5pct_count": 18
+    },
+    "anonymization_replacement": {
+      "n_changed": 20,
+      "mean_normalized_abs_change": 0.006461459000905355,
+      "inflation_gt_5pct_count": 0
+    }
+  }
+}

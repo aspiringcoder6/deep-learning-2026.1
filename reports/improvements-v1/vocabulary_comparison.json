@@ -1,0 +1,9 @@
+{
+  "train48_size": 11039,
+  "train96_size": 11211,
+  "new_tokens": 172,
+  "same_mapping": false,
+  "changed_existing_ids": 10914,
+  "comparison_vocabulary": "fixed train48 for both E2a and E2b",
+  "sha256": "029d5962b053ccdea6d579bcc4f87cb3f903edb6ad953784c39c2788e53a5c12"
+}

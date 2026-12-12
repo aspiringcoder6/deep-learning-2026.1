@@ -1,0 +1,31 @@
+{
+  "essay_set": 5,
+  "dataset_sha256": "cf04127eaff3224ce4aab64654e62e5738d3d672c61bb998546dd1674c60d312",
+  "source_rows": 1805,
+  "clean_rows": 1805,
+  "statistics_scope": "train only; test labels excluded",
+  "score_range": {
+    "min": 0,
+    "max": 4
+  },
+  "observed_scores": {
+    "0": 22,
+    "1": 235,
+    "2": 515,
+    "3": 461,
+    "4": 212
+  },
+  "word_count": {
+    "min": 4,
+    "median": 120,
+    "mean": 122.65,
+    "p90": 198,
+    "max": 412
+  },
+  "split_counts": {
+    "train": 1445,
+    "validation": 180,
+    "test": 180
+  },
+  "duplicate_text_across_splits": 0
+}

@@ -1,0 +1,229 @@
+{
+  "target": "domain1_score",
+  "split": {
+    "manifest": "data/splits/set-{1..8}-v1.json",
+    "seed": 42,
+    "unchanged": true
+  },
+  "common_han": {
+    "max_chunks": 48,
+    "max_words": 64,
+    "hidden_size_per_direction": 32,
+    "dropout": 0.2,
+    "batch_size": 16,
+    "epochs": 5,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "loss": "normalized MSE",
+    "selection": "minimum validation NMSE; QWK secondary",
+    "device": "cpu",
+    "threads": 2
+  },
+  "ridge": {
+    "E0": {
+      "sets": [
+        3
+      ],
+      "alpha": 1,
+      "views": [
+        "original",
+        "mixed-utf8-cp1252-punctuation-v1"
+      ],
+      "fits": 2
+    },
+    "E1a": {
+      "sets": [
+        2,
+        3
+      ],
+      "alpha": [
+        0.1,
+        1,
+        10
+      ],
+      "word_ngrams": [
+        1,
+        2
+      ],
+      "word_features": 30000,
+      "fits": 6
+    },
+    "E1b": {
+      "sets": [
+        2,
+        3
+      ],
+      "alpha_by_set": {
+        "2": 0.1,
+        "3": 1
+      },
+      "word_ngrams": [
+        1,
+        2
+      ],
+      "char_analyzer": "char_wb",
+      "char_ngrams": [
+        3,
+        5
+      ],
+      "word_features": 30000,
+      "char_features": 30000,
+      "fits": 2
+    },
+    "E1c": {
+      "sets": [
+        1,
+        3,
+        5
+      ],
+      "alpha": 1,
+      "variants": [
+        "raw-word-count",
+        "word-tfidf",
+        "word-tfidf-plus-standardized-word-count"
+      ],
+      "scaler_fit": "train only",
+      "fits": 9
+    }
+  },
+  "E2": {
+    "sets": [
+      8
+    ],
+    "seed": 42,
+    "variants": {
+      "control": {
+        "max_chunks": 48,
+        "epochs": 5
+      },
+      "E2a": {
+        "max_chunks": 96,
+        "epochs": 5,
+        "vocabulary": "fixed train48"
+      },
+      "E2b": {
+        "max_chunks": 48,
+        "max_epochs": 20,
+        "patience": 3,
+        "min_delta_normalized_mse": 0.0001
+      }
+    },
+    "fits": 3
+  },
+  "han_ablation": {
+    "sets": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "screen_seed": 42,
+    "repeated_models": [
+      "H00",
+      "H06"
+    ],
+    "repeat_seeds": [
+      43,
+      44
+    ],
+    "main_runs": 112,
+    "preserved_pilots": 1,
+    "variants": {
+      "H00": "Random64; word and sentence attention",
+      "H01": "Random64; masked word mean, sentence attention",
+      "H02": "Random64; word attention, masked sentence mean",
+      "H03": "Random64; masked mean at both levels",
+      "H04": "Random100; both attention",
+      "H05": "GloVe100 frozen; both attention",
+      "H06": "GloVe100 fine-tuned; both attention",
+      "H07": {
+        "backbone": "H00",
+        "rank_margin": 0.1,
+        "rank_weight": 0.1,
+        "max_extra_pairs_per_update": 4
+      },
+      "H08": {
+        "backbone": "H00",
+        "sentence_mha_layers": 1,
+        "heads": 4,
+        "residual": true,
+        "layer_norm": true
+      },
+      "H09": {
+        "backbone": "H00",
+        "aux_weight": 0.1,
+        "perturbations": [
+          "sentence-shuffle",
+          "same-prompt-sentence-replacement"
+        ],
+        "exclude_visible_noops": true
+      },
+      "H10": "not run; insufficient independently successful components"
+    }
+  },
+  "h06_robustness": {
+    "sets": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "backbone": "H06",
+    "seeds": [
+      42
+    ],
+    "runs": 32,
+    "variants": {
+      "H11": {
+        "rep_epsilon": 0.02,
+        "rep_weight": 0.1,
+        "max_extra_essays_per_update": 4,
+        "teacher": "original prediction detached"
+      },
+      "H12a": {
+        "training_token_dropout": 0.01,
+        "eligible": "token IDs >=2; preserve PAD and UNK"
+      },
+      "H12b": {
+        "training_token_dropout": 0.03,
+        "eligible": "token IDs >=2; preserve PAD and UNK"
+      },
+      "H13": {
+        "rank_margin": 0.1,
+        "rank_weight": 0.1,
+        "max_extra_pairs_per_update": 4,
+        "pairs": "reuse frozen training pairs"
+      },
+      "H14": "not run; no shortlisted variants"
+    }
+  },
+  "pair_rules": {
+    "relative_length_difference_max": 0.1,
+    "normalized_score_difference_min": 0.2,
+    "max_pool_essay_reuse": 2,
+    "validation_near_identical_max": 0.01,
+    "conflict": "higher-scoring essay strictly shorter"
+  },
+  "selection_and_evaluation": {
+    "test_inference": false,
+    "QWK": "clipped, half-up rounded predictions",
+    "NMSE": "clipped continuous MSE / rubric_width**2",
+    "bootstrap": "paired essay resampling; pair weights use shared vertex multiplicities",
+    "macro": "unweighted mean over 8 prompts"
+  },
+  "artifacts": {
+    "ridge_per_run": "reports/improvements-v1/ridge/set-*/*/run.json",
+    "han_per_run": "reports/han-optimization-v1/experiment_configs/*.json",
+    "robustness_per_run": "reports/han-robustness-v1/experiment_configs/*.json",
+    "application": "configs/application-selected-v1.json"
+  }
+}

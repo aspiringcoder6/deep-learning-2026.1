@@ -1,0 +1,9 @@
+{
+  "experiment": "H07",
+  "padding_invariant": true,
+  "reload_equivalent": true,
+  "finite_forward_backward": true,
+  "representative_batch_seconds": 0.11090854200119793,
+  "process_peak_rss_bytes": 564674560,
+  "cost_scope": "forward/backward on 16 longest train set8 essays; no optimizer step; auxiliary overhead measured in actual fits"
+}

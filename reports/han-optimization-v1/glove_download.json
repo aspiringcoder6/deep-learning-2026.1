@@ -1,0 +1,16 @@
+{
+  "primary_preflight": "DNS restricted in sandbox; escalated curl connect failed code7",
+  "actual_url": "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.6B.zip",
+  "archive_size_bytes": 862182753,
+  "archive_sha256": "6471382cdd837544bf3ac72497a38715e845897d265b2b424b4761832009c837",
+  "unzip_test_all_entries": "passed",
+  "vector_sha256": "be4367dd257eb945217234f16307c5c74236b648a222cc0b4ffd0dda6a3350b6",
+  "original_vector_file_preserved": true,
+  "raw_rows": 400001,
+  "lexical_vectors": 400000,
+  "extra_reserved_marker": "<unk> at final row excluded from lookup",
+  "raw_embedding_git_ignored": true,
+  "full_vector_scans": 2,
+  "scan_explanation": "initial strict count check failed on extra mirror sentinel; one corrective union extraction scan for all eight vocabularies",
+  "archive_removed_after_verification": true
+}

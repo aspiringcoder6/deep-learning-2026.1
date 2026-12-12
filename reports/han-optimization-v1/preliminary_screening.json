@@ -1,0 +1,121 @@
+{
+  "criteria_timing": "defined before all branches completed; screening, not significance or production promotion",
+  "decisions": [
+    {
+      "experiment": "H01",
+      "criteria": {
+        "qwk_up": false,
+        "nmse_down": false,
+        "pairwise_not_worse_gt_1pp": false,
+        "repetition_not_worse_gt_2pp": true,
+        "gibberish_not_worse_gt_2pct_range": true,
+        "one_abnormal_metric_improves": true
+      },
+      "preliminary_pass": false
+    },
+    {
+      "experiment": "H02",
+      "criteria": {
+        "qwk_up": false,
+        "nmse_down": false,
+        "pairwise_not_worse_gt_1pp": true,
+        "repetition_not_worse_gt_2pp": true,
+        "gibberish_not_worse_gt_2pct_range": true,
+        "one_abnormal_metric_improves": true
+      },
+      "preliminary_pass": false
+    },
+    {
+      "experiment": "H03",
+      "criteria": {
+        "qwk_up": false,
+        "nmse_down": false,
+        "pairwise_not_worse_gt_1pp": false,
+        "repetition_not_worse_gt_2pp": true,
+        "gibberish_not_worse_gt_2pct_range": true,
+        "one_abnormal_metric_improves": true
+      },
+      "preliminary_pass": false
+    },
+    {
+      "experiment": "H04",
+      "criteria": {
+        "qwk_up": true,
+        "nmse_down": false,
+        "pairwise_not_worse_gt_1pp": false,
+        "repetition_not_worse_gt_2pp": true,
+        "gibberish_not_worse_gt_2pct_range": true,
+        "one_abnormal_metric_improves": true
+      },
+      "preliminary_pass": false
+    },
+    {
+      "experiment": "H05",
+      "criteria": {
+        "qwk_up": true,
+        "nmse_down": true,
+        "pairwise_not_worse_gt_1pp": true,
+        "repetition_not_worse_gt_2pp": false,
+        "gibberish_not_worse_gt_2pct_range": true,
+        "one_abnormal_metric_improves": true
+      },
+      "preliminary_pass": false
+    },
+    {
+      "experiment": "H06",
+      "criteria": {
+        "qwk_up": true,
+        "nmse_down": true,
+        "pairwise_not_worse_gt_1pp": true,
+        "repetition_not_worse_gt_2pp": true,
+        "gibberish_not_worse_gt_2pct_range": true,
+        "one_abnormal_metric_improves": true
+      },
+      "preliminary_pass": true
+    },
+    {
+      "experiment": "H07",
+      "criteria": {
+        "qwk_up": true,
+        "nmse_down": false,
+        "pairwise_not_worse_gt_1pp": true,
+        "repetition_not_worse_gt_2pp": false,
+        "gibberish_not_worse_gt_2pct_range": true,
+        "one_abnormal_metric_improves": true
+      },
+      "preliminary_pass": false
+    },
+    {
+      "experiment": "H08",
+      "criteria": {
+        "qwk_up": false,
+        "nmse_down": false,
+        "pairwise_not_worse_gt_1pp": false,
+        "repetition_not_worse_gt_2pp": true,
+        "gibberish_not_worse_gt_2pct_range": true,
+        "one_abnormal_metric_improves": true
+      },
+      "preliminary_pass": false
+    },
+    {
+      "experiment": "H09",
+      "criteria": {
+        "qwk_up": false,
+        "nmse_down": false,
+        "pairwise_not_worse_gt_1pp": false,
+        "repetition_not_worse_gt_2pp": true,
+        "gibberish_not_worse_gt_2pct_range": true,
+        "one_abnormal_metric_improves": true
+      },
+      "preliminary_pass": false
+    }
+  ],
+  "finalists": [
+    "H06"
+  ],
+  "control": "H00",
+  "seeds_to_repeat": [
+    43,
+    44
+  ]
+}

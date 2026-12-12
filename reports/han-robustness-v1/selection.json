@@ -1,0 +1,62 @@
+{
+  "matched_control": "H06",
+  "selection_uses_existing_suite_only": true,
+  "held_aside_not_used_for_selection": true,
+  "decisions": [
+    {
+      "experiment": "H11",
+      "tests": {
+        "accuracy_nmse_maintained_2pct": false,
+        "accuracy_qwk_maintained_1pp": false,
+        "pair_accuracy_not_worse_1pp": true,
+        "repetition_inflation_reduced": true,
+        "length_conflict_accuracy_improved": false,
+        "gibberish_score_reduced": false,
+        "offtopic_not_worse_2pct_range": true
+      },
+      "passed": false
+    },
+    {
+      "experiment": "H12a",
+      "tests": {
+        "accuracy_nmse_maintained_2pct": true,
+        "accuracy_qwk_maintained_1pp": true,
+        "pair_accuracy_not_worse_1pp": true,
+        "repetition_inflation_reduced": true,
+        "length_conflict_accuracy_improved": true,
+        "gibberish_score_reduced": false,
+        "offtopic_not_worse_2pct_range": false
+      },
+      "passed": false
+    },
+    {
+      "experiment": "H12b",
+      "tests": {
+        "accuracy_nmse_maintained_2pct": true,
+        "accuracy_qwk_maintained_1pp": true,
+        "pair_accuracy_not_worse_1pp": true,
+        "repetition_inflation_reduced": true,
+        "length_conflict_accuracy_improved": true,
+        "gibberish_score_reduced": false,
+        "offtopic_not_worse_2pct_range": false
+      },
+      "passed": false
+    },
+    {
+      "experiment": "H13",
+      "tests": {
+        "accuracy_nmse_maintained_2pct": true,
+        "accuracy_qwk_maintained_1pp": true,
+        "pair_accuracy_not_worse_1pp": false,
+        "repetition_inflation_reduced": false,
+        "length_conflict_accuracy_improved": false,
+        "gibberish_score_reduced": true,
+        "offtopic_not_worse_2pct_range": true
+      },
+      "passed": false
+    }
+  ],
+  "shortlisted": [],
+  "criteria_predeclared_in": "protocol.json",
+  "three_seed_repeats": "shortlisted only, seeds43/44; control reused"
+}

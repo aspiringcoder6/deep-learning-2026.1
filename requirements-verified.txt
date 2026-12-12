@@ -1,0 +1,19 @@
+# Approved macOS Python 3.12 environment from Task01; used through Task07.
+# On Linux, preinstall the CPU torch wheel as documented in README.
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+cloudpickle==3.1.3
+filelock==4.5.0
+fsspec==2026.9.0
+joblib==1.6.0
+mpmath==1.3.0
+narwhals==2.31.0
+networkx==3.7
+numpy==2.5.5
+scikit-learn==1.10.0
+scipy==1.18.1
+setuptools==84.2.1
+sympy==1.14.0
+threadpoolctl==3.8.0
+torch==2.15.0
+typing_extensions==4.16.0

@@ -1,0 +1,41 @@
+{
+  "reason": "Four raw perturbations were invisible after 48-chunk tokenization; exclude before auxiliary classification.",
+  "artifacts": [
+    {
+      "original_path": "reports/han-optimization-v1/checkpoints/H09-set-8-seed-42.pt",
+      "preserved_path": "reports/han-optimization-v1/pilots/H09-set-8-seed-42/checkpoints/H09-set-8-seed-42.pt",
+      "sha256": "c07b5b4dcc12b04cf0cd2017bb543c7f6fa3491ccc913d6c094459710f3f7e71"
+    },
+    {
+      "original_path": "reports/han-optimization-v1/experiment_configs/H09-set-8-seed-42.json",
+      "preserved_path": "reports/han-optimization-v1/pilots/H09-set-8-seed-42/experiment_configs/H09-set-8-seed-42.json",
+      "sha256": "72ad7088ed35c4f8468c8f940de6c74a5081e2bd15fd66de3a023d28beebfe12"
+    },
+    {
+      "original_path": "reports/han-optimization-v1/results/H09-set-8-seed-42.json",
+      "preserved_path": "reports/han-optimization-v1/pilots/H09-set-8-seed-42/results/H09-set-8-seed-42.json",
+      "sha256": "1ea872b86aec6f68a95875fce9df729231b732b6cbea14a14d88aa59bc41ba31"
+    },
+    {
+      "original_path": "reports/han-optimization-v1/training_histories/H09-set-8-seed-42.csv",
+      "preserved_path": "reports/han-optimization-v1/pilots/H09-set-8-seed-42/training_histories/H09-set-8-seed-42.csv",
+      "sha256": "cefdb2cf6e09604627b5eeacef5287f1e837d8d79fe3b858d6ab12c7bb988e0e"
+    },
+    {
+      "original_path": "reports/han-optimization-v1/validation_predictions/H09-set-8-seed-42.csv",
+      "preserved_path": "reports/han-optimization-v1/pilots/H09-set-8-seed-42/validation_predictions/H09-set-8-seed-42.csv",
+      "sha256": "2fe7ba7ba20d3cece9be50ac27ac63e013a291873a7da38bb5cbafda3e3adf40"
+    },
+    {
+      "original_path": "reports/han-optimization-v1/robustness_predictions/H09-set-8-seed-42.csv",
+      "preserved_path": "reports/han-optimization-v1/pilots/H09-set-8-seed-42/robustness_predictions/H09-set-8-seed-42.csv",
+      "sha256": "08b253dc2102a34fcb5332653e7e8e71cfa2fe403bf1672e5042c2ccd9d6a10a"
+    },
+    {
+      "original_path": "reports/han-optimization-v1/abnormal_diagnostics/H09-set-8-seed-42.csv",
+      "preserved_path": "reports/han-optimization-v1/pilots/H09-set-8-seed-42/abnormal_diagnostics/H09-set-8-seed-42.csv",
+      "sha256": "bc2046c56c3777c92474cdb415849257bb0b66a394a505766eccd1f9097e19a7"
+    }
+  ],
+  "original_bytes_preserved": true
+}

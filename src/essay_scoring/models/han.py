@@ -142,7 +142,7 @@ def _predict(model, loader, device, bounds) -> list[float]:
     return predictions
 
 
-def fit_han(train: list[Essay], validation: list[Essay], bounds, *, epochs, batch_size, seed):
+def fit_han(train: list[Essay], validation: list[Essay], bounds, *, epochs, batch_size, seed, device=None):
     if not train or not validation or epochs < 1 or batch_size < 1:
         raise ValueError("Training needs nonempty data and positive epochs/batch size.")
     random.seed(seed)
@@ -150,7 +150,7 @@ def fit_han(train: list[Essay], validation: list[Essay], bounds, *, epochs, batc
 
     np.random.seed(seed)
     torch.manual_seed(seed)
-    device = training_device()
+    device = torch.device(device) if device is not None else training_device()
     train_sentences = [_sentences(essay.text, MAX_SENTENCES, MAX_WORDS) for essay in train]
     counts = Counter(word for essay in train_sentences for sentence in essay for word in sentence)
     vocabulary = {word: index for index, (word, _) in enumerate(counts.most_common(30_000), start=2)}
@@ -228,15 +228,35 @@ def predict_han(path: Path, texts: list[str], bounds) -> list[float]:
     return predict_checkpoint(checkpoint, texts, bounds)
 
 
+class HANPredictor:
+    """Initialize a checkpoint once and reuse the original inference helpers."""
+
+    def __init__(self, checkpoint: dict, bounds, *, device=None):
+        self.device = torch.device(device) if device is not None else training_device()
+        if "score_bounds" in checkpoint and list(bounds) != checkpoint["score_bounds"]:
+            raise ValueError("Score bounds differ from the checkpoint.")
+        self.bounds = bounds
+        self.vocabulary = checkpoint["vocabulary"]
+        self.max_sentences = checkpoint["max_sentences"]
+        self.max_words = checkpoint["max_words"]
+        self.batch_size = checkpoint.get("training", {}).get("batch_size", 16)
+        self.model = HANRegressor(
+            len(self.vocabulary) + 2, **checkpoint.get("model_config", {})
+        ).to(self.device)
+        self.model.load_state_dict(checkpoint["weights"])
+        self.model.eval()
+
+    @classmethod
+    def from_path(cls, path: Path, bounds, *, device=None):
+        checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+        return cls(checkpoint, bounds, device=device)
+
+    def predict(self, texts: list[str]) -> list[float]:
+        loader = _prediction_loader(
+            texts, self.vocabulary, self.max_sentences, self.max_words, self.batch_size
+        )
+        return _predict(self.model, loader, self.device, self.bounds)
+
+
 def predict_checkpoint(checkpoint: dict, texts: list[str], bounds) -> list[float]:
-    device = training_device()
-    if "score_bounds" in checkpoint and list(bounds) != checkpoint["score_bounds"]:
-        raise ValueError("Score bounds differ from the checkpoint.")
-    vocabulary = checkpoint["vocabulary"]
-    model = HANRegressor(len(vocabulary) + 2, **checkpoint.get("model_config", {})).to(device)
-    model.load_state_dict(checkpoint["weights"])
-    batch_size = checkpoint.get("training", {}).get("batch_size", 16)
-    loader = _prediction_loader(
-        texts, vocabulary, checkpoint["max_sentences"], checkpoint["max_words"], batch_size=batch_size
-    )
-    return _predict(model, loader, device, bounds)
+    return HANPredictor(checkpoint, bounds).predict(texts)

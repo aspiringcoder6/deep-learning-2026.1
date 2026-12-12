@@ -1,0 +1,276 @@
+{
+  "H00": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "metrics": {
+      "qwk": {
+        "mean": 0.6741843595161718,
+        "sample_std": 0.008912679684679079
+      },
+      "nmse": {
+        "mean": 0.020437922023611704,
+        "sample_std": 0.00027833302872845144
+      },
+      "pairwise_accuracy": {
+        "mean": 0.7610929916981662,
+        "sample_std": 0.018556925072266715
+      },
+      "repetition_inflation_rate": {
+        "mean": 0.4120701058201058,
+        "sample_std": 0.014234065769409466
+      },
+      "gibberish_mean_normalized_score": {
+        "mean": 0.5925149911945616,
+        "sample_std": 0.11866272017829181
+      }
+    }
+  },
+  "H01": {
+    "seeds": [
+      42
+    ],
+    "metrics": {
+      "qwk": {
+        "mean": 0.661543772962769,
+        "sample_std": null
+      },
+      "nmse": {
+        "mean": 0.0202297459248786,
+        "sample_std": null
+      },
+      "pairwise_accuracy": {
+        "mean": 0.7544824507754451,
+        "sample_std": null
+      },
+      "repetition_inflation_rate": {
+        "mean": 0.4308531746031746,
+        "sample_std": null
+      },
+      "gibberish_mean_normalized_score": {
+        "mean": 0.6222532375094791,
+        "sample_std": null
+      }
+    }
+  },
+  "H02": {
+    "seeds": [
+      42
+    ],
+    "metrics": {
+      "qwk": {
+        "mean": 0.654599712884198,
+        "sample_std": null
+      },
+      "nmse": {
+        "mean": 0.020263535747697868,
+        "sample_std": null
+      },
+      "pairwise_accuracy": {
+        "mean": 0.7623311161940711,
+        "sample_std": null
+      },
+      "repetition_inflation_rate": {
+        "mean": 0.4101190476190476,
+        "sample_std": null
+      },
+      "gibberish_mean_normalized_score": {
+        "mean": 0.6251916847709152,
+        "sample_std": null
+      }
+    }
+  },
+  "H03": {
+    "seeds": [
+      42
+    ],
+    "metrics": {
+      "qwk": {
+        "mean": 0.6506365781113018,
+        "sample_std": null
+      },
+      "nmse": {
+        "mean": 0.02036216508260883,
+        "sample_std": null
+      },
+      "pairwise_accuracy": {
+        "mean": 0.7517964100340192,
+        "sample_std": null
+      },
+      "repetition_inflation_rate": {
+        "mean": 0.4307539682539683,
+        "sample_std": null
+      },
+      "gibberish_mean_normalized_score": {
+        "mean": 0.631868231534544,
+        "sample_std": null
+      }
+    }
+  },
+  "H04": {
+    "seeds": [
+      42
+    ],
+    "metrics": {
+      "qwk": {
+        "mean": 0.6817178374305806,
+        "sample_std": null
+      },
+      "nmse": {
+        "mean": 0.02109952969811902,
+        "sample_std": null
+      },
+      "pairwise_accuracy": {
+        "mean": 0.7404826096059476,
+        "sample_std": null
+      },
+      "repetition_inflation_rate": {
+        "mean": 0.41349206349206347,
+        "sample_std": null
+      },
+      "gibberish_mean_normalized_score": {
+        "mean": 0.5920825481414795,
+        "sample_std": null
+      }
+    }
+  },
+  "H05": {
+    "seeds": [
+      42
+    ],
+    "metrics": {
+      "qwk": {
+        "mean": 0.6949124834202611,
+        "sample_std": null
+      },
+      "nmse": {
+        "mean": 0.018020734489516105,
+        "sample_std": null
+      },
+      "pairwise_accuracy": {
+        "mean": 0.785162478982173,
+        "sample_std": null
+      },
+      "repetition_inflation_rate": {
+        "mean": 0.4654761904761905,
+        "sample_std": null
+      },
+      "gibberish_mean_normalized_score": {
+        "mean": 0.4855916030084093,
+        "sample_std": null
+      }
+    }
+  },
+  "H06": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "metrics": {
+      "qwk": {
+        "mean": 0.7209033869370532,
+        "sample_std": 0.014357072076965216
+      },
+      "nmse": {
+        "mean": 0.01751411601003319,
+        "sample_std": 0.0010033035421444726
+      },
+      "pairwise_accuracy": {
+        "mean": 0.79501413303068,
+        "sample_std": 0.018087276636664713
+      },
+      "repetition_inflation_rate": {
+        "mean": 0.41997354497354494,
+        "sample_std": 0.010218414495066214
+      },
+      "gibberish_mean_normalized_score": {
+        "mean": 0.5206035746123504,
+        "sample_std": 0.1601689867706645
+      }
+    }
+  },
+  "H07": {
+    "seeds": [
+      42
+    ],
+    "metrics": {
+      "qwk": {
+        "mean": 0.677388624749546,
+        "sample_std": null
+      },
+      "nmse": {
+        "mean": 0.020645127793986917,
+        "sample_std": null
+      },
+      "pairwise_accuracy": {
+        "mean": 0.7590645603878325,
+        "sample_std": null
+      },
+      "repetition_inflation_rate": {
+        "mean": 0.4413690476190476,
+        "sample_std": null
+      },
+      "gibberish_mean_normalized_score": {
+        "mean": 0.6312799949405922,
+        "sample_std": null
+      }
+    }
+  },
+  "H08": {
+    "seeds": [
+      42
+    ],
+    "metrics": {
+      "qwk": {
+        "mean": 0.6407465962770935,
+        "sample_std": null
+      },
+      "nmse": {
+        "mean": 0.020919060795681472,
+        "sample_std": null
+      },
+      "pairwise_accuracy": {
+        "mean": 0.743482039737415,
+        "sample_std": null
+      },
+      "repetition_inflation_rate": {
+        "mean": 0.4275793650793651,
+        "sample_std": null
+      },
+      "gibberish_mean_normalized_score": {
+        "mean": 0.5640733552320549,
+        "sample_std": null
+      }
+    }
+  },
+  "H09": {
+    "seeds": [
+      42
+    ],
+    "metrics": {
+      "qwk": {
+        "mean": 0.657907694735548,
+        "sample_std": null
+      },
+      "nmse": {
+        "mean": 0.02027817185137349,
+        "sample_std": null
+      },
+      "pairwise_accuracy": {
+        "mean": 0.7490062125148499,
+        "sample_std": null
+      },
+      "repetition_inflation_rate": {
+        "mean": 0.40654761904761905,
+        "sample_std": null
+      },
+      "gibberish_mean_normalized_score": {
+        "mean": 0.6647594739579492,
+        "sample_std": null
+      }
+    }
+  }
+}

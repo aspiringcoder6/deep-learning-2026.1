@@ -1,0 +1,16 @@
+{
+  "required_artifacts_present": true,
+  "main_runs": 112,
+  "preserved_pilots": 1,
+  "comparison_rows": 113,
+  "focused_tests_passed": 7,
+  "protected_files_unchanged": 219,
+  "previous_experimental_source_hashes_unchanged": 9,
+  "checkpoint_paths_verified": true,
+  "pilot_relocation_hashes_verified": true,
+  "source_hashes_verified": true,
+  "all_json_parse": true,
+  "test_inference": false,
+  "production_promoted": false,
+  "final_report_sha256": "268e4d5fe15890b17adad67ff740cbf14be33e8cef509a57926068cc5b216d7a"
+}

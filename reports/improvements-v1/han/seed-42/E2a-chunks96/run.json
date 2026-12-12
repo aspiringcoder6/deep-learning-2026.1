@@ -1,0 +1,148 @@
+{
+  "experiment": "E2a-chunks96",
+  "essay_set": 8,
+  "training": {
+    "seed": 42,
+    "epochs": 5,
+    "max_epochs": 5,
+    "batch_size": 16,
+    "best_epoch": 3,
+    "history": [
+      {
+        "epoch": 1,
+        "train_normalized_mse": 0.01313873165365894,
+        "validation_normalized_mse": 0.00780408602409981,
+        "validation_mse": 28.094709686759316,
+        "validation_qwk": 0.10810810810810811,
+        "seconds": 1.580136333000155
+      },
+      {
+        "epoch": 2,
+        "train_normalized_mse": 0.008001929075844804,
+        "validation_normalized_mse": 0.007933870660712397,
+        "validation_mse": 28.56193437856463,
+        "validation_qwk": 0.2078825347758887,
+        "seconds": 1.6021996669996952
+      },
+      {
+        "epoch": 3,
+        "train_normalized_mse": 0.0067895013665690345,
+        "validation_normalized_mse": 0.005959002243094875,
+        "validation_mse": 21.45240807514155,
+        "validation_qwk": 0.43330014932802385,
+        "seconds": 1.6284166670002378
+      },
+      {
+        "epoch": 4,
+        "train_normalized_mse": 0.005472625066813352,
+        "validation_normalized_mse": 0.007867476938629844,
+        "validation_mse": 28.322916979067436,
+        "validation_qwk": 0.4350807543084002,
+        "seconds": 1.5928323750003983
+      },
+      {
+        "epoch": 5,
+        "train_normalized_mse": 0.004829365761294343,
+        "validation_normalized_mse": 0.00806499865696112,
+        "validation_mse": 29.03399516506003,
+        "validation_qwk": 0.4513859092079293,
+        "seconds": 1.6428414580004755
+      }
+    ],
+    "seconds": 8.046849458999532,
+    "patience": null,
+    "min_delta": 0.0001,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "dropout": 0.2,
+    "loss": "normalized MSE",
+    "device": "cpu",
+    "torch_num_threads": 2,
+    "vocabulary_policy": "fixed train48 vocabulary"
+  },
+  "max_chunks": 96,
+  "max_words": 64,
+  "metrics": {
+    "qwk": 0.43330014932802385,
+    "mse": 21.45240807514155,
+    "nmse": 0.005959002243094875,
+    "mae": 3.785822762383355,
+    "nmae": 0.06309704603972259
+  },
+  "vs_existing_han": {
+    "relative_nmse_improvement": -0.33624011856026526,
+    "qwk_delta": -0.1966712156099335,
+    "preliminary_accuracy_pass": false,
+    "paired_bootstrap_nmse_delta_95pct": [
+      0.0005094353370512386,
+      0.0026065521044358734
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 42,
+    "robustness_gate": "pending expanded suite; selection uncertainty not included"
+  },
+  "truncation": {
+    "train": {
+      "samples": 579,
+      "truncated_essays": 0,
+      "discarded_tokens": 0,
+      "total_tokens": 356835
+    },
+    "validation": {
+      "samples": 72,
+      "truncated_essays": 0,
+      "discarded_tokens": 0,
+      "total_tokens": 42354
+    }
+  },
+  "memory": {
+    "process_peak_rss_bytes": 665763840,
+    "scope": "process lifetime high-water RSS, includes previous fits/inference, not model-exclusive or GPU memory"
+  },
+  "validation_inference_seconds": 0.04556929099999252,
+  "test_inference": false,
+  "vocabulary": {
+    "train48_size": 11039,
+    "train96_size": 11211,
+    "new_tokens": 172,
+    "same_mapping": false,
+    "changed_existing_ids": 10914,
+    "comparison_vocabulary": "fixed train48 for both E2a and E2b",
+    "sha256": "029d5962b053ccdea6d579bcc4f87cb3f903edb6ad953784c39c2788e53a5c12"
+  },
+  "validation_subgroups": {
+    "previously_truncated": {
+      "n": 8,
+      "metrics": {
+        "qwk": 0.1578947368421053,
+        "mse": 4.038723555608158,
+        "nmse": 0.0011218676543355993,
+        "mae": 1.687826156616211,
+        "nmae": 0.028130435943603517
+      }
+    },
+    "not_previously_truncated": {
+      "n": 64,
+      "metrics": {
+        "qwk": 0.4211141410206467,
+        "mse": 23.62911864008322,
+        "nmse": 0.0065636440666897835,
+        "mae": 4.048072338104248,
+        "nmae": 0.06746787230173747
+      }
+    }
+  },
+  "vs_matched_cpu_control": {
+    "relative_nmse_improvement": -0.003547715248357191,
+    "qwk_delta": 0.00713192502895843,
+    "preliminary_accuracy_pass": false,
+    "paired_bootstrap_nmse_delta_95pct": [
+      -2.941913731643843e-05,
+      6.794269310616848e-05
+    ],
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 42,
+    "robustness_gate": "pending expanded suite; selection uncertainty not included"
+  }
+}

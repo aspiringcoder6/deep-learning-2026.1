@@ -1,0 +1,19 @@
+{
+  "python": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0",
+    "transformers": null,
+    "tokenizers": null,
+    "accelerate": null,
+    "psutil": null
+  },
+  "cuda": false,
+  "mps": false,
+  "threads": 2,
+  "longformer_cache": [],
+  "memory_unavailable": "No module named 'psutil'"
+}

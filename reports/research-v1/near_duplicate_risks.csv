@@ -1,0 +1,3 @@
+essay_set,essay_id_a,essay_id_b,hashed_char4_cosine,cross_train_validation
+4,9894,9950,0.9762015442979384,False
+4,9739,10602,0.988003102017437,False

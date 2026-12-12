@@ -1,0 +1,85 @@
+{
+  "sampling_seed": 20261212,
+  "overlap": [
+    {
+      "essay_set": 1,
+      "old_sample_n": 12,
+      "new_sample_n": 12,
+      "overlap_ids": [
+        368,
+        666,
+        910,
+        1566
+      ]
+    },
+    {
+      "essay_set": 2,
+      "old_sample_n": 12,
+      "new_sample_n": 12,
+      "overlap_ids": [
+        3925,
+        4546,
+        4570,
+        4678
+      ]
+    },
+    {
+      "essay_set": 3,
+      "old_sample_n": 12,
+      "new_sample_n": 12,
+      "overlap_ids": [
+        7431,
+        7585,
+        7611
+      ]
+    },
+    {
+      "essay_set": 4,
+      "old_sample_n": 12,
+      "new_sample_n": 12,
+      "overlap_ids": []
+    },
+    {
+      "essay_set": 5,
+      "old_sample_n": 12,
+      "new_sample_n": 12,
+      "overlap_ids": [
+        11828,
+        12216,
+        12317,
+        12823,
+        13350
+      ]
+    },
+    {
+      "essay_set": 6,
+      "old_sample_n": 12,
+      "new_sample_n": 12,
+      "overlap_ids": [
+        14951
+      ]
+    },
+    {
+      "essay_set": 7,
+      "old_sample_n": 12,
+      "new_sample_n": 12,
+      "overlap_ids": [
+        18219,
+        18814,
+        18941,
+        19500
+      ]
+    },
+    {
+      "essay_set": 8,
+      "old_sample_n": 12,
+      "new_sample_n": 12,
+      "overlap_ids": [
+        21031,
+        21516,
+        21633
+      ]
+    }
+  ],
+  "used_for_hyperparameter_selection": false
+}
