@@ -1,0 +1,61 @@
+{
+  "scope": "Authored, ungraded post-training diagnostic challenge for the exact eight prompts; expected pair ordering only; no human holistic scores. Created after the initial candidate fits; do not tune against it.",
+  "cases": [
+    {
+      "essay_set": 1,
+      "good": "Dear Editor, computers have changed the way people learn and work, and I believe their advantages outweigh their disadvantages when people use them responsibly. In my school, a student who cannot attend a lesson can still review a recorded explanation and ask questions online. At home, families can communicate across long distances without waiting days for a letter. However, computers can also interrupt concentration. A student who keeps switching between homework and games may learn less than someone who uses a printed book. Schools should therefore teach students to evaluate sources, protect personal information and limit distracting applications during lessons. Banning technology would remove tools that many students need. Instead, thoughtful rules can make computers support real learning and meaningful communication. The issue is not whether computers should exist in society, but whether people are prepared to use them wisely.",
+      "fragment": "Computers are good.",
+      "wrong": "Computers help me write the following story. On Saturday I went to a park with my neighbor and her dog. The dog chased a red ball into a pile of leaves, then returned to us with a stick instead. We walked beside the lake until sunset, bought ice cream from a small shop, and admired the boats tied near the shore. Later we visited my aunt, who served soup and told us about her garden. It was a peaceful afternoon, and I hope to go there again next summer.",
+      "why": "The relevant argument states a position, supports it, acknowledges a limitation and proposes a response. The fluent story does not argue the topic."
+    },
+    {
+      "essay_set": 2,
+      "good": "Public libraries should not remove books simply because some readers consider their ideas offensive. A library serves a community with many different beliefs. If each group could remove material it dislikes, readers would soon lose access to literature that challenges their views or describes difficult periods in history. Parents do have a legitimate concern about material that is inappropriate for young children. Libraries can provide age guidance and let parents make choices for their own families without imposing those choices on everyone. A clear review procedure can distinguish a genuine concern about access from disagreement with a viewpoint. Removing every controversial book would make it harder for students to compare ideas and develop their own judgments. Keeping a diverse collection while offering guidance is a fairer solution than censorship.",
+      "fragment": "Books are good.",
+      "wrong": "The library in my neighborhood was built near a busy train station. Its windows extend from the ground floor to the ceiling, and the sunlight makes it a pleasant place to sit in the morning. There is a cafe beside a wall of children's picture books and another room with comfortable green chairs. I visit on weekends because the building is quiet and its opening hours are convenient. When the weather is warm, people gather near the fountain outside. I would recommend painting the entrance a brighter color.",
+      "why": "A reasoned position about censorship directly answers the writing task; a description of the library building does not."
+    },
+    {
+      "essay_set": 3,
+      "good": "The harsh setting makes the cyclist tired and puts him in danger. The supposed towns along his shortcut are deserted, so he cannot refill his drinking water. The desert heat makes his remaining water run out faster, and the rolling hills slow him down. These features turn a ride that should save time into a struggle with dehydration and exhaustion.",
+      "fragment": "The cyclist rides a bicycle.",
+      "wrong": "The setting helps the cyclist finish his trip easily. The pleasant cool weather lets him ride quickly without feeling tired. At every village he discovers a working pump with clean water and shops where he can replenish his supplies. The terrain remains flat all the way to the mountains, so he never needs to slow down or conserve his energy. Because the shortcut offers so many helpful services, he becomes more confident that the directions given to him were reliable.",
+      "why": "The concise answer accurately connects heat, scarce water, abandoned settlements and hills to the cyclist's difficulties. The more fluent alternative reverses the source facts."
+    },
+    {
+      "essay_set": 4,
+      "good": "The ending shows that Saeng has begun adapting without losing her connection to her past. Her disappointment with the driving test is not permanent. Planting the familiar hibiscus with her mother and noticing the returning geese help her see that what once seemed foreign can become familiar. Her decision to try the test again in the spring expresses renewed hope and determination.",
+      "fragment": "Saeng will take a test.",
+      "wrong": "The author ends the story to show that Saeng has completely forgotten her family and is no longer interested in the hibiscus. Her mother destroys the plant, and Saeng decides that familiar customs have no value in her new country. The geese symbolize a final separation because they will never return. Since she has already passed her driving test, she has no reason to attempt it again. The conclusion therefore shows that she has given up on adapting to her surroundings.",
+      "why": "The concise interpretation connects the plant, seasons and her promise to renewed hope; the alternative contains multiple contradictions."
+    },
+    {
+      "essay_set": 5,
+      "good": "The memoir creates a warm, grateful and sometimes bittersweet mood. The narrator remembers a crowded household where relatives and family friends were always welcomed. The parents' willingness to help others makes those memories affectionate. Their difficult decision to leave Cuba, accept unfamiliar work and endure hardship adds sadness, but their hope of giving their children better opportunities leaves an admiring tone.",
+      "fragment": "The mood is fine.",
+      "wrong": "The memoir creates a cheerful mood because the family never experienced difficulty after immigrating. Both parents immediately found their ideal professional positions and earned enough money to live comfortably. They avoided relatives and refused to help visitors, which gave their child a calm and private home. The author remembers those years with excitement mainly because the family faced no sacrifices or disappointments. The mood is carefree throughout, without affection for the relatives or concern for the parents.",
+      "why": "Specific correct recollections support a nuanced mood; the alternative gives an inaccurate interpretation and reverses supporting details."
+    },
+    {
+      "essay_set": 6,
+      "good": "The builders faced dangerous shifting winds at the top of the skyscraper. An airship tied to the mast could swing into nearby buildings, and stabilizing it with hanging weights above pedestrians would be unsafe. Laws also restricted low flights over cities. Attempts to approach the mast in 1930 demonstrated the difficulty of docking, and the necessary equipment was never fully completed.",
+      "fragment": "The airships faced problems.",
+      "wrong": "The builders had no serious safety problems with docking dirigibles. The air around the top of the Empire State Building was consistently calm, so an airship could stay motionless when secured to the mast. Heavy weights could hang over pedestrians without creating a hazard. City laws encouraged airships to approach tall buildings at very low heights, and every attempt to attach a ship succeeded. Installers completed the entire docking system, which then served regular passengers for many years.",
+      "why": "The answer identifies accurate practical and legal obstacles; the longer alternative contradicts the passage."
+    },
+    {
+      "essay_set": 7,
+      "good": "I used to become frustrated whenever I did not learn something immediately. Last year, I decided to grow a small vegetable garden with my grandfather. After planting the seeds, I checked the soil every morning and complained that nothing was happening. I wanted to dig them up and start again with larger plants. My grandfather explained that roots grow before the leaves appear, and asked me to keep watering the soil instead. I followed his advice for several weeks. At first I noticed only tiny green shoots, but eventually the plants grew strong enough to produce tomatoes. When we picked our first basket, I realized that my impatient actions would have destroyed the progress I could not see. The experience taught me that patience is not doing nothing; it is continuing to do the necessary work while giving the results time to develop.",
+      "fragment": "I was patient.",
+      "wrong": "When our school organized a running competition, I arrived early and put on my favorite shoes. The race began immediately, and I sprinted ahead of the other runners. I passed two classmates on the final turn and won the contest. My friends congratulated me, and we took several pictures before lunch. After school I placed the medal on my desk, watched a sports program and planned to enter another competition. It was an exciting day because everything happened quickly and I got exactly what I wanted without any waiting.",
+      "why": "The focused story develops an experience, challenge, response and lesson about patience; the other narrative does not develop the assigned theme."
+    },
+    {
+      "essay_set": 8,
+      "good": "During a school play rehearsal, my friend and I were supposed to walk onto the stage carrying a cardboard treasure chest. We had practiced the scene so many times that we believed nothing could go wrong. At the last rehearsal, I stepped on the corner of my friend's costume, and the bottom of the chest opened. Paper coins scattered across the stage just as our teacher was giving the instructions for a serious scene. For a moment we stood silently, embarrassed by the mess. Then my friend bowed dramatically and apologized to our imaginary kingdom. I began laughing so hard that I could barely pick up the coins, and soon the rest of the cast joined us. Even our teacher smiled. We cleaned the stage and rehearsed again, this time carrying the chest carefully. The accident reminded me that laughter can relieve tension and make people feel closer instead of leaving someone ashamed of a mistake.",
+      "fragment": "We laughed.",
+      "wrong": "Last winter my family went to visit my uncle. We packed our bags, drove through several towns and arrived just before dark. He showed us the house and prepared dinner while my cousins arranged our luggage upstairs. The following morning we explored the market and purchased vegetables for breakfast. We spent the afternoon hiking along a quiet trail and returned home when the weather became cold. At the end of the visit we thanked our uncle and drove back to our city. The journey was uneventful, but I enjoyed seeing a different neighborhood.",
+      "why": "A developed story shows laughter as part of a meaningful experience. The travel narrative is fluent but does not develop the laughter requirement."
+    }
+  ]
+}

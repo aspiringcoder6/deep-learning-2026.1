@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essay Review — Trait-refined scoring</title>
+<style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#182925;background:#eef3ef;line-height:1.5;--ink:#152c26;--muted:#53665e;--line:#d7e3da;--green:#20745b;--greenp:#d7f3e4;--red:#a63836;--redp:#ffe0dc}
+*{box-sizing:border-box}body{margin:0}header{background:#173b31;color:white;padding:24px 5vw 27px}header>div,main{max-width:1220px;margin:auto}.eyebrow{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#b7dec9}h1{font-size:clamp(1.7rem,4vw,2.65rem);line-height:1.18;margin:.25em 0;font-weight:700}header p{max-width:800px;color:#d3e8dc;margin:.4rem 0 0}.pill{font-size:.78rem;font-weight:700;border:1px solid #75b597;padding:5px 10px;border-radius:16px;display:inline-block;color:#f6fff9}main{padding:26px 20px 48px}.grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:20px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 2px 8px #183b2710}.card h2{font-size:1.15rem;margin:0 0 15px;color:var(--ink)}label{display:block;font-size:.86rem;font-weight:650;margin:.65rem 0 .35rem}select,textarea,button{font:inherit}select,textarea{width:100%;border:1px solid #b8cabf;background:#fafeff;border-radius:8px;padding:12px;color:var(--ink)}select:focus,textarea:focus{outline:2px solid #72a98f;outline-offset:1px}textarea{min-height:250px;resize:vertical;line-height:1.65}.muted{font-size:.86rem;color:var(--muted)}.prompt{min-height:41px;padding:9px 12px;background:#f1f7f3;border-radius:8px;border-left:3px solid #70a88d;margin:.6rem 0}.buttons{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}button{padding:11px 16px;border:0;border-radius:8px;font-weight:650;cursor:pointer;background:#22694f;color:white}button.secondary{background:white;color:#225a48;border:1px solid #bdd3c8}button:disabled{opacity:.55;cursor:wait}.scoreline{display:flex;align-items:baseline;gap:8px;margin-top:8px}.score{font-size:3.25rem;line-height:1;font-weight:700;color:#1e664d}.scale{font-size:1.1rem;color:var(--muted)}.baseline{margin-top:9px;font-size:.9rem;color:var(--muted)}.note{border-radius:9px;background:#fff6de;border:1px solid #edddac;padding:11px 13px;margin:14px 0;color:#68531c;font-size:.83rem}.traits{margin-top:19px;display:grid;gap:11px}.trait{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:.9rem;gap:6px}.track{grid-column:1/-1;height:7px;background:#e4ede7;border-radius:6px;overflow:hidden}.bar{height:100%;background:#4b9777;border-radius:6px}.analysis{margin-top:20px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:0 0 15px}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{display:inline-block;width:12px;height:12px;border-radius:3px}.pos{background:var(--greenp)}.neg{background:var(--redp)}.neutral{background:#ecf0ed}.essay-view{white-space:pre-wrap;line-height:1.9;font-size:1rem;overflow-wrap:anywhere;padding:15px;background:#fcfefd;border:1px solid var(--line);border-radius:9px;min-height:120px}mark{color:inherit;border-radius:3px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}mark.pos{border-bottom:2px solid #6cb99b}mark.neg{border-bottom:2px solid #df8a81}mark.neutral{background:transparent}mark.repeat{outline:1px dashed #ae812c}.span-list{display:grid;gap:10px;max-height:530px;overflow:auto}.span{border:1px solid var(--line);border-left:4px solid #b1bfb7;border-radius:8px;padding:11px;background:#fff}.span.pos{border-left-color:#20745b;background:#f6fcf8}.span.neg{border-left-color:#a63836;background:#fff8f7}.span-head{display:flex;justify-content:space-between;gap:10px;font-weight:650;font-size:.85rem}.span-text{margin:8px 0 6px;font-size:.9rem;color:#273a32;overflow-wrap:anywhere}.delta{font-variant-numeric:tabular-nums}.subtle{margin-top:12px;color:var(--muted);font-size:.83rem}.error{color:#a0272e;font-weight:650}.hidden{display:none}footer{font-size:.82rem;color:var(--muted);padding:16px 2px}.loading{color:#426b5a}.length{margin-top:10px;padding:10px 12px;background:#f3f7f4;border-radius:8px;font-size:.83rem}#scorePanel{min-height:310px}@media(max-width:820px){.grid{grid-template-columns:1fr}main{padding:16px 12px}header{padding:22px}.card{padding:17px}.score{font-size:2.7rem}}
+</style>
+</head>
+<body>
+<header><div><div class="eyebrow">ASAP automated essay scoring · fixed eight prompts</div><h1>Essay review</h1><span class="pill">Experimental trait-refined HAN</span><p>Inspect an estimated score, rubric traits and the passages that change the model's assessment. Published baseline models remain unchanged.</p></div></header>
+<main>
+<div class="grid">
+<section class="card">
+<h2>1. Your essay</h2>
+<label for="promptSelect">Essay prompt</label>
+<select id="promptSelect" aria-describedby="promptSummary"><option>Loading prompts…</option></select>
+<div id="promptSummary" class="prompt muted"></div>
+<label for="essay">Essay response</label>
+<textarea id="essay" placeholder="Paste your essay here. Choose the assigned prompt first."></textarea>
+<div class="muted" id="wordCounter">0 words</div>
+<div class="buttons"><button id="analyze" type="button" disabled>Analyze essay</button><button id="sample" type="button" class="secondary">Try a sample</button><span id="status" class="muted" aria-live="polite"></span></div>
+</section>
+<section class="card" id="scorePanel" aria-live="polite">
+<h2>2. Model assessment</h2>
+<p id="placeholder" class="muted">Enter an essay and run the review. Scores will appear here on the selected prompt's original rubric scale.</p>
+<div id="results" class="hidden">
+<div class="scoreline"><span id="score" class="score"></span><span id="scale" class="scale"></span></div>
+<div id="baseline" class="baseline"></div>
+<div id="inputLength" class="length"></div>
+<div id="sourceWarning" class="note hidden"></div>
+<h3 style="font-size:1rem;margin:17px 0 8px">Estimated writing traits</h3>
+<div id="traits" class="traits"></div>
+<p class="subtle">Traits use their prompt-specific native rating scales. They are estimates, not automatically additive points.</p>
+</div>
+</section>
+</div>
+<section id="analysis" class="card analysis hidden">
+<h2>3. Passage review</h2>
+<div class="note">These highlights measure model sensitivity when a passage is omitted, with explicit length features held constant. They are not human-validated feedback or an additive grading breakdown. Review the rubric and original evidence before acting on them.</div>
+<div class="legend"><span><i class="swatch pos"></i>Model credited the passage</span><span><i class="swatch neg"></i>Removing the passage raises the prediction</span><span><i class="swatch neutral"></i>Small or uncertain contribution</span></div>
+<div class="grid"><div><div id="highlighted" class="essay-view"></div><p id="spanCoverage" class="subtle"></p></div><div><div id="spanList" class="span-list"></div></div></div>
+</section>
+<footer>Research prototype • Known prompts only • Source-based evidence assessment and span-quality judgments are not yet calibrated.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let prompts=[];
+const fmt=x=>Number(x).toFixed(2);
+const signed=x=>(Number(x)>=0?"+":"")+fmt(x);
+const nice=x=>x.replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase());
+function element(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function selection(){return prompts.find(p=>p.essay_set===Number($("promptSelect").value))}
+function promptInfo(){const p=selection();if(!p)return;$("promptSummary").textContent=p.summary+(p.source_required?" • Original reading passage required.":"")+" • Holistic scale "+p.min+"–"+p.max;}
+function words(){const text=$("essay").value.trim();$("wordCounter").textContent=(text?text.split(/\s+/).length:0)+" words (approximate)";}
+function updateTraits(traits){const box=$("traits");box.replaceChildren();Object.entries(traits||{}).forEach(([name,t])=>{const line=element("div","trait");line.append(element("span","",nice(name)),element("strong","",fmt(t.score)+" / "+t.max));const track=element("div","track");const bar=element("div","bar");bar.style.width=(100*Math.max(0,Math.min(1,(t.score-t.min)/(t.max-t.min))))+"%";track.append(bar);line.append(track);box.append(line)});}
+function sensitivityClass(s){return s.model_sensitivity==="positive"?"pos":s.model_sensitivity==="negative"?"neg":"neutral"}
+function renderHighlights(text,spans){const target=$("highlighted");target.replaceChildren();const chars=Array.from(text);const slice=(a,b)=>chars.slice(a,b).join("");let last=0;const ordered=[...spans].sort((a,b)=>a.start-b.start);for(const s of ordered){if(s.start<last||s.end>chars.length||s.end<=s.start)continue;target.append(document.createTextNode(slice(last,s.start)));const mark=element("mark",sensitivityClass(s)+(s.exact_repeated_span?" repeat":""),slice(s.start,s.end));mark.title="Model score sensitivity: "+signed(s.delta_raw)+" rubric points";mark.id="mark-"+s.start;mark.addEventListener("click",()=>{document.getElementById("detail-"+s.start)?.scrollIntoView({block:"nearest",behavior:"smooth"})});target.append(mark);last=s.end}target.append(document.createTextNode(slice(last)))}
+function renderSpans(spans){const box=$("spanList");box.replaceChildren();if(!spans.length){box.append(element("p","muted","One meaningful passage or no valid comparison spans. A comparative passage attribution is not available."));return}for(const s of spans){const cls=sensitivityClass(s),card=element("div","span "+cls);card.id="detail-"+s.start;const head=element("div","span-head");head.append(element("span","",cls==="pos"?"Credited by model":cls==="neg"?"Possible weak contribution":s.delta_raw<0?"Small negative change":s.delta_raw>0?"Small positive change":"No measured change"),element("span","delta",signed(s.delta_raw)+" points"));card.append(head);
+card.append(element("p","span-text",s.text.length>220?s.text.slice(0,220)+"…":s.text));
+card.append(element("div","muted","Score without passage: "+fmt(s.score_without_span)));
+const t=(s.trait_deltas||[]).filter(v=>Math.abs(v.delta_normalized)>.015).slice(0,3);if(t.length)card.append(element("div","muted","Largest predicted trait changes: "+t.map(v=>nice(v.trait)+" "+signed(v.delta_raw)).join(" · ")));
+if(s.exact_repeated_span)card.append(element("div","muted","Exact repeated passage: check whether it adds new information."));
+card.addEventListener("click",()=>document.getElementById("mark-"+s.start)?.scrollIntoView({block:"nearest",behavior:"smooth"}));
+box.append(card)}}
+function render(data,essay){$("placeholder").classList.add("hidden");$("results").classList.remove("hidden");$("analysis").classList.remove("hidden");const r=data.prediction,d=data.input_diagnostics||{};$("score").textContent=fmt(r.score);$("scale").textContent="/ "+data.rubric.max;$("baseline").textContent="Original HAN: "+fmt(r.baseline_score)+" • refined change "+signed(r.score-r.baseline_score)+" • rubric "+data.rubric.min+"–"+data.rubric.max;
+$("inputLength").textContent="Words: "+d.word_count+" · unique words: "+d.unique_word_count+" · relative train length (clipped z): "+fmt(d.length_z_from_train)+". Length is a diagnostic, not a universal minimum.";
+let warn=[];if(d.source_required&&!d.source_passage_conditioned)warn.push("The current model has not evaluated the original reading passage. Factual correctness requires source-aware review.");
+if(d.truncated)warn.push("The encoder saw only the first "+d.model_max_chunks+" chunks. Later content may be invisible to the model.");
+$("sourceWarning").textContent=warn.join(" ");$("sourceWarning").classList.toggle("hidden",!warn.length);
+updateTraits(r.traits);renderHighlights(essay,data.spans);renderSpans(data.spans);
+$("spanCoverage").textContent="Analyzed "+data.span_count_analyzed+" of "+data.span_count_total+" detected passages. Score deltas are not additive. Click a passage to inspect model sensitivity.";}
+$("promptSelect").addEventListener("change",promptInfo);$("essay").addEventListener("input",words);
+$("sample").addEventListener("click",()=>{if(!prompts.length)return;$("promptSelect").value="1";promptInfo();$("essay").value="Computers make information easier to access. Students can use educational resources to review difficult lessons, develop new skills and collaborate with classmates.\n\nHowever, constant notifications can interrupt concentration. Schools should teach students to use digital tools responsibly instead of banning technology completely.\n\nMy dog likes playing outside. She sleeps next to the sofa every evening.";words();});
+$("analyze").addEventListener("click",async()=>{const essay=$("essay").value;if(!essay.trim()){$("status").textContent="Please enter an essay.";$("status").className="error";return}const set=selection();if(!set)return;$("analyze").disabled=true;$("status").textContent="Scoring and reviewing passages…";$("status").className="loading";try{const res=await fetch("/api/review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({essay_set:set.essay_set,essay})});const data=await res.json();if(!res.ok)throw Error(data.error||"Request failed");render(data,essay);$("status").textContent="Review complete.";$("status").className="muted"}catch(e){$("status").textContent=e.message;$("status").className="error"}finally{$("analyze").disabled=false}});
+fetch("/api/prompts").then(r=>r.json()).then(data=>{prompts=data.prompts;$("promptSelect").replaceChildren();for(const p of prompts){const o=element("option","",p.essay_set+" — "+p.summary);o.value=p.essay_set;$("promptSelect").append(o)}promptInfo();$("analyze").disabled=false}).catch(()=>{$("status").textContent="Cannot load prompt metadata.";$("status").className="error"});
+</script>
+</body>
+</html>

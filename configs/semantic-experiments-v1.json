@@ -1,0 +1,71 @@
+{
+  "scope": "Fixed original ASAP prompts; validation-only experimental runs; do not promote by default",
+  "dataset": "data/raw/training_set_rel3.tsv",
+  "trait_source": "data/external/asap-plus-plus",
+  "split_seed": 42,
+  "source_bundle": "outputs/application/selected-v1",
+  "model": "offline prompt-conditioned CNN + contextual sentence Transformer, H06 GloVe100 vectors",
+  "budget": {
+    "epochs": 5,
+    "batch_size": 32,
+    "threads": 4,
+    "lr": 0.001,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "experiments": [
+    {
+      "id": "S01a",
+      "mode": "holistic",
+      "length_in_score": false,
+      "description": "matched shared architecture, holistic-only control"
+    },
+    {
+      "id": "S01b",
+      "mode": "joint",
+      "length_in_score": false,
+      "description": "masked trait multitask"
+    },
+    {
+      "id": "S02",
+      "mode": "robust",
+      "length_in_score": false,
+      "description": "masked traits + weak pairwise ranking and separate relevance/adequacy signals"
+    },
+    {
+      "id": "S02-length",
+      "mode": "robust",
+      "length_in_score": true,
+      "description": "length-feature ablation; no automatic cap"
+    }
+  ],
+  "selection": "minimum macro validation NMSE; report other metrics and probe results, decide promotion only after independent challenge",
+  "executed": [
+    {
+      "run": "robust-seed42-v1",
+      "mode": "robust",
+      "architecture": "shared CNN/Transformer + trait/robustness heads",
+      "epochs": 5,
+      "seed": 42,
+      "status": "experimental_not_promoted"
+    },
+    {
+      "run": "residual-seed42-v1",
+      "architecture": "frozen HAN residual trait/robustness",
+      "epochs": 20,
+      "seed": 42,
+      "status": "experimental_review_candidate"
+    },
+    {
+      "run": "residual-debiased-seed42-v2",
+      "architecture": "residual with direct count masking & train length pair loss",
+      "epochs": 20,
+      "seed": 42,
+      "status": "experimental_alternative"
+    }
+  ],
+  "comparison": "reports/semantic-comparison-v1"
+}

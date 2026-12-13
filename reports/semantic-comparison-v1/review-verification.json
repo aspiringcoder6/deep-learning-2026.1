@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "local_server": "http://127.0.0.1:8001/",
+  "scope": "experimental prototype, not promoted",
+  "checks": {
+    "health_endpoint": true,
+    "eight_prompt_metadata": true,
+    "html_served": true,
+    "review_requests_all_eight": true,
+    "trait_score_ranges_and_offsets": true,
+    "trait_deltas_present": true,
+    "invalid_prompt_and_blank_essay_rejected": true,
+    "javascript_syntax": true,
+    "new_unit_tests_passed": 7,
+    "browser_visual_smoke": true,
+    "browser_sample_score_and_highlights_rendered": true,
+    "full_regression_suite_passed": 80,
+    "full_regression_suite_failed": 0
+  },
+  "sample_score": 4.509052753448486,
+  "baseline_score": 6.802292585372925,
+  "span_count": 3,
+  "regression_runtime": "bundled CPython 3.12.16 using project .venv site-packages (torch 2.15.0 CPU, scikit-learn 1.9.1)",
+  "fixture_fix": "Normalize pre-existing CRLF bytes before constructing CRLF manifest in the legacy Windows test; production integrity guard unchanged.",
+  "live_health": {
+    "status": "ok",
+    "mode": "experimental_review"
+  }
+}

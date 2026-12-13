@@ -1,0 +1,9 @@
+# Install a CUDA-enabled PyTorch build separately when training on NVIDIA.
+# Use a supported Python 3.11-3.13 environment.
+torch>=2.6,<3
+numpy>=1.26,<3
+scikit-learn>=1.6,<2
+transformers>=4.48,<5
+sentencepiece>=0.2,<1
+protobuf>=4.21,<7
+safetensors>=0.4.5,<1

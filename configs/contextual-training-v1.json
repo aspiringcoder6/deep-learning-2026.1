@@ -1,0 +1,138 @@
+{
+  "description": "Staged contextual AES: external general writing and discourse pretraining, then original eight-prompt fine-tuning. No automatic final-test inference.",
+  "presets": {
+    "laptop": {
+      "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+      "encoder_revision": null,
+      "input": {
+        "max_sequence": 256,
+        "essay_tokens": 112,
+        "overlap": 24,
+        "max_chunks": 32,
+        "source_tokens": 64,
+        "source_overlap": 16,
+        "source_top_k": 2,
+        "neighbor_words": 18
+      },
+      "model": {
+        "document_dim": 128,
+        "document_layers": 2,
+        "heads": 4,
+        "dropout": 0.15,
+        "max_chunks": 32,
+        "encoder_microbatch": 8
+      },
+      "pretrain_epochs": 3,
+      "finetune_epochs": 6,
+      "pretrain_unfreeze_last": 0,
+      "finetune_unfreeze_last": 0,
+      "doc_batch": 4,
+      "span_batch": 16,
+      "pair_batch": 2,
+      "accum": 4,
+      "span_per_epoch": 50000,
+      "pairs_per_epoch": 4096,
+      "target_span_replay": 10000,
+      "target_doc_replay": 1500,
+      "span_val_limit": 0,
+      "cache_frozen": true,
+      "lr_heads": 0.0003,
+      "lr_encoder": 1e-05,
+      "weight_decay": 0.01
+    },
+    "nli-frozen": {
+      "encoder": "cross-encoder/nli-deberta-v3-small",
+      "encoder_revision": null,
+      "input": {
+        "max_sequence": 320,
+        "essay_tokens": 144,
+        "overlap": 28,
+        "max_chunks": 32,
+        "source_tokens": 72,
+        "source_overlap": 16,
+        "source_top_k": 2,
+        "neighbor_words": 18
+      },
+      "model": {
+        "document_dim": 192,
+        "document_layers": 2,
+        "heads": 4,
+        "dropout": 0.15,
+        "max_chunks": 32,
+        "encoder_microbatch": 2
+      },
+      "pretrain_epochs": 3,
+      "finetune_epochs": 6,
+      "pretrain_unfreeze_last": 0,
+      "finetune_unfreeze_last": 0,
+      "doc_batch": 3,
+      "span_batch": 12,
+      "pair_batch": 2,
+      "accum": 4,
+      "span_per_epoch": 50000,
+      "pairs_per_epoch": 4096,
+      "target_span_replay": 10000,
+      "target_doc_replay": 1500,
+      "span_val_limit": 0,
+      "cache_frozen": true,
+      "lr_heads": 0.0003,
+      "lr_encoder": 1.5e-05,
+      "weight_decay": 0.01
+    },
+    "gpu": {
+      "encoder": "cross-encoder/nli-deberta-v3-small",
+      "encoder_revision": null,
+      "input": {
+        "max_sequence": 384,
+        "essay_tokens": 176,
+        "overlap": 32,
+        "max_chunks": 32,
+        "source_tokens": 92,
+        "source_overlap": 20,
+        "source_top_k": 2,
+        "neighbor_words": 18
+      },
+      "model": {
+        "document_dim": 192,
+        "document_layers": 2,
+        "heads": 4,
+        "dropout": 0.15,
+        "max_chunks": 32,
+        "encoder_microbatch": 4
+      },
+      "pretrain_epochs": 3,
+      "finetune_epochs": 6,
+      "pretrain_unfreeze_last": 2,
+      "finetune_unfreeze_last": 2,
+      "doc_batch": 1,
+      "span_batch": 6,
+      "pair_batch": 1,
+      "accum": 8,
+      "span_per_epoch": 60000,
+      "pairs_per_epoch": 4096,
+      "target_span_replay": 10000,
+      "target_doc_replay": 1500,
+      "span_val_limit": 0,
+      "cache_frozen": false,
+      "lr_heads": 0.00025,
+      "lr_encoder": 1.5e-05,
+      "weight_decay": 0.01
+    }
+  },
+  "losses": {
+    "ordinal_weight": 0.3,
+    "trait_weight": 0.4,
+    "human_signal_weight": 0.1,
+    "role_weight": 0.3,
+    "rank_weight": 0.3,
+    "weak_signal_weight": 0.15,
+    "stage_span_weight": 0.7,
+    "replay_span_weight": 0.35,
+    "replay_doc_weight": 0.3
+  },
+  "selection": {
+    "pretrain": "external macro NMSE + 0.03 * (1 - discourse effectiveness macro F1)",
+    "finetune": "target macro NMSE + 0.015 * (1 - higher-score-shorter ranking accuracy) + 0.01 * normalized trait MAE + 0.01 * (1 - external effectiveness macro F1)"
+  },
+  "warning": "Laptop freezes MiniLM; nli-frozen freezes the NLI-pretrained DeBERTa backbone and caches its features; gpu unfreezes the last two DeBERTa layers. Pilot memory and time before full training. Target passage transfer is unvalidated."
+}

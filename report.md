@@ -137,7 +137,7 @@ Robustness vẫn chưa giải quyết: trên held-aside sample trước, H06 par
 
 Selected-checkpoint macro validation: HAN QWK.744668/NMSE.016208; Ridge QWK.692192/NMSE.018279. Đây là portfolio chọn seed/checkpoint riêng theo từng set, **không phải** mean3 seeds .72090 và không phải final-test metrics. Split seed42 tách với training seed. Final-selection schema2 khóa metadata/manifest/checkpoint checksums; cache từng set/model, API vẫn giữ rubric ranges.
 
-[Application config đầy đủ](configs/application-selected-v1.json) có source paths/hashes, seeds và metrics. Source checkpoints, raw data, GloVe và full-text probes không đưa vào Git. Repository chứa mã để đóng gói lại khi đã khôi phục các artifact đó ở đường dẫn ghi trong config; chỉ clone mã không tự có model weights.
+[Application config đầy đủ](configs/application-selected-v1.json) có source paths/hashes, seeds và metrics. Nhánh `improved-model` hiện có sẵn [bundle ứng dụng đã chọn](outputs/application/selected-v1): 8 HAN H06 `.pt`, 8 Ridge `.pkl`, 16 `run.json`, 8 `final-selection.json` và `application-models.json` (41 file, khoảng 39,4 MiB). Đây là chính các checkpoint có checksum trong config, giữ nguyên trọng số và kết quả ở bảng trên. HAN đã chuyển sang định dạng inference của ứng dụng và chứa cả embedding/vocabulary; Ridge chứa pipeline TF-IDF/scaler/regressor đã fit. Không cần dataset hoặc GloVe riêng để chạy demo sau khi cài môi trường. Checkpoint nguồn của các run thử nghiệm khác, raw data, GloVe gốc và full-text probes vẫn ở ngoài Git; cần khôi phục chúng để đóng gói lại hoặc tái lập huấn luyện.
 
 ## Tái lập và kiểm thử
 
@@ -181,6 +181,6 @@ Mọi output mới phải dùng path chưa tồn tại. Commands trên không m�
 
 ## Phạm vi commit và kiểm chứng
 
-Mã nguồn src/, scripts/, tests/, UI8-set integration, README và report.md; manifests/summary8 sets; configs canonical+per-run, validation predictions và bảng metrics số. Không commit ZIP/tar, raw TSV, GloVe, .pt/.pkl, full-text robustness inputs, vocabularies, draft reports hoặc logs tạm. File XLSX đã sửa trước đó không thuộc thay đổi này. Metadata provenance/history phản ánh thời điểm chạy, không đồng nghĩa mọi source SHA vẫn khớp sau các cải tiến application/portability.
+Mã nguồn src/, scripts/, tests/, UI8-set integration, README và report.md; manifests/summary8 sets; configs canonical+per-run, validation predictions và bảng metrics số. Bổ sung duy nhất bundle checkpoint đã chọn ở `outputs/application/selected-v1`; `.gitignore` chỉ mở thư mục này và `.gitattributes` giữ model dưới dạng binary. Không commit ZIP/tar, raw TSV, GloVe gốc, các checkpoint thử nghiệm khác, full-text robustness inputs, vocabularies rời, draft reports hoặc logs tạm. File XLSX đã sửa trước đó không thuộc thay đổi này. Metadata provenance/history phản ánh thời điểm chạy, không đồng nghĩa mọi source SHA vẫn khớp sau các cải tiến application/portability.
 
-Không phát hành model ra production ngoài local app, không huấn luyện thêm hay chạy final-test để chuẩn bị commit. Kiểm tra cuối trên nhánh improved-model sẽ được ghi ở reports/publishing-verification.json.
+Không phát hành model ra production ngoài local app, không huấn luyện thêm hay chạy final-test để chuẩn bị commit. Kiểm chứng source ban đầu ở [publishing-verification.json](reports/publishing-verification.json); kiểm chứng checkpoint bổ sung ở [checkpoint-publishing.json](reports/application-selected-v1/checkpoint-publishing.json). Kiểm thử bundle dùng các bài viết ví dụ trong repo để kiểm tra đủ 16 lựa chọn HTTP khớp predictor trực tiếp, không cần raw dataset.

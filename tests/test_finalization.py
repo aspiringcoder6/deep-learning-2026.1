@@ -203,7 +203,7 @@ class TestHoldoutGate(unittest.TestCase):
 
     def test_legacy_run_and_manifest_hashes_survive_windows_line_endings(self):
         # Run metadata may reference the historical CRLF manifest hash.
-        manifest_bytes = self.manifest_file.read_bytes().replace(b'\n', b'\r\n')
+        manifest_bytes = self.manifest_file.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
         self.manifest_file.write_bytes(manifest_bytes)
         for run in self.runs.values():
             p = run / 'run.json'

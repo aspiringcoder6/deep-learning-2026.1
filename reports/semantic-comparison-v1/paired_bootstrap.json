@@ -1,0 +1,39 @@
+{
+  "scope": "paired resampling of selected frozen validation predictions within each prompt; conditional on validation selection, no independent test or correction for selection",
+  "n_bootstrap": 1000,
+  "seed": 42,
+  "candidates": {
+    "residual": {
+      "qwk": {
+        "mean_delta": 0.02909133830880585,
+        "ci95": [
+          0.01649573079464872,
+          0.041371261494298595
+        ]
+      },
+      "nmse": {
+        "mean_delta": -0.0004931378424661153,
+        "ci95": [
+          -0.0008835304017729685,
+          -0.00011657911028503505
+        ]
+      }
+    },
+    "debiased": {
+      "qwk": {
+        "mean_delta": 0.01810304561663078,
+        "ci95": [
+          0.004362878298527893,
+          0.031654637096876485
+        ]
+      },
+      "nmse": {
+        "mean_delta": -0.00019572823208390276,
+        "ci95": [
+          -0.0005454219760530585,
+          0.00016138315088078302
+        ]
+      }
+    }
+  }
+}

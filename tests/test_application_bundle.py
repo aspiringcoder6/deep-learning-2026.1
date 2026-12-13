@@ -10,7 +10,7 @@ from pathlib import Path
 import torch
 from essay_scoring.__main__ import _selection_entry,_read_selection
 from essay_scoring.artifacts import text_sha256
-from essay_scoring.data import SCORE_RANGES,load_training_split
+from essay_scoring.data import SCORE_RANGES
 from essay_scoring.demo import BaselineServer,DEFAULT_RUNS_ROOT
 from essay_scoring.models.han import HANPredictor
 from essay_scoring.models.ridge import load_ridge
@@ -60,7 +60,7 @@ class ApplicationBundleTest(unittest.TestCase):
         self.assertEqual(catalog['default'],{'essay_set':1,'model':'han'})
         for s in range(1,9):
             state=_read_selection(DEFAULT_RUNS_ROOT/f'set-{s}/final-selection.json',Path(f'data/splits/set-{s}-v1.json'))
-            essay=load_training_split(Path('data/raw/training_set_rel3.tsv'),Path(f'data/splits/set-{s}-v1.json'),s)[0]['validation'][0].text
+            essay=Path(f'demo/examples/all-sets/set-{s}.txt').read_text(encoding='utf-8')
             for model in ('han','ridge'):
                 path=DEFAULT_RUNS_ROOT/f'set-{s}'/state['selections'][model]['run_directory']
                 predictor=HANPredictor.from_path(path/'model.pt',SCORE_RANGES[s],device='cpu') if model=='han' else load_ridge(path/'model.pkl')

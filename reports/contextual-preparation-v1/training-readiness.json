@@ -1,0 +1,264 @@
+{
+  "status": "READY_FOR_USER_TRAINING_ENV_SETUP_AND_REAL_BACKBONE_DRY_RUN",
+  "training_performed": false,
+  "pretrained_model_forward_performed": false,
+  "original_heldout_test_evaluated": false,
+  "legacy_application_promoted": false,
+  "prepared_manifest_sha256": "52b1129c5e7e8d1edc7909dcde2a48995db96f8f627c1d9558bbe84bccb1c837",
+  "prepared_validation": {
+    "external_train": {
+      "essays": 22659,
+      "spans": 130016,
+      "head_labels": {
+        "asap2": 15579,
+        "persuade": 14047
+      },
+      "trait_labels": 0,
+      "source_context_essays": 0,
+      "source_reference_essays": 15579
+    },
+    "external_validation": {
+      "essays": 2515,
+      "spans": 14247,
+      "head_labels": {
+        "asap2": 1728,
+        "persuade": 1545
+      },
+      "trait_labels": 0,
+      "source_context_essays": 0,
+      "source_reference_essays": 1728
+    },
+    "external_pairs_train.jsonl": 1440,
+    "target_train": {
+      "essays": 10384,
+      "spans": 0,
+      "head_labels": {
+        "asap1_1": 1427,
+        "asap1_2": 1440,
+        "asap1_3": 1380,
+        "asap1_4": 1416,
+        "asap1_5": 1445,
+        "asap1_6": 1440,
+        "asap1_7": 1257,
+        "asap1_8": 579
+      },
+      "trait_labels": 45551,
+      "source_context_essays": 5681,
+      "source_reference_essays": 0
+    },
+    "target_validation": {
+      "essays": 1294,
+      "spans": 0,
+      "head_labels": {
+        "asap1_1": 178,
+        "asap1_2": 180,
+        "asap1_3": 172,
+        "asap1_4": 176,
+        "asap1_5": 180,
+        "asap1_6": 180,
+        "asap1_7": 156,
+        "asap1_8": 72
+      },
+      "trait_labels": 5678,
+      "source_context_essays": 708,
+      "source_reference_essays": 0
+    },
+    "target_pairs_train.jsonl": 9316,
+    "target_pairs_validation.jsonl": 754
+  },
+  "preset_validation_only": {
+    "laptop": "PASS",
+    "nli-frozen": "PASS",
+    "gpu": "PASS"
+  },
+  "planned_schedules": {
+    "laptop": {
+      "pretrain": {
+        "epochs": 3,
+        "batches_per_epoch": 9510,
+        "optimizer_steps_per_epoch": 2378,
+        "planned_optimizer_steps": 7134,
+        "tasks": {
+          "external_documents": {
+            "examples": 22659,
+            "batches": 5665
+          },
+          "external_spans": {
+            "examples": 50000,
+            "batches": 3125
+          },
+          "external_pairs": {
+            "examples": 1440,
+            "batches": 720
+          }
+        }
+      },
+      "finetune": {
+        "epochs": 6,
+        "batches_per_epoch": 5644,
+        "optimizer_steps_per_epoch": 1411,
+        "planned_optimizer_steps": 8466,
+        "tasks": {
+          "target_pairs": {
+            "examples": 4096,
+            "batches": 2048
+          },
+          "replay_spans": {
+            "examples": 10000,
+            "batches": 625
+          },
+          "target_documents": {
+            "examples": 10384,
+            "batches": 2596
+          },
+          "replay_documents": {
+            "examples": 1500,
+            "batches": 375
+          }
+        }
+      }
+    },
+    "nli-frozen": {
+      "pretrain": {
+        "epochs": 3,
+        "batches_per_epoch": 12440,
+        "optimizer_steps_per_epoch": 3110,
+        "planned_optimizer_steps": 9330,
+        "tasks": {
+          "external_documents": {
+            "examples": 22659,
+            "batches": 7553
+          },
+          "external_spans": {
+            "examples": 50000,
+            "batches": 4167
+          },
+          "external_pairs": {
+            "examples": 1440,
+            "batches": 720
+          }
+        }
+      },
+      "finetune": {
+        "epochs": 6,
+        "batches_per_epoch": 6844,
+        "optimizer_steps_per_epoch": 1711,
+        "planned_optimizer_steps": 10266,
+        "tasks": {
+          "target_documents": {
+            "examples": 10384,
+            "batches": 3462
+          },
+          "target_pairs": {
+            "examples": 4096,
+            "batches": 2048
+          },
+          "replay_spans": {
+            "examples": 10000,
+            "batches": 834
+          },
+          "replay_documents": {
+            "examples": 1500,
+            "batches": 500
+          }
+        }
+      }
+    },
+    "gpu": {
+      "pretrain": {
+        "epochs": 3,
+        "batches_per_epoch": 34099,
+        "optimizer_steps_per_epoch": 4263,
+        "planned_optimizer_steps": 12789,
+        "tasks": {
+          "external_spans": {
+            "examples": 60000,
+            "batches": 10000
+          },
+          "external_documents": {
+            "examples": 22659,
+            "batches": 22659
+          },
+          "external_pairs": {
+            "examples": 1440,
+            "batches": 1440
+          }
+        }
+      },
+      "finetune": {
+        "epochs": 6,
+        "batches_per_epoch": 17647,
+        "optimizer_steps_per_epoch": 2206,
+        "planned_optimizer_steps": 13236,
+        "tasks": {
+          "replay_spans": {
+            "examples": 10000,
+            "batches": 1667
+          },
+          "target_documents": {
+            "examples": 10384,
+            "batches": 10384
+          },
+          "target_pairs": {
+            "examples": 4096,
+            "batches": 4096
+          },
+          "replay_documents": {
+            "examples": 1500,
+            "batches": 1500
+          }
+        }
+      }
+    }
+  },
+  "offline_contract_tests": {
+    "status": "PASS",
+    "count": 9,
+    "scope": "Fake tokenizer and toy encoder; shape, masked/ordinal objectives, synthetic gradient graph without parameter updates, source context, alignment, freeze/cache, deterministic schedules, metrics, review offsets/sensitivity, simulated interruption/resume/phase handoff with no parameter updates. No real-model fitting."
+  },
+  "cli_help_checks": {
+    "train_contextual_aes.py": "PASS",
+    "review_contextual_aes.py": "PASS",
+    "evaluate_contextual_challenge.py": "PASS"
+  },
+  "syntax_check": {
+    "status": "PASS",
+    "python_files": 16
+  },
+  "local_environment": {
+    "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:05:56) [MSC v.1942 64 bit (AMD64)]",
+    "torch": "2.14.1+cpu",
+    "torch_cuda_available": false,
+    "transformers_installed": false,
+    "gpu": "RTX 3050 Ti Laptop GPU, 4096 MiB; Driver 572.70, CUDA 12.8 reported by nvidia-smi"
+  },
+  "limitations": [
+    "External assigned readings are reference-only, not full source text. Full original reading excerpts are available for sets 3-6.",
+    "Actual pretrained encoder and tokenizer need installation/download in network-enabled training environment. A real-backbone forward-only dry run has not yet been executed.",
+    "No pretrained or trained contextual checkpoint exists; accuracy gains remain unmeasured.",
+    "Original prompt passage scores are unvalidated transfer; ablation sensitivities do not sum to rubric points.",
+    "Conservative full-essay insufficiency and repetition rules route manual review, not human grades."
+  ],
+  "code_sha256": "31da0c8cc288b816a0fc0ee03c86f653ea03cbca96318fa2dcf2569e415b7238",
+  "artifact_hashes": {
+    "configs/contextual-training-v1.json": "2d09576cc491de9636989869f887df040c3e6b256c04e36f4997b6f23a303b95",
+    "docs/contextual-training-guide.md": "e68e06686906bbd1fa744b8cc32fccc5b21a61482f0a52c233d16ea32b101521",
+    "requirements-contextual.txt": "b1541fbb26ab9cbd5a10ccc959306b50ac56045245ce63e2726f1567134de438",
+    "scripts/evaluate_contextual_challenge.py": "0d0c07b9ed3802ba3f6f70c7796fe9c382d512e5175b9b64efed838873b1afde",
+    "scripts/prepare_contextual_data.py": "f4d0bf71b78d42579382a8cf4fd80ec3c8a5136c3175a74afeaed157d080073f",
+    "scripts/review_contextual_aes.py": "3c24b5d8859d60238101ca5b51198aed670ce99dc2ec41f907176b9bc360cb11",
+    "scripts/train_contextual_aes.py": "ee072623bf0318dda8d68641a55decbdb1b1f8ea3c6e88176f73931623a720a5",
+    "src/essay_scoring/contextual/__init__.py": "c950a822f92a4af82658f13b8d3fcb4af84b11280e66c5197d4fd900137be746",
+    "src/essay_scoring/contextual/dedupe.py": "3c3eb6ec5d75cf24823569521bcf6a06d3530f790bff0e4d8f8a5676c360ba1e",
+    "src/essay_scoring/contextual/evaluation.py": "13e6d50758fd2206f3c73161fd8e79cfa75a11c48abc7cf2f452f34a2a2722e6",
+    "src/essay_scoring/contextual/inputs.py": "9f8c4704345166c077cabed04c0078d19228bf8a1dfcb6430670cf994de738ee",
+    "src/essay_scoring/contextual/model.py": "42f1deb7fc13fb75a158bea9c7299341ba4a3ff272dc459fcdfea9ceeecf1768",
+    "src/essay_scoring/contextual/objectives.py": "8aa24c338fed568cb39762477eb9d0945d1868d2ae5ae5349fdb9ace0961b337",
+    "src/essay_scoring/contextual/predictor.py": "38f5815ad263c4cc93175d5765fa6ef951f35f3d29bb47991bdbde300fd328fc",
+    "src/essay_scoring/contextual/prepare.py": "067de190ba0c792d2f40b5fc325ff5789eb120f87bbd4db99944ff92ab580f02",
+    "src/essay_scoring/contextual/schedule.py": "4002ba0f2cc9973a7b551b4ed7536cc41f54a7bdb60ba8f6d9451fe4c538653f",
+    "src/essay_scoring/contextual/schema.py": "575b19344a5f9d51725126244480fb1b4eaa5efc4f82069004388e9c3b726355",
+    "src/essay_scoring/contextual/training.py": "1ab254707a1df782d96cc99def0d0b3f23a4b09247562aebdab04b8f8ae80127",
+    "tests/test_contextual_pipeline.py": "758f3fce1717695b66230694bb6bcfc5d175f55a1198f75ce1e9e3c01fabbcc8"
+  }
+}

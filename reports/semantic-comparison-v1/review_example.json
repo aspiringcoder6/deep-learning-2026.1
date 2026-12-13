@@ -1,0 +1,176 @@
+{
+  "essay": "Computers make information easier to access. Students can use educational resources to review difficult lessons, develop new skills and collaborate with classmates.\n\nHowever, constant notifications can interrupt concentration. Schools should teach students to use digital tools responsibly instead of banning technology completely.\n\nMy dog likes playing outside. She sleeps next to the sofa every evening.",
+  "review": {
+    "essay_set": 1,
+    "prediction": {
+      "score": 4.509052753448486,
+      "normalized_score": 0.25090527534484863,
+      "baseline_score": 6.802292585372925,
+      "traits": {
+        "content": {
+          "score": 1.7100200653076172,
+          "min": 1,
+          "max": 6
+        },
+        "organization": {
+          "score": 1.5356575921177864,
+          "min": 1,
+          "max": 6
+        },
+        "word_choice": {
+          "score": 1.583740919828415,
+          "min": 1,
+          "max": 6
+        },
+        "sentence_fluency": {
+          "score": 1.6710783392190933,
+          "min": 1,
+          "max": 6
+        },
+        "conventions": {
+          "score": 1.626107007265091,
+          "min": 1,
+          "max": 6
+        }
+      },
+      "relevance_signal": 0.9404582381248474,
+      "adequacy_signal": 0.009013228118419647,
+      "signals_calibrated": false,
+      "source_passage_conditioned": false
+    },
+    "spans": [
+      {
+        "start": 0,
+        "end": 164,
+        "text": "Computers make information easier to access. Students can use educational resources to review difficult lessons, develop new skills and collaborate with classmates.",
+        "score_without_span": 3.754266619682312,
+        "delta_raw": 0.7547861337661743,
+        "delta_normalized": 0.07547861337661743,
+        "trait_deltas": [
+          {
+            "trait": "conventions",
+            "delta_raw": 0.11287137866020203,
+            "delta_normalized": 0.022574275732040405
+          },
+          {
+            "trait": "organization",
+            "delta_raw": 0.1095985621213913,
+            "delta_normalized": 0.02191971242427826
+          },
+          {
+            "trait": "word_choice",
+            "delta_raw": 0.08503347635269165,
+            "delta_normalized": 0.01700669527053833
+          },
+          {
+            "trait": "content",
+            "delta_raw": 0.05007222294807434,
+            "delta_normalized": 0.010014444589614868
+          },
+          {
+            "trait": "sentence_fluency",
+            "delta_raw": 0.048270486295223236,
+            "delta_normalized": 0.009654097259044647
+          }
+        ],
+        "exact_repeated_span": false,
+        "model_sensitivity": "positive"
+      },
+      {
+        "start": 166,
+        "end": 331,
+        "text": "However, constant notifications can interrupt concentration. Schools should teach students to use digital tools responsibly instead of banning technology completely.",
+        "score_without_span": 4.087690234184265,
+        "delta_raw": 0.4213625192642212,
+        "delta_normalized": 0.04213625192642212,
+        "trait_deltas": [
+          {
+            "trait": "content",
+            "delta_raw": 0.0747767835855484,
+            "delta_normalized": 0.01495535671710968
+          },
+          {
+            "trait": "sentence_fluency",
+            "delta_raw": 0.0611443817615509,
+            "delta_normalized": 0.01222887635231018
+          },
+          {
+            "trait": "organization",
+            "delta_raw": 0.05438704043626785,
+            "delta_normalized": 0.01087740808725357
+          },
+          {
+            "trait": "word_choice",
+            "delta_raw": 0.04972334951162338,
+            "delta_normalized": 0.009944669902324677
+          },
+          {
+            "trait": "conventions",
+            "delta_raw": 0.02450302243232727,
+            "delta_normalized": 0.004900604486465454
+          }
+        ],
+        "exact_repeated_span": false,
+        "model_sensitivity": "positive"
+      },
+      {
+        "start": 333,
+        "end": 405,
+        "text": "My dog likes playing outside. She sleeps next to the sofa every evening.",
+        "score_without_span": 4.6488372683525085,
+        "delta_raw": -0.13978451490402222,
+        "delta_normalized": -0.013978451490402222,
+        "trait_deltas": [
+          {
+            "trait": "conventions",
+            "delta_raw": -0.09906686842441559,
+            "delta_normalized": -0.019813373684883118
+          },
+          {
+            "trait": "word_choice",
+            "delta_raw": -0.0612407922744751,
+            "delta_normalized": -0.01224815845489502
+          },
+          {
+            "trait": "organization",
+            "delta_raw": -0.05936086177825928,
+            "delta_normalized": -0.011872172355651855
+          },
+          {
+            "trait": "content",
+            "delta_raw": -0.042236000299453735,
+            "delta_normalized": -0.008447200059890747
+          },
+          {
+            "trait": "sentence_fluency",
+            "delta_raw": -0.01727364957332611,
+            "delta_normalized": -0.003454729914665222
+          }
+        ],
+        "exact_repeated_span": false,
+        "model_sensitivity": "small"
+      }
+    ],
+    "status": "experimental_unvalidated_feedback",
+    "span_count_total": 3,
+    "span_count_analyzed": 3,
+    "span_limit": 30,
+    "input_diagnostics": {
+      "word_count": 55,
+      "unique_word_count": 49,
+      "length_z_from_train": -3.0,
+      "source_required": false,
+      "source_passage_conditioned": false,
+      "chunks": 6,
+      "model_max_chunks": 48,
+      "model_max_words": 64,
+      "truncated": false
+    },
+    "limitation": "Score sensitivity after omission with explicit length features held constant; not additive or human-validated strong/weak judgments. Context and visible chunk count still change.",
+    "model": "Trait-refined HAN (experimental)",
+    "rubric": {
+      "min": 2,
+      "max": 12
+    }
+  }
+}

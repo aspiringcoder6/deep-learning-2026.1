@@ -1,0 +1,448 @@
+{
+  "status": "PASS",
+  "prepared_path": "data\\processed\\contextual-v1",
+  "manifest_sha256": "52b1129c5e7e8d1edc7909dcde2a48995db96f8f627c1d9558bbe84bccb1c837",
+  "verification": {
+    "external_train": {
+      "essays": 22659,
+      "spans": 130016,
+      "head_labels": {
+        "asap2": 15579,
+        "persuade": 14047
+      },
+      "trait_labels": 0,
+      "source_context_essays": 0,
+      "source_reference_essays": 15579
+    },
+    "external_validation": {
+      "essays": 2515,
+      "spans": 14247,
+      "head_labels": {
+        "asap2": 1728,
+        "persuade": 1545
+      },
+      "trait_labels": 0,
+      "source_context_essays": 0,
+      "source_reference_essays": 1728
+    },
+    "external_pairs_train.jsonl": 1440,
+    "target_train": {
+      "essays": 10384,
+      "spans": 0,
+      "head_labels": {
+        "asap1_1": 1427,
+        "asap1_2": 1440,
+        "asap1_3": 1380,
+        "asap1_4": 1416,
+        "asap1_5": 1445,
+        "asap1_6": 1440,
+        "asap1_7": 1257,
+        "asap1_8": 579
+      },
+      "trait_labels": 45551,
+      "source_context_essays": 5681,
+      "source_reference_essays": 0
+    },
+    "target_validation": {
+      "essays": 1294,
+      "spans": 0,
+      "head_labels": {
+        "asap1_1": 178,
+        "asap1_2": 180,
+        "asap1_3": 172,
+        "asap1_4": 176,
+        "asap1_5": 180,
+        "asap1_6": 180,
+        "asap1_7": 156,
+        "asap1_8": 72
+      },
+      "trait_labels": 5678,
+      "source_context_essays": 708,
+      "source_reference_essays": 0
+    },
+    "target_pairs_train.jsonl": 9316,
+    "target_pairs_validation.jsonl": 754
+  },
+  "schema_version": 1,
+  "seed": 42,
+  "external_validation_fraction": 0.1,
+  "source_hashes": {
+    "asap2": "ff4e86d460c7a5309317d57b9463cc9d532d613866f9c250ba3df03aeddf1cb4",
+    "persuade": "f61319edd8bf16a982711ea0399fad59c05afaec05cdf0767f16a2c05c467e23",
+    "asap1": "cf04127eaff3224ce4aab64654e62e5738d3d672c61bb998546dd1674c60d312"
+  },
+  "sources": {
+    "asap2": "https://github.com/scrosseye/ASAP_2.0",
+    "persuade": "https://github.com/scrosseye/persuade_corpus_2.0",
+    "asappp": "https://lwsam.github.io/ASAP%2B%2B/lrec2018.html"
+  },
+  "persuade_audit": {
+    "rows": 173266,
+    "unlabeled_discourse_rows": 28976,
+    "labeled_discourse_rows": 144280,
+    "inconsistent_essay_rows": 10,
+    "unresolved_spans": 4,
+    "unique_essay_ids": 15593,
+    "excluded_conflicting_or_blank_essays": 1,
+    "retained_essays": 15592,
+    "verified_spans": 144263,
+    "essays_with_verified_spans": 15592
+  },
+  "alignment": {
+    "reported_offset": 72875,
+    "unique_exact_search": 70545,
+    "disambiguated_exact_search": 856
+  },
+  "merge_audit": {
+    "rows": 17307,
+    "asap2_only": 9582,
+    "merged_overlap": 7725,
+    "exact_raw_text_overlap": 7724,
+    "same_holistic_overlap": 7725,
+    "distinct_external_before_near_duplicate_grouping": 25174
+  },
+  "duplicate_audit": {
+    "target_hash_only_rows": 12976,
+    "external_before": 25174,
+    "external_after": 25174,
+    "direct_target_matches": 0,
+    "near_target_matches": 0,
+    "excluded_entire_groups": 0,
+    "verified_near_external_edges": 4,
+    "verified_near_target_edges": 0,
+    "candidate_jaccard_comparisons": 1867,
+    "group_size_histogram": {
+      "1": 25164,
+      "2": 5
+    },
+    "group_count": 25169,
+    "policy": {
+      "canonical_and_lexical_hash": true,
+      "shingle_words": 5,
+      "bottom_k": 32,
+      "minimum_shared_sketch_hashes": 5,
+      "max_bucket": 96,
+      "jaccard_threshold": 0.9,
+      "near_duplicate_check_is_heuristic": true,
+      "holdout_text_used_only_for_hash_based_contamination_exclusion": true
+    }
+  },
+  "target_trait_audit": {
+    "dataset_sha256": "cf04127eaff3224ce4aab64654e62e5738d3d672c61bb998546dd1674c60d312",
+    "sets": {
+      "1": {
+        "file": "Prompt-1.csv",
+        "git_blob_sha": "6598027d3ee214e8db8d418b426aa373ae158a71",
+        "sha256": "94cfbddd1587ceb73718748a45a2a721f41a82b5ceac808a726d554ec635ba40",
+        "unavailable_allowed_ids": 0,
+        "conflicting_allowed_ids": 0,
+        "train_count": 1427,
+        "train_has_traits": 1427,
+        "validation_count": 178,
+        "validation_has_traits": 178
+      },
+      "2": {
+        "file": "Prompt-2.csv",
+        "git_blob_sha": "44d39b971fcb57accc9be436a06938ba0385e7d2",
+        "sha256": "0ce13845b51bbe842e964e92c91789b1b46ebbb1a8a22799c0e338e5ab74f25c",
+        "unavailable_allowed_ids": 2,
+        "conflicting_allowed_ids": 1,
+        "train_count": 1440,
+        "train_has_traits": 1438,
+        "validation_count": 180,
+        "validation_has_traits": 180
+      },
+      "3": {
+        "file": "Prompt-3.csv",
+        "git_blob_sha": "661af051eefbff4d7bc94cc38bd3608d4334d2e9",
+        "sha256": "df34948746f2a961f07cbe651769abd940ad944c2b76962501bf843032153f08",
+        "unavailable_allowed_ids": 0,
+        "conflicting_allowed_ids": 0,
+        "train_count": 1380,
+        "train_has_traits": 1380,
+        "validation_count": 172,
+        "validation_has_traits": 172
+      },
+      "4": {
+        "file": "Prompt-4.csv",
+        "git_blob_sha": "026f9a934a375d243d3b68f209faa850ab6b3c0a",
+        "sha256": "6b804b0a0e6d9144c3c04c77706736f5eb2ea569dc7fc093e742945252615893",
+        "unavailable_allowed_ids": 0,
+        "conflicting_allowed_ids": 0,
+        "train_count": 1416,
+        "train_has_traits": 1416,
+        "validation_count": 176,
+        "validation_has_traits": 176
+      },
+      "5": {
+        "file": "Prompt-5.csv",
+        "git_blob_sha": "8f199a539faeca1f84b4a0cb377a79aef5fd8832",
+        "sha256": "c0e8267dd074056b58fc8fe5c5c17df06571aef7d225bfb08e5af9cdc75cf804",
+        "unavailable_allowed_ids": 0,
+        "conflicting_allowed_ids": 0,
+        "train_count": 1445,
+        "train_has_traits": 1445,
+        "validation_count": 180,
+        "validation_has_traits": 180
+      },
+      "6": {
+        "file": "Prompt-6.csv",
+        "git_blob_sha": "3b8f385864f77364c2fe4fae1d2200bd056e53a9",
+        "sha256": "caa03f092ce7b724cb0eaec237d059495f3c9823374f844db430bfcdea019dba",
+        "unavailable_allowed_ids": 0,
+        "conflicting_allowed_ids": 0,
+        "train_count": 1440,
+        "train_has_traits": 1440,
+        "validation_count": 180,
+        "validation_has_traits": 180
+      },
+      "7": {
+        "source": "native original rater1/rater2 mean",
+        "unavailable_allowed_ids": 0,
+        "train_count": 1257,
+        "train_has_traits": 1257,
+        "validation_count": 156,
+        "validation_has_traits": 156
+      },
+      "8": {
+        "source": "native original rater1/rater2 mean",
+        "unavailable_allowed_ids": 0,
+        "train_count": 579,
+        "train_has_traits": 579,
+        "validation_count": 72,
+        "validation_has_traits": 72
+      }
+    },
+    "trait_order": [
+      "content",
+      "organization",
+      "word_choice",
+      "sentence_fluency",
+      "conventions",
+      "prompt_adherence",
+      "language",
+      "narrativity",
+      "style",
+      "voice"
+    ],
+    "native_target_policy": "mean first two raters, native per-rater range; third retained in raw file only"
+  },
+  "original_split_hashes": {
+    "1": "3d13ce6884f2ac9e391436565a5df9bbabc0a573920468fa6994e16ee452d05d",
+    "2": "28e857615adc1f94ddcdedcbed94dffa98525ddaeed5a0102869766eb511987d",
+    "3": "b32b1500f19ffea9f3dfb7fa8322899526199a05b0f3dbe45dbf5fa2fddfc7d0",
+    "4": "85091ad4c5d2c60086e416bd16eb10233e0d35d3ff03ce0efd9a48b3beb34ae4",
+    "5": "3c4dc304db532fb368789ca9128ad1907440580249ef7c96523df40cc1826972",
+    "6": "b0e9384e66ace46c336cddeb13dd10456d4f5108b7dfc6d08c22b99ab4667e2c",
+    "7": "8335304bfba33078a690a0bb9b8248afc2cfce88cd00f1017e8700923c8bf73b",
+    "8": "24397fb7188e30d99eec9fc24deee0db29355a482fb196f682f9a8ef8f3088ea"
+  },
+  "length_pair_file_sha256": "6591d88d519883847831ef818d1074fca1e49a0c17bb67e8da376da6586589bd",
+  "normalized_context_provenance_sha256": "bf9a8634b8e8682ba89a97afe15bce946f2da03ac6253ea0b9ad93f0b3462338",
+  "summary": {
+    "external_train": {
+      "essays": 22659,
+      "contexts": 20,
+      "head_labels": {
+        "asap2": 15579,
+        "persuade": 14047
+      },
+      "effectiveness": {
+        "Adequate": 102047,
+        "Effective": 22187,
+        "Ineffective": 5782
+      },
+      "discourse_roles": {
+        "Position": 13892,
+        "Claim": 45167,
+        "Counterclaim": 5253,
+        "Rebuttal": 3927,
+        "Evidence": 41196,
+        "Concluding Statement": 12166,
+        "Lead": 8415
+      },
+      "traits": {},
+      "by_target_prompt": {},
+      "source_context_essays": 0,
+      "span_labels": 130016,
+      "source_reference_essays": 15579
+    },
+    "external_validation": {
+      "essays": 2515,
+      "contexts": 16,
+      "head_labels": {
+        "asap2": 1728,
+        "persuade": 1545
+      },
+      "effectiveness": {
+        "Adequate": 11176,
+        "Ineffective": 679,
+        "Effective": 2392
+      },
+      "discourse_roles": {
+        "Position": 1523,
+        "Claim": 5031,
+        "Evidence": 4498,
+        "Concluding Statement": 1336,
+        "Lead": 886,
+        "Counterclaim": 564,
+        "Rebuttal": 409
+      },
+      "traits": {},
+      "by_target_prompt": {},
+      "source_context_essays": 0,
+      "span_labels": 14247,
+      "source_reference_essays": 1728
+    },
+    "target_train": {
+      "essays": 10384,
+      "contexts": 8,
+      "head_labels": {
+        "asap1_1": 1427,
+        "asap1_2": 1440,
+        "asap1_3": 1380,
+        "asap1_4": 1416,
+        "asap1_5": 1445,
+        "asap1_6": 1440,
+        "asap1_7": 1257,
+        "asap1_8": 579
+      },
+      "effectiveness": {},
+      "discourse_roles": {},
+      "traits": {
+        "content": 10382,
+        "organization": 4701,
+        "word_choice": 3444,
+        "sentence_fluency": 3444,
+        "conventions": 4701,
+        "prompt_adherence": 5681,
+        "language": 5681,
+        "narrativity": 5681,
+        "style": 1257,
+        "voice": 579
+      },
+      "by_target_prompt": {
+        "1": 1427,
+        "2": 1440,
+        "3": 1380,
+        "4": 1416,
+        "5": 1445,
+        "6": 1440,
+        "7": 1257,
+        "8": 579
+      },
+      "source_context_essays": 5681,
+      "span_labels": 0,
+      "source_reference_essays": 0
+    },
+    "target_validation": {
+      "essays": 1294,
+      "contexts": 8,
+      "head_labels": {
+        "asap1_1": 178,
+        "asap1_2": 180,
+        "asap1_3": 172,
+        "asap1_4": 176,
+        "asap1_5": 180,
+        "asap1_6": 180,
+        "asap1_7": 156,
+        "asap1_8": 72
+      },
+      "effectiveness": {},
+      "discourse_roles": {},
+      "traits": {
+        "content": 1294,
+        "organization": 586,
+        "word_choice": 430,
+        "sentence_fluency": 430,
+        "conventions": 586,
+        "prompt_adherence": 708,
+        "language": 708,
+        "narrativity": 708,
+        "style": 156,
+        "voice": 72
+      },
+      "by_target_prompt": {
+        "1": 178,
+        "2": 180,
+        "3": 172,
+        "4": 176,
+        "5": 180,
+        "6": 180,
+        "7": 156,
+        "8": 72
+      },
+      "source_context_essays": 708,
+      "span_labels": 0,
+      "source_reference_essays": 0
+    },
+    "pair_counts": {
+      "external_pairs_train.jsonl": {
+        "wrong_prompt": 1440
+      },
+      "target_pairs_train.jsonl": {
+        "human_length_rank": 6628,
+        "truncated": 768,
+        "repetition": 768,
+        "wrong_prompt": 1152
+      },
+      "target_pairs_validation.jsonl": {
+        "human_length_rank": 754
+      }
+    }
+  },
+  "files": {
+    "external_train.jsonl": {
+      "rows": 22659,
+      "bytes": 80167117,
+      "sha256": "dd413a4634b7cba5fb691ba0dbbbd392b387a540cd29095a523a30f2b94d9d50"
+    },
+    "external_validation.jsonl": {
+      "rows": 2515,
+      "bytes": 8891702,
+      "sha256": "216db85c9d5f7fd785bc02885fb3b5747dc88f427af0b3b27b1ec494bfd223c0"
+    },
+    "target_train.jsonl": {
+      "rows": 10384,
+      "bytes": 17539385,
+      "sha256": "3e8a2e8416c8547277c89654dc22b0e62b97be703589e9247674e42a24511ddf"
+    },
+    "target_validation.jsonl": {
+      "rows": 1294,
+      "bytes": 2148077,
+      "sha256": "cff63678778d1ab68ad2e8eebf94587235d6ada6e7870ef47948b1f90f965685"
+    },
+    "external_pairs_train.jsonl": {
+      "rows": 1440,
+      "bytes": 252733,
+      "sha256": "93c612e7865d2171445210095065644bf63b0031308ec262b9db163408683f11"
+    },
+    "target_pairs_train.jsonl": {
+      "rows": 9316,
+      "bytes": 3274448,
+      "sha256": "fb061e000505ace409ebf67c884b8c282c968510553afdf4e8a402fa4201b3a7"
+    },
+    "target_pairs_validation.jsonl": {
+      "rows": 754,
+      "bytes": 124041,
+      "sha256": "48b172d4c8eab23c65a4f0cc9cfb6b37bec9880a4a0802c46bc94281cb260309"
+    },
+    "contexts.json": {
+      "bytes": 55912,
+      "sha256": "33eba1044c3b6c2a5f9b1df0a644d560b5147961e801c09baeb1509c081aa7cf"
+    },
+    "length_stats.json": {
+      "bytes": 10178,
+      "sha256": "2d421c84e2f5bcc394db84eef2f4b023ece2617b1f5602dabc0ba88b76248a72"
+    }
+  },
+  "policies": {
+    "external_split": "stratified essay groups; no writer IDs available; only author training CSVs",
+    "overlap": "one canonical matched essay, separate known corpus labels; no demographic columns",
+    "target_split": "frozen original IDs; no holdout examples or grades exported",
+    "span_labels": "verified exact/whitespace-equivalent character offsets; uncertain labels excluded",
+    "synthetic_rank": "train-only weak supervision, no invented holistic scores; human validation pairs used for metrics only",
+    "all_training": "not executed by preparation",
+    "source_context": "original sets 3-6 have full reading passages; external source fields are references only"
+  }
+}
