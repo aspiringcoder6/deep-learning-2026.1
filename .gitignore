@@ -41,3 +41,18 @@ vocabularies.json
 protected_before.json
 **/drafts/
 *.log
+
+# Publish only the selected, ready-to-run application bundle.
+!/outputs/application/
+/outputs/application/*
+!/outputs/application/selected-v1/
+/outputs/application/selected-v1/**
+!/outputs/application/selected-v1/application-models.json
+!/outputs/application/selected-v1/set-*/
+!/outputs/application/selected-v1/set-*/final-selection.json
+!/outputs/application/selected-v1/set-*/han-h06-seed-4[23]/
+!/outputs/application/selected-v1/set-*/han-h06-seed-4[23]/run.json
+!/outputs/application/selected-v1/set-*/han-h06-seed-4[23]/model.pt
+!/outputs/application/selected-v1/set-*/ridge-*/
+!/outputs/application/selected-v1/set-*/ridge-*/run.json
+!/outputs/application/selected-v1/set-*/ridge-*/model.pkl

@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "essay_set": 2,
+  "split_version": 1,
+  "dataset_sha256": "cf04127eaff3224ce4aab64654e62e5738d3d672c61bb998546dd1674c60d312",
+  "manifest_sha256": "28e857615adc1f94ddcdedcbed94dffa98525ddaeed5a0102869766eb511987d",
+  "selections": {
+    "han": {
+      "essay_set": 2,
+      "split_version": 1,
+      "dataset_sha256": "cf04127eaff3224ce4aab64654e62e5738d3d672c61bb998546dd1674c60d312",
+      "manifest_sha256": "28e857615adc1f94ddcdedcbed94dffa98525ddaeed5a0102869766eb511987d",
+      "model": "han",
+      "run_directory": "han-h06-seed-43",
+      "validation_metrics": {
+        "qwk": 0.7252570694087404,
+        "mse": 0.2696536337596248
+      },
+      "run_sha256": "33c7c0a3a5c8e2e25c5a1aa88fd87ee4372620e7217344aeab54ecefabefd287",
+      "model_sha256": "4b00a5960c980d1256523ac52a91353081026c29271661d6c1694f9449ad7929",
+      "selection_note": "Application integration: H06-set-2-seed-43; validation NMSE selection only; ridge policy accuracy."
+    },
+    "ridge": {
+      "essay_set": 2,
+      "split_version": 1,
+      "dataset_sha256": "cf04127eaff3224ce4aab64654e62e5738d3d672c61bb998546dd1674c60d312",
+      "manifest_sha256": "28e857615adc1f94ddcdedcbed94dffa98525ddaeed5a0102869766eb511987d",
+      "model": "ridge",
+      "run_directory": "ridge-E1a-alpha-0.1",
+      "validation_metrics": {
+        "qwk": 0.6422398893881784,
+        "mse": 0.3110463135935763
+      },
+      "run_sha256": "67f4b32562d87959e28cdfe0d5ce67cb1269c663f7a59f5fbb85063286519896",
+      "model_sha256": "14c41b4eebe4adec3095b14e20edda6afa2e54eda0990cea6d5ff8e75b723808",
+      "selection_note": "Application integration: E1a-alpha-0.1; validation NMSE selection only; ridge policy accuracy."
+    }
+  }
+}

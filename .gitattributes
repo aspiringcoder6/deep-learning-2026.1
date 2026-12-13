@@ -1,2 +1,4 @@
 *.json text eol=lf
 *.csv text eol=lf
+/outputs/application/selected-v1/**/model.pt binary
+/outputs/application/selected-v1/**/model.pkl binary

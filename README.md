@@ -3,11 +3,11 @@
 Repo này đọc bài luận có nhãn của ASAP-AES, cố định train/validation/test cho từng mã đề, và cung cấp metric QWK/MSE, mô hình Ridge/HAN cùng demo chấm điểm chạy local. Bản bàn giao đầu tiên khảo sát **essay_set 1**. Application hiện ưu tiên **8 set × HAN H06/Ridge được chọn trên validation** tại `outputs/application/selected-v1`; nếu chưa có bundle mới thì dùng bản `outputs/all-sets/mps-v1` lịch sử. Các kết quả Tasks 01–08 vẫn là bản set 1 lịch sử và được giữ nguyên.
 
 
-Báo cáo tổng hợp các cấu hình đã chạy: **[report.md](report.md)**. Cấu hình canonical nằm trong [configs/experiments.json](configs/experiments.json). Git không chứa dataset, GloVe hoặc checkpoint; cần khôi phục artifact local đúng đường dẫn trước khi đóng gói/chạy application.
+Báo cáo tổng hợp các cấu hình đã chạy: **[report.md](report.md)**. Cấu hình canonical nằm trong [configs/experiments.json](configs/experiments.json). Nhánh `improved-model` chứa sẵn **16 checkpoint được chọn cho ứng dụng** tại [outputs/application/selected-v1](outputs/application/selected-v1), cùng metadata và checksum (41 file, khoảng 39,4 MiB). Dataset, GloVe gốc và checkpoint của các run thử nghiệm khác vẫn không có trong Git.
 
 ## Application với model được chọn trên validation
 
-Chạy ứng dụng sau khi đã đóng gói checkpoint:
+Sau khi clone nhánh `improved-model` và cài môi trường theo hướng dẫn bên dưới, chạy trực tiếp với checkpoint đã có trong repo; inference không cần dataset ASAP hoặc file GloVe riêng:
 
 ```sh
 .venv/bin/python -m essay_scoring.demo
@@ -32,7 +32,7 @@ HAN giữ 48 chunks × 64 token, BiGRU hidden32 mỗi chiều và attention cả
 
 Theo lựa chọn ưu tiên accuracy, bundle dùng cả các Ridge thêm độ dài ở set1/3/5. Chúng vẫn dễ tăng điểm với nội dung lặp. HAN cũng chưa giải quyết hoàn toàn repetition/UNK; app không có bộ phát hiện off-topic đã calibrate.
 
-`outputs/application/selected-v1/application-models.json` lưu nguồn checkpoint, seed, validation metrics và checksum. Mỗi cặp được khóa bằng final-selection schema2. Metrics của các checkpoint đã được chọn không phải mean3 seeds hoặc final-test metrics; validation selection có optimistic bias. Các bảng v1/MPS ở phần dưới là lịch sử.
+[application-models.json](outputs/application/selected-v1/application-models.json) lưu nguồn checkpoint, seed, validation metrics và checksum, khớp [configs/application-selected-v1.json](configs/application-selected-v1.json). Mỗi cặp được khóa bằng final-selection schema2. Git lưu trực tiếp các file model, không cần Git LFS hoặc tải ZIP để chạy bundle này. Metrics của các checkpoint đã được chọn không phải mean3 seeds hoặc final-test metrics; validation selection có optimistic bias. Các bảng v1/MPS ở phần dưới là lịch sử.
 
 Đóng gói lại vào đường dẫn mới từ các experiment artifacts hiện có, không train hoặc chạy test:
 
