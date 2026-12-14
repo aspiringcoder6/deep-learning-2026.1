@@ -1,0 +1,628 @@
+{
+  "scope": "New authored explicit minimal-pair source fact diagnostics, not student grades or a target-domain NLI benchmark. Hand-picked premise (oracle) is optimistic; actual retrieval results are reported separately.",
+  "original_nli_checkpoint": "cross-encoder/nli-deberta-v3-small",
+  "revision": "fa2804872c3b4bd748f38c0185cc85775361e735",
+  "claims": 16,
+  "cases": [
+    {
+      "essay_set": 3,
+      "oracle_source_offsets": [
+        2387,
+        2660
+      ],
+      "claims": [
+        {
+          "claim": "The flat road was replaced by rolling hills.",
+          "expected": "entailment",
+          "oracle": {
+            "contradiction": 0.0016174529446288943,
+            "entailment": 0.0033975010737776756,
+            "neutral": 0.9949849843978882
+          },
+          "oracle_prediction": "neutral",
+          "retrieved": [
+            {
+              "start": 2330,
+              "end": 2640,
+              "retrieval_score": 25.550778023660317,
+              "probabilities": {
+                "contradiction": 0.0024842636194080114,
+                "entailment": 0.003091715509071946,
+                "neutral": 0.994424045085907
+              }
+            },
+            {
+              "start": 0,
+              "end": 332,
+              "retrieval_score": 4.459954341117814,
+              "probabilities": {
+                "contradiction": 0.003782068844884634,
+                "entailment": 0.0033638416789472103,
+                "neutral": 0.9928540587425232
+              }
+            }
+          ],
+          "top1_prediction": "neutral",
+          "most_decisive_prediction": "neutral"
+        },
+        {
+          "claim": "The road stayed flat and had no hills.",
+          "expected": "contradiction",
+          "oracle": {
+            "contradiction": 0.9999188184738159,
+            "entailment": 3.647690755315125e-05,
+            "neutral": 4.4692442315863445e-05
+          },
+          "oracle_prediction": "contradiction",
+          "retrieved": [
+            {
+              "start": 2330,
+              "end": 2640,
+              "retrieval_score": 14.793323887949303,
+              "probabilities": {
+                "contradiction": 0.9999221563339233,
+                "entailment": 3.5911507438868284e-05,
+                "neutral": 4.1984803829109296e-05
+              }
+            },
+            {
+              "start": 0,
+              "end": 332,
+              "retrieval_score": 9.091077270796509,
+              "probabilities": {
+                "contradiction": 0.9865781664848328,
+                "entailment": 0.00022746533795725554,
+                "neutral": 0.01319436077028513
+              }
+            }
+          ],
+          "top1_prediction": "contradiction",
+          "most_decisive_prediction": "contradiction"
+        }
+      ]
+    },
+    {
+      "essay_set": 3,
+      "oracle_source_offsets": [
+        1828,
+        2204
+      ],
+      "claims": [
+        {
+          "claim": "The water from the pump was hot and tasted like acid.",
+          "expected": "entailment",
+          "oracle": {
+            "contradiction": 0.003043475328013301,
+            "entailment": 0.8307883739471436,
+            "neutral": 0.16616812348365784
+          },
+          "oracle_prediction": "entailment",
+          "retrieved": [
+            {
+              "start": 1817,
+              "end": 2154,
+              "retrieval_score": 8.833230004697239,
+              "probabilities": {
+                "contradiction": 0.005344036966562271,
+                "entailment": 0.007595407776534557,
+                "neutral": 0.987060546875
+              }
+            },
+            {
+              "start": 2097,
+              "end": 2390,
+              "retrieval_score": 8.717641633210999,
+              "probabilities": {
+                "contradiction": 0.0017490737373009324,
+                "entailment": 0.018585238605737686,
+                "neutral": 0.9796656966209412
+              }
+            }
+          ],
+          "top1_prediction": "neutral",
+          "most_decisive_prediction": "neutral"
+        },
+        {
+          "claim": "The water from the pump was cool and tasted fresh.",
+          "expected": "contradiction",
+          "oracle": {
+            "contradiction": 0.9996090531349182,
+            "entailment": 6.603067595278844e-05,
+            "neutral": 0.00032501440728083253
+          },
+          "oracle_prediction": "contradiction",
+          "retrieved": [
+            {
+              "start": 1817,
+              "end": 2154,
+              "retrieval_score": 12.177763759819221,
+              "probabilities": {
+                "contradiction": 0.9991446733474731,
+                "entailment": 7.596554496558383e-05,
+                "neutral": 0.0007793069235049188
+              }
+            },
+            {
+              "start": 2097,
+              "end": 2390,
+              "retrieval_score": 6.484803729797729,
+              "probabilities": {
+                "contradiction": 0.99164879322052,
+                "entailment": 0.0002757857437245548,
+                "neutral": 0.00807539839297533
+              }
+            }
+          ],
+          "top1_prediction": "contradiction",
+          "most_decisive_prediction": "contradiction"
+        }
+      ]
+    },
+    {
+      "essay_set": 4,
+      "oracle_source_offsets": [
+        4627,
+        4661
+      ],
+      "claims": [
+        {
+          "claim": "Saeng failed her driving test.",
+          "expected": "entailment",
+          "oracle": {
+            "contradiction": 0.000592898519244045,
+            "entailment": 0.00020650729129556566,
+            "neutral": 0.9992005228996277
+          },
+          "oracle_prediction": "neutral",
+          "retrieved": [
+            {
+              "start": 7466,
+              "end": 7566,
+              "retrieval_score": 24.686425702907197,
+              "probabilities": {
+                "contradiction": 0.04098043963313103,
+                "entailment": 0.0004534766776487231,
+                "neutral": 0.9585661292076111
+              }
+            },
+            {
+              "start": 7189,
+              "end": 7539,
+              "retrieval_score": 16.809854486525374,
+              "probabilities": {
+                "contradiction": 0.0031102141365408897,
+                "entailment": 0.0004160177777521312,
+                "neutral": 0.9964737296104431
+              }
+            }
+          ],
+          "top1_prediction": "neutral",
+          "most_decisive_prediction": "neutral"
+        },
+        {
+          "claim": "Saeng passed her driving test.",
+          "expected": "contradiction",
+          "oracle": {
+            "contradiction": 0.9938451051712036,
+            "entailment": 0.00022209086455404758,
+            "neutral": 0.005932748783379793
+          },
+          "oracle_prediction": "contradiction",
+          "retrieved": [
+            {
+              "start": 7466,
+              "end": 7566,
+              "retrieval_score": 24.686425702907197,
+              "probabilities": {
+                "contradiction": 0.9287807941436768,
+                "entailment": 0.00015666786930523813,
+                "neutral": 0.07106253504753113
+              }
+            },
+            {
+              "start": 7189,
+              "end": 7539,
+              "retrieval_score": 16.809854486525374,
+              "probabilities": {
+                "contradiction": 0.002452196553349495,
+                "entailment": 0.0005021013785153627,
+                "neutral": 0.9970458149909973
+              }
+            }
+          ],
+          "top1_prediction": "contradiction",
+          "most_decisive_prediction": "contradiction"
+        }
+      ]
+    },
+    {
+      "essay_set": 4,
+      "oracle_source_offsets": [
+        7393,
+        7566
+      ],
+      "claims": [
+        {
+          "claim": "Saeng decided to take the test again in spring.",
+          "expected": "entailment",
+          "oracle": {
+            "contradiction": 0.0015311019960790873,
+            "entailment": 0.9870668053627014,
+            "neutral": 0.0114021310582757
+          },
+          "oracle_prediction": "entailment",
+          "retrieved": [
+            {
+              "start": 7466,
+              "end": 7566,
+              "retrieval_score": 40.156515838305985,
+              "probabilities": {
+                "contradiction": 0.01902877353131771,
+                "entailment": 0.19674129784107208,
+                "neutral": 0.7842298746109009
+              }
+            },
+            {
+              "start": 7189,
+              "end": 7539,
+              "retrieval_score": 22.735179117651672,
+              "probabilities": {
+                "contradiction": 0.0026831040158867836,
+                "entailment": 0.00012500121374614537,
+                "neutral": 0.997191846370697
+              }
+            }
+          ],
+          "top1_prediction": "neutral",
+          "most_decisive_prediction": "neutral"
+        },
+        {
+          "claim": "Saeng decided never to take the test again.",
+          "expected": "contradiction",
+          "oracle": {
+            "contradiction": 0.9997590184211731,
+            "entailment": 0.00010553256288403645,
+            "neutral": 0.00013550648873206228
+          },
+          "oracle_prediction": "contradiction",
+          "retrieved": [
+            {
+              "start": 7466,
+              "end": 7566,
+              "retrieval_score": 40.156515838305985,
+              "probabilities": {
+                "contradiction": 0.9997230172157288,
+                "entailment": 7.029731204966083e-05,
+                "neutral": 0.00020661528105847538
+              }
+            },
+            {
+              "start": 7189,
+              "end": 7539,
+              "retrieval_score": 16.809854486525374,
+              "probabilities": {
+                "contradiction": 0.35560962557792664,
+                "entailment": 0.000464501092210412,
+                "neutral": 0.6439259052276611
+              }
+            }
+          ],
+          "top1_prediction": "contradiction",
+          "most_decisive_prediction": "contradiction"
+        }
+      ]
+    },
+    {
+      "essay_set": 5,
+      "oracle_source_offsets": [
+        58,
+        353
+      ],
+      "claims": [
+        {
+          "claim": "The narrator’s parents arrived from Cuba in 1956.",
+          "expected": "entailment",
+          "oracle": {
+            "contradiction": 0.0013005926739424467,
+            "entailment": 0.9956990480422974,
+            "neutral": 0.0030004356522113085
+          },
+          "oracle_prediction": "entailment",
+          "retrieved": [
+            {
+              "start": 0,
+              "end": 300,
+              "retrieval_score": 14.142628416705994,
+              "probabilities": {
+                "contradiction": 0.00041615639929659665,
+                "entailment": 0.9968057870864868,
+                "neutral": 0.0027780341915786266
+              }
+            },
+            {
+              "start": 2724,
+              "end": 3093,
+              "retrieval_score": 4.094831757829244,
+              "probabilities": {
+                "contradiction": 0.000954644288867712,
+                "entailment": 9.161442721961066e-05,
+                "neutral": 0.9989537000656128
+              }
+            }
+          ],
+          "top1_prediction": "entailment",
+          "most_decisive_prediction": "entailment"
+        },
+        {
+          "claim": "The narrator’s parents arrived from Italy in 1956.",
+          "expected": "contradiction",
+          "oracle": {
+            "contradiction": 0.9929393529891968,
+            "entailment": 0.0003178405750077218,
+            "neutral": 0.006742846220731735
+          },
+          "oracle_prediction": "contradiction",
+          "retrieved": [
+            {
+              "start": 0,
+              "end": 300,
+              "retrieval_score": 11.339866419375333,
+              "probabilities": {
+                "contradiction": 0.9917188882827759,
+                "entailment": 0.00040761372656561434,
+                "neutral": 0.007873495109379292
+              }
+            },
+            {
+              "start": 473,
+              "end": 834,
+              "retrieval_score": 2.653226744149026,
+              "probabilities": {
+                "contradiction": 0.008469527587294579,
+                "entailment": 7.899821503087878e-05,
+                "neutral": 0.9914515614509583
+              }
+            }
+          ],
+          "top1_prediction": "contradiction",
+          "most_decisive_prediction": "contradiction"
+        }
+      ]
+    },
+    {
+      "essay_set": 5,
+      "oracle_source_offsets": [
+        1069,
+        1656
+      ],
+      "claims": [
+        {
+          "claim": "Neighbors from different cultures came together in friendship.",
+          "expected": "entailment",
+          "oracle": {
+            "contradiction": 0.00043797792750410736,
+            "entailment": 0.9702348709106445,
+            "neutral": 0.02932717837393284
+          },
+          "oracle_prediction": "entailment",
+          "retrieved": [
+            {
+              "start": 1316,
+              "end": 1696,
+              "retrieval_score": 17.682028620967785,
+              "probabilities": {
+                "contradiction": 0.0010305044706910849,
+                "entailment": 0.0016726739704608917,
+                "neutral": 0.9972968697547913
+              }
+            },
+            {
+              "start": 2443,
+              "end": 2819,
+              "retrieval_score": 2.772588722239781,
+              "probabilities": {
+                "contradiction": 0.0037207126151770353,
+                "entailment": 0.004150754772126675,
+                "neutral": 0.9921286106109619
+              }
+            }
+          ],
+          "top1_prediction": "neutral",
+          "most_decisive_prediction": "neutral"
+        },
+        {
+          "claim": "Neighbors from different cultures refused to befriend each other.",
+          "expected": "contradiction",
+          "oracle": {
+            "contradiction": 0.9984424710273743,
+            "entailment": 6.804721488151699e-05,
+            "neutral": 0.0014894159976392984
+          },
+          "oracle_prediction": "contradiction",
+          "retrieved": [
+            {
+              "start": 1316,
+              "end": 1696,
+              "retrieval_score": 4.969813299576001,
+              "probabilities": {
+                "contradiction": 0.996052086353302,
+                "entailment": 6.37713965261355e-05,
+                "neutral": 0.003884228877723217
+              }
+            },
+            {
+              "start": 3851,
+              "end": 4212,
+              "retrieval_score": 4.969813299576001,
+              "probabilities": {
+                "contradiction": 0.9384769201278687,
+                "entailment": 0.00010545281111262739,
+                "neutral": 0.061417557299137115
+              }
+            }
+          ],
+          "top1_prediction": "contradiction",
+          "most_decisive_prediction": "contradiction"
+        }
+      ]
+    },
+    {
+      "essay_set": 6,
+      "oracle_source_offsets": [
+        6717,
+        7253
+      ],
+      "claims": [
+        {
+          "claim": "Winds on top of the building kept shifting.",
+          "expected": "entailment",
+          "oracle": {
+            "contradiction": 0.0007895514718256891,
+            "entailment": 0.01807571016252041,
+            "neutral": 0.9811346530914307
+          },
+          "oracle_prediction": "neutral",
+          "retrieved": [
+            {
+              "start": 6705,
+              "end": 7072,
+              "retrieval_score": 14.535782765427793,
+              "probabilities": {
+                "contradiction": 0.0026874749455600977,
+                "entailment": 0.002390289679169655,
+                "neutral": 0.9949222207069397
+              }
+            },
+            {
+              "start": 2480,
+              "end": 2834,
+              "retrieval_score": 6.916753409503045,
+              "probabilities": {
+                "contradiction": 0.0009769907919690013,
+                "entailment": 0.0003679380752146244,
+                "neutral": 0.9986549615859985
+              }
+            }
+          ],
+          "top1_prediction": "neutral",
+          "most_decisive_prediction": "neutral"
+        },
+        {
+          "claim": "Winds on top of the building were consistently calm.",
+          "expected": "contradiction",
+          "oracle": {
+            "contradiction": 0.9989941716194153,
+            "entailment": 6.599006155738607e-05,
+            "neutral": 0.000939881952945143
+          },
+          "oracle_prediction": "contradiction",
+          "retrieved": [
+            {
+              "start": 6705,
+              "end": 7072,
+              "retrieval_score": 8.398261212791084,
+              "probabilities": {
+                "contradiction": 0.9992567896842957,
+                "entailment": 6.60074147162959e-05,
+                "neutral": 0.0006771495100110769
+              }
+            },
+            {
+              "start": 2480,
+              "end": 2834,
+              "retrieval_score": 6.916753409503045,
+              "probabilities": {
+                "contradiction": 0.010432906448841095,
+                "entailment": 0.00029748002998530865,
+                "neutral": 0.9892695546150208
+              }
+            }
+          ],
+          "top1_prediction": "contradiction",
+          "most_decisive_prediction": "contradiction"
+        }
+      ]
+    },
+    {
+      "essay_set": 6,
+      "oracle_source_offsets": [
+        6717,
+        7253
+      ],
+      "claims": [
+        {
+          "claim": "Hanging lead weights above pedestrians was impractical and unsafe.",
+          "expected": "entailment",
+          "oracle": {
+            "contradiction": 0.017292724922299385,
+            "entailment": 0.25312405824661255,
+            "neutral": 0.7295832633972168
+          },
+          "oracle_prediction": "neutral",
+          "retrieved": [
+            {
+              "start": 6988,
+              "end": 7376,
+              "retrieval_score": 24.229637946551463,
+              "probabilities": {
+                "contradiction": 0.005554623436182737,
+                "entailment": 0.3056507706642151,
+                "neutral": 0.6887946128845215
+              }
+            },
+            {
+              "start": 6419,
+              "end": 6791,
+              "retrieval_score": 5.76533763562619,
+              "probabilities": {
+                "contradiction": 0.0008037453517317772,
+                "entailment": 0.00042354402830824256,
+                "neutral": 0.9987726807594299
+              }
+            }
+          ],
+          "top1_prediction": "neutral",
+          "most_decisive_prediction": "neutral"
+        },
+        {
+          "claim": "Hanging lead weights above pedestrians was practical and safe.",
+          "expected": "contradiction",
+          "oracle": {
+            "contradiction": 0.9987978935241699,
+            "entailment": 0.00038565098657272756,
+            "neutral": 0.0008164230966940522
+          },
+          "oracle_prediction": "contradiction",
+          "retrieved": [
+            {
+              "start": 6988,
+              "end": 7376,
+              "retrieval_score": 35.14318334236662,
+              "probabilities": {
+                "contradiction": 0.9979216456413269,
+                "entailment": 0.0009099867311306298,
+                "neutral": 0.0011684460332617164
+              }
+            },
+            {
+              "start": 3822,
+              "end": 4182,
+              "retrieval_score": 10.250684043220685,
+              "probabilities": {
+                "contradiction": 0.41453981399536133,
+                "entailment": 0.0008652767282910645,
+                "neutral": 0.5845949053764343
+              }
+            }
+          ],
+          "top1_prediction": "contradiction",
+          "most_decisive_prediction": "contradiction"
+        }
+      ]
+    }
+  ],
+  "oracle_correct": 12,
+  "retrieved_top1_correct": 9,
+  "retrieved_decisive_correct": 9,
+  "trained_scoring_checkpoint_changed": false
+}

@@ -2,6 +2,7 @@
 from contextlib import nullcontext
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import re
 import tempfile
@@ -17,10 +18,10 @@ from essay_scoring.contextual.schema import TRAITS,SCORE_HEADS,fit_length_stats,
 from essay_scoring.contextual.inputs import ContextCollator,InputConfig,text_windows,input_spans
 from essay_scoring.contextual.model import ContextualAES,ModelConfig,FrozenFeatureCache,encoder_weight_hash
 from essay_scoring.contextual.objectives import document_loss,span_loss,pair_loss,class_weights
-from essay_scoring.contextual.schedule import rotate,make_schedule,describe_schedule,TrainingData
+from essay_scoring.contextual.schedule import rotate,make_schedule,describe_schedule,TrainingData,TaskBatch
 from essay_scoring.contextual.evaluation import evaluate_documents,evaluate_spans
 from essay_scoring.contextual.predictor import review,ordinal_distribution
-from essay_scoring.contextual.training import atomic_save,atomic_json,load_checkpoint,verified_best,canonical_hash,train_stage
+from essay_scoring.contextual.training import atomic_save,atomic_json,load_checkpoint,verified_best,canonical_hash,train_stage,gradient_step,make_optimizer,summarized
 
 class FakeEncoding(dict):
     def __init__(self,sequence_ids=None,**kwargs):
@@ -159,6 +160,32 @@ class ContextualContractTests(unittest.TestCase):
         self.assertEqual(batch["records"][3]["text"],self.e["text"])
         self.assertEqual(batch["records"][2]["score_labels"],{})
         self.assertTrue(torch.isfinite(pair_loss(self.model.documents(batch),batch)[0]))
+    def test_real_gradient_step_aggregates_by_task_name(self):
+        # Exercise the genuine accumulation/backward/optimizer path on the
+        # tiny fixture, not the downloaded encoder or any student dataset.
+        p={"positive_id":"a","negative_id":"b","negative_context_id":"asap1_1","head":"asap1_1","kind":"human_length_rank","higher_is_shorter":False}
+        q={"positive_id":"e","negative_id":"e","negative_context_id":"other","head":"asap2","kind":"wrong_prompt"}
+        data=SimpleNamespace(target_index={r["id"]:r for r in (self.a,self.b,self.c)},external_index={"e":self.e})
+        group=[TaskBatch("external_documents",[self.e]),TaskBatch("external_spans",[(self.e,self.sp)]),TaskBatch("external_pairs",[q]),
+               TaskBatch("target_documents",[self.a,self.b,self.c]),TaskBatch("target_pairs",[p]),TaskBatch("replay_documents",[self.e]),
+               TaskBatch("replay_spans",[(self.e,self.sp)]),TaskBatch("external_documents",[self.e])]
+        settings={"lr_heads":3e-4,"lr_encoder":1.5e-5,"weight_decay":.01}
+        losses=json.loads((Path(__file__).resolve().parents[1]/"configs/contextual-training-v1.json").read_text(encoding="utf8"))["losses"]
+        encoder_before=encoder_weight_hash(self.model.encoder)
+        trainable_before={name:p.detach().clone() for name,p in self.model.named_parameters() if p.requires_grad}
+        self.model.train()
+        optimizer=make_optimizer(self.model,settings)
+        scaler=torch.amp.GradScaler("cuda",enabled=False)
+        running={}
+        skipped,norm=gradient_step(self.model,optimizer,scaler,settings,SimpleNamespace(max_grad_norm=1.),group,
+                                  self.collator,data,losses,class_weights([self.e]),None,nullcontext,running)
+        self.assertFalse(skipped);self.assertTrue(math.isfinite(norm))
+        self.assertEqual(set(running),{batch.task for batch in group})
+        self.assertEqual(running["external_documents"]["batches"],2)
+        self.assertEqual(sum(stats["batches"] for stats in running.values()),len(group))
+        json.dumps(summarized(running),allow_nan=False)
+        self.assertEqual(encoder_weight_hash(self.model.encoder),encoder_before)
+        self.assertTrue(any(not torch.equal(trainable_before[n],p) for n,p in self.model.named_parameters() if p.requires_grad))
     def test_frozen_cache_and_partial_freeze(self):
         batch=self.collator.documents([self.a,self.c])
         with tempfile.TemporaryDirectory() as directory:
@@ -245,5 +272,44 @@ class ContextualContractTests(unittest.TestCase):
                 train_stage(args,"finetune",self.model,self.collator,data,settings,{},meta,run,torch.device("cpu"),"fp32",plan)
             verified_best(run,meta["run_id"],"finetune")
         for k,v in self.model.state_dict().items():self.assertTrue(torch.equal(v,original[k]))
+
+    def test_toy_training_checkpoint_real_optimizer_resume(self):
+        # Test actual optimizer state and mixed-task loss summaries through an
+        # interrupted two-stage run, exclusively on the synthetic fixture.
+        p={"positive_id":"a","negative_id":"b","negative_context_id":"asap1_1","head":"asap1_1","kind":"human_length_rank","higher_is_shorter":True}
+        q={"positive_id":"e","negative_id":"e","negative_context_id":"other","head":"asap2","kind":"wrong_prompt"}
+        data=SimpleNamespace(external_train=[self.e],external_validation=[self.e],target_train=[self.a,self.b],
+            target_validation=[self.a,self.b],train_spans=[(self.e,self.sp)],validation_spans=[(self.e,self.sp)],
+            external_pairs=[q],target_pairs=[p],validation_pairs=[p],external_index={"e":self.e},target_index={"a":self.a,"b":self.b})
+        settings={"doc_batch":1,"span_batch":1,"pair_batch":1,"span_per_epoch":0,"pairs_per_epoch":0,
+                  "target_span_replay":1,"target_doc_replay":1,"span_val_limit":0,"cache_frozen":True,
+                  "accum":2,"pretrain_epochs":1,"finetune_epochs":1,"pretrain_unfreeze_last":0,
+                  "finetune_unfreeze_last":0,"lr_heads":.0003,"lr_encoder":.00001,"weight_decay":.01}
+        losses=json.loads((Path(__file__).resolve().parents[1]/"configs/contextual-training-v1.json").read_text(encoding="utf8"))["losses"]
+        args=SimpleNamespace(seed=42,warmup_ratio=.05,save_every=1,log_every=1000,max_grad_norm=1.)
+        meta={"run_id":"toy-optimizer-resume","identity":{"gradient_checkpointing":False}}
+        encoder_before=encoder_weight_hash(self.model.encoder)
+        calls=[0]
+        def interrupt_once(*a,**kw):
+            calls[0]+=1
+            if calls[0]==2:raise KeyboardInterrupt()
+            return gradient_step(*a,**kw)
+        with tempfile.TemporaryDirectory() as directory:
+            run=Path(directory);plan=describe_schedule(data,settings,"pretrain",args.seed)
+            with patch("essay_scoring.contextual.training.gradient_step",side_effect=interrupt_once):
+                with self.assertRaises(KeyboardInterrupt):
+                    train_stage(args,"pretrain",self.model,self.collator,data,settings,losses,meta,run,torch.device("cpu"),"fp32",plan)
+            saved=load_checkpoint(run/"pretrain"/"last.pt",meta["run_id"],"pretrain","last")
+            self.assertEqual(saved["cursor"],2);self.assertEqual(saved["global_step"],1)
+            self.assertTrue(saved["optimizer"]["state"])
+            self.assertTrue(all(isinstance(key,str) for key in saved["running"]))
+            for stage in ("pretrain","finetune"):
+                plan=describe_schedule(data,settings,stage,args.seed)
+                train_stage(args,stage,self.model,self.collator,data,settings,losses,meta,run,torch.device("cpu"),"fp32",plan)
+                verified_best(run,meta["run_id"],stage)
+                saved=load_checkpoint(run/stage/"last.pt",meta["run_id"],stage,"last")
+                self.assertEqual(saved["global_step"],plan["planned_optimizer_steps"])
+                self.assertEqual(saved["skipped_steps"],0)
+        self.assertEqual(encoder_weight_hash(self.model.encoder),encoder_before)
 
 if __name__=="__main__":unittest.main()

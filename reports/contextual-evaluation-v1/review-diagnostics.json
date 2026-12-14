@@ -1,0 +1,643 @@
+{
+  "scope": "Authored examples only; passage transfer and ablation are not verified human explanations.",
+  "checkpoint_sha256": "b91623e09d9e9eaf61fcbbbc8e2bd7cbdc73ed6bc38283a7d03c56e7669e8cb9",
+  "run_id": "19a9f38eb9fc27723ae3fe5d68c092b2de320162446ba760a5feeda4d32d0e63",
+  "precision": "bf16",
+  "probes": [
+    {
+      "name": "topic1_irrelevant_paragraph",
+      "scope": "authored diagnostic, not human graded",
+      "clean_score": 6.032115936279297,
+      "mixed_score": 6.1368,
+      "adding_weak_text_delta": 0.10468406372070316,
+      "weak_passage_indices": [
+        3
+      ],
+      "review": {
+        "essay_set": 1,
+        "prompt_title": "Ảnh hưởng máy tính",
+        "assignment": "More and more people use computers, but not everyone agrees that this benefits society. Those who support advances in technology believe that computers have a positive effect on people. They teach hand-eye coordination, give people the ability to learn about faraway places and people, and even allow people to talk online with other people. Others have different ideas. Some experts are concerned that people are spending too much time on their computers and less time exercising, enjoying nature, and interacting with family and friends.\n\nWrite a letter to your local newspaper in which you state your opinion on the effects computers have on people. Persuade the readers to agree with you .",
+        "source_kind": "none",
+        "word_count": 122,
+        "score_status": "experimental_prediction",
+        "score": 6.1368,
+        "rounded_score": 6,
+        "score_range": [
+          2,
+          12
+        ],
+        "raw_model_score_diagnostic": 6.1368,
+        "review_flags": [],
+        "ordinal_score_distribution": {
+          "2": 0.155424,
+          "3": 0.062106,
+          "4": 0.082451,
+          "5": 0.105254,
+          "6": 0.126856,
+          "7": 0.136553,
+          "8": 0.124804,
+          "9": 0.089793,
+          "10": 0.055499,
+          "11": 0.030119,
+          "12": 0.031142
+        },
+        "traits": {
+          "content": {
+            "predicted": 3.214,
+            "range": [
+              1,
+              6
+            ]
+          },
+          "organization": {
+            "predicted": 3.593,
+            "range": [
+              1,
+              6
+            ]
+          },
+          "word_choice": {
+            "predicted": 3.413,
+            "range": [
+              1,
+              6
+            ]
+          },
+          "sentence_fluency": {
+            "predicted": 3.592,
+            "range": [
+              1,
+              6
+            ]
+          },
+          "conventions": {
+            "predicted": 3.985,
+            "range": [
+              1,
+              6
+            ]
+          }
+        },
+        "document_coverage": {
+          "token_coverage": 1.0,
+          "window_limit_applied": false,
+          "window_count": 1,
+          "source_conditioned": false
+        },
+        "auxiliary_signals": {
+          "relevance": 0.12158,
+          "adequacy": 0.4707,
+          "interpretation": "auxiliary training targets; not calibrated probabilities or grades"
+        },
+        "score_supporting_passage_indices": [
+          2,
+          1
+        ],
+        "score_weakening_passage_indices": [],
+        "passages": [
+          {
+            "index": 1,
+            "start": 0,
+            "end": 272,
+            "text": "Computers help students learn because online lessons let them revisit difficult topics and compare information from several sources. A student who misses a class can study a recording and ask more specific questions the next day. These tools make learning more accessible.",
+            "coverage": {
+              "token_coverage": 1.0,
+              "window_limit_applied": false,
+              "window_count": 1,
+              "source_conditioned": false
+            },
+            "passage_effectiveness_transfer": {
+              "label": "Effective",
+              "probabilities": {
+                "Ineffective": 0.00669,
+                "Adequate": 0.30572,
+                "Effective": 0.6876
+              }
+            },
+            "discourse_role_transfer": {
+              "label": "Evidence",
+              "probabilities": {
+                "Lead": 0.05396,
+                "Position": 0.00261,
+                "Claim": 0.02876,
+                "Evidence": 0.79563,
+                "Counterclaim": 0.02137,
+                "Rebuttal": 0.06509,
+                "Concluding Statement": 0.03258
+              }
+            },
+            "retrieved_reading_candidates": [],
+            "removal_sensitivity": {
+              "original_minus_without_passage": 0.56784,
+              "normalized_delta": 0.056784,
+              "score_after_removal": 5.56897,
+              "trait_deltas": {
+                "content": 0.71886,
+                "organization": 0.52535,
+                "word_choice": 0.61205,
+                "sentence_fluency": 0.47422,
+                "conventions": 0.4807
+              },
+              "coverage_after_removal": 1.0
+            },
+            "model_signal": "supports_model_score"
+          },
+          {
+            "index": 2,
+            "start": 274,
+            "end": 554,
+            "text": "However, computers can distract people when they spend too much time on games or unreliable websites. Schools should teach students how to evaluate sources and set reasonable limits during lessons. With responsible use, technology can improve education without replacing teachers.",
+            "coverage": {
+              "token_coverage": 1.0,
+              "window_limit_applied": false,
+              "window_count": 1,
+              "source_conditioned": false
+            },
+            "passage_effectiveness_transfer": {
+              "label": "Effective",
+              "probabilities": {
+                "Ineffective": 0.00918,
+                "Adequate": 0.20803,
+                "Effective": 0.78279
+              }
+            },
+            "discourse_role_transfer": {
+              "label": "Evidence",
+              "probabilities": {
+                "Lead": 0.09022,
+                "Position": 0.01453,
+                "Claim": 0.03004,
+                "Evidence": 0.37175,
+                "Counterclaim": 0.05314,
+                "Rebuttal": 0.19937,
+                "Concluding Statement": 0.24096
+              }
+            },
+            "retrieved_reading_candidates": [],
+            "removal_sensitivity": {
+              "original_minus_without_passage": 1.29422,
+              "normalized_delta": 0.129422,
+              "score_after_removal": 4.84259,
+              "trait_deltas": {
+                "content": 0.86968,
+                "organization": 0.80489,
+                "word_choice": 0.94229,
+                "sentence_fluency": 0.65074,
+                "conventions": 0.69883
+              },
+              "coverage_after_removal": 1.0
+            },
+            "model_signal": "supports_model_score"
+          },
+          {
+            "index": 3,
+            "start": 556,
+            "end": 747,
+            "text": "Last Saturday my dog chased a red ball in the park. She ran past a flower garden and then sat beside the lake while I bought an ice cream. We went home after sunset and she slept on the sofa.",
+            "coverage": {
+              "token_coverage": 1.0,
+              "window_limit_applied": false,
+              "window_count": 1,
+              "source_conditioned": false
+            },
+            "passage_effectiveness_transfer": {
+              "label": "Adequate",
+              "probabilities": {
+                "Ineffective": 0.06525,
+                "Adequate": 0.50722,
+                "Effective": 0.42754
+              }
+            },
+            "discourse_role_transfer": {
+              "label": "Evidence",
+              "probabilities": {
+                "Lead": 0.01986,
+                "Position": 0.00397,
+                "Claim": 0.15019,
+                "Evidence": 0.51207,
+                "Counterclaim": 0.11697,
+                "Rebuttal": 0.18986,
+                "Concluding Statement": 0.00708
+              }
+            },
+            "retrieved_reading_candidates": [],
+            "removal_sensitivity": {
+              "original_minus_without_passage": 0.1047,
+              "normalized_delta": 0.01047,
+              "score_after_removal": 6.03212,
+              "trait_deltas": {
+                "content": 0.04448,
+                "organization": 0.08821,
+                "word_choice": 0.08764,
+                "sentence_fluency": 0.10288,
+                "conventions": 0.0685
+              },
+              "coverage_after_removal": 1.0
+            },
+            "model_signal": "small_or_uncertain_change"
+          }
+        ],
+        "passage_ablation_count": 3,
+        "granularity": "paragraph",
+        "minimum_normalized_delta": 0.015,
+        "limitations": [
+          "A positive removal delta means removing this text lowered this model's score. A negative delta means removal raised it. Deltas are not additive points, human-rater reasons, or causal evidence.",
+          "Discourse roles and effectiveness were supervised on PERSUADE argumentative/explanatory passages; transfer to original prompts, particularly narratives, is unvalidated.",
+          "Retrieved reading snippets are possible context for checking evidence, not verification of factual support or entailment.",
+          "The full-essay <=8-word review flag and repetition flag are explicit routing rules, not learned penalties; raw model predictions remain available for diagnostics.",
+          "Only original prompts 1-8 are supported. Validated target-domain passage feedback and final held-out scoring require further evaluation."
+        ]
+      }
+    },
+    {
+      "name": "topic3_single_contradiction",
+      "scope": "authored diagnostic, not human graded",
+      "clean_score": 1.3848901391029358,
+      "mixed_score": 1.3877,
+      "adding_weak_text_delta": 0.0028098608970641425,
+      "weak_passage_indices": [
+        3
+      ],
+      "review": {
+        "essay_set": 3,
+        "prompt_title": "Người đi xe đạp",
+        "assignment": "This essay is dependent on the source text.\n\nWrite a response that explains how the features of the setting affect the cyclist. In your response, include examples from the essay that support your conclusion.",
+        "source_kind": "full_passage",
+        "word_count": 48,
+        "score_status": "experimental_prediction",
+        "score": 1.3877,
+        "rounded_score": 1,
+        "score_range": [
+          0,
+          3
+        ],
+        "raw_model_score_diagnostic": 1.3877,
+        "review_flags": [],
+        "ordinal_score_distribution": {
+          "0": 0.163092,
+          "1": 0.392452,
+          "2": 0.338125,
+          "3": 0.10633
+        },
+        "traits": {
+          "content": {
+            "predicted": 1.111,
+            "range": [
+              0,
+              3
+            ]
+          },
+          "prompt_adherence": {
+            "predicted": 1.347,
+            "range": [
+              0,
+              3
+            ]
+          },
+          "language": {
+            "predicted": 1.432,
+            "range": [
+              0,
+              3
+            ]
+          },
+          "narrativity": {
+            "predicted": 1.299,
+            "range": [
+              0,
+              3
+            ]
+          }
+        },
+        "document_coverage": {
+          "token_coverage": 1.0,
+          "window_limit_applied": false,
+          "window_count": 1,
+          "source_conditioned": true
+        },
+        "auxiliary_signals": {
+          "relevance": 0.30469,
+          "adequacy": null,
+          "interpretation": "auxiliary training targets; not calibrated probabilities or grades"
+        },
+        "score_supporting_passage_indices": [
+          1,
+          2
+        ],
+        "score_weakening_passage_indices": [],
+        "passages": [
+          {
+            "index": 1,
+            "start": 0,
+            "end": 85,
+            "text": "The cyclist becomes exhausted because the desert heat makes his water run out faster.",
+            "coverage": {
+              "token_coverage": 1.0,
+              "window_limit_applied": false,
+              "window_count": 1,
+              "source_conditioned": true
+            },
+            "passage_effectiveness_transfer": {
+              "label": "Adequate",
+              "probabilities": {
+                "Ineffective": 0.0817,
+                "Adequate": 0.77209,
+                "Effective": 0.14621
+              }
+            },
+            "discourse_role_transfer": {
+              "label": "Evidence",
+              "probabilities": {
+                "Lead": 0.00872,
+                "Position": 0.00438,
+                "Claim": 0.34277,
+                "Evidence": 0.54774,
+                "Counterclaim": 0.04715,
+                "Rebuttal": 0.04361,
+                "Concluding Statement": 0.00563
+              }
+            },
+            "retrieved_reading_candidates": [
+              {
+                "start": 0,
+                "end": 332,
+                "retrieval_score": 7.073164701184437
+              },
+              {
+                "start": 1817,
+                "end": 2154,
+                "retrieval_score": 5.973293966370445
+              }
+            ],
+            "removal_sensitivity": {
+              "original_minus_without_passage": 0.2827,
+              "normalized_delta": 0.094232,
+              "score_after_removal": 1.105,
+              "trait_deltas": {
+                "content": 0.51275,
+                "prompt_adherence": 0.57175,
+                "language": 0.62049,
+                "narrativity": 0.58528
+              },
+              "coverage_after_removal": 1.0
+            },
+            "model_signal": "supports_model_score"
+          },
+          {
+            "index": 2,
+            "start": 86,
+            "end": 174,
+            "text": "The abandoned towns give him no way to refill it, and the hills make his journey harder.",
+            "coverage": {
+              "token_coverage": 1.0,
+              "window_limit_applied": false,
+              "window_count": 1,
+              "source_conditioned": true
+            },
+            "passage_effectiveness_transfer": {
+              "label": "Adequate",
+              "probabilities": {
+                "Ineffective": 0.11097,
+                "Adequate": 0.71239,
+                "Effective": 0.17664
+              }
+            },
+            "discourse_role_transfer": {
+              "label": "Claim",
+              "probabilities": {
+                "Lead": 0.00418,
+                "Position": 0.00496,
+                "Claim": 0.42636,
+                "Evidence": 0.41325,
+                "Counterclaim": 0.06276,
+                "Rebuttal": 0.08074,
+                "Concluding Statement": 0.00775
+              }
+            },
+            "retrieved_reading_candidates": [
+              {
+                "start": 5558,
+                "end": 5816,
+                "retrieval_score": 10.854302171235787
+              },
+              {
+                "start": 3338,
+                "end": 3641,
+                "retrieval_score": 8.497104046039155
+              }
+            ],
+            "removal_sensitivity": {
+              "original_minus_without_passage": 0.08993,
+              "normalized_delta": 0.029977,
+              "score_after_removal": 1.29776,
+              "trait_deltas": {
+                "content": 0.13283,
+                "prompt_adherence": 0.1906,
+                "language": 0.21982,
+                "narrativity": 0.19385
+              },
+              "coverage_after_removal": 1.0
+            },
+            "model_signal": "supports_model_score"
+          },
+          {
+            "index": 3,
+            "start": 175,
+            "end": 273,
+            "text": "The cyclist easily refills his water at every village because the shops and pumps are all working.",
+            "coverage": {
+              "token_coverage": 1.0,
+              "window_limit_applied": false,
+              "window_count": 1,
+              "source_conditioned": true
+            },
+            "passage_effectiveness_transfer": {
+              "label": "Adequate",
+              "probabilities": {
+                "Ineffective": 0.20163,
+                "Adequate": 0.53436,
+                "Effective": 0.26401
+              }
+            },
+            "discourse_role_transfer": {
+              "label": "Evidence",
+              "probabilities": {
+                "Lead": 0.03755,
+                "Position": 0.04288,
+                "Claim": 0.24678,
+                "Evidence": 0.41979,
+                "Counterclaim": 0.06907,
+                "Rebuttal": 0.10079,
+                "Concluding Statement": 0.08315
+              }
+            },
+            "retrieved_reading_candidates": [
+              {
+                "start": 1548,
+                "end": 1883,
+                "retrieval_score": 11.19899318201128
+              },
+              {
+                "start": 1817,
+                "end": 2154,
+                "retrieval_score": 10.790065114123939
+              }
+            ],
+            "removal_sensitivity": {
+              "original_minus_without_passage": 0.0028,
+              "normalized_delta": 0.000934,
+              "score_after_removal": 1.38489,
+              "trait_deltas": {
+                "content": 0.25695,
+                "prompt_adherence": 0.35596,
+                "language": 0.36192,
+                "narrativity": 0.44056
+              },
+              "coverage_after_removal": 1.0
+            },
+            "model_signal": "small_or_uncertain_change"
+          }
+        ],
+        "passage_ablation_count": 3,
+        "granularity": "sentence",
+        "minimum_normalized_delta": 0.015,
+        "limitations": [
+          "A positive removal delta means removing this text lowered this model's score. A negative delta means removal raised it. Deltas are not additive points, human-rater reasons, or causal evidence.",
+          "Discourse roles and effectiveness were supervised on PERSUADE argumentative/explanatory passages; transfer to original prompts, particularly narratives, is unvalidated.",
+          "Retrieved reading snippets are possible context for checking evidence, not verification of factual support or entailment.",
+          "The full-essay <=8-word review flag and repetition flag are explicit routing rules, not learned penalties; raw model predictions remain available for diagnostics.",
+          "Only original prompts 1-8 are supported. Validated target-domain passage feedback and final held-out scoring require further evaluation."
+        ]
+      }
+    }
+  ],
+  "tiny_review": {
+    "essay_set": 1,
+    "prompt_title": "Ảnh hưởng máy tính",
+    "assignment": "More and more people use computers, but not everyone agrees that this benefits society. Those who support advances in technology believe that computers have a positive effect on people. They teach hand-eye coordination, give people the ability to learn about faraway places and people, and even allow people to talk online with other people. Others have different ideas. Some experts are concerned that people are spending too much time on their computers and less time exercising, enjoying nature, and interacting with family and friends.\n\nWrite a letter to your local newspaper in which you state your opinion on the effects computers have on people. Persuade the readers to agree with you .",
+    "source_kind": "none",
+    "word_count": 4,
+    "score_status": "manual_review_required",
+    "score": null,
+    "rounded_score": null,
+    "score_range": [
+      2,
+      12
+    ],
+    "raw_model_score_diagnostic": 2.7461,
+    "review_flags": [
+      "insufficient_text_for_full_essay_review"
+    ],
+    "ordinal_score_distribution": {
+      "2": 0.750863,
+      "3": 0.069053,
+      "4": 0.055368,
+      "5": 0.042469,
+      "6": 0.031289,
+      "7": 0.021588,
+      "8": 0.013724,
+      "9": 0.007639,
+      "10": 0.004038,
+      "11": 0.00201,
+      "12": 0.001959
+    },
+    "traits": {
+      "content": {
+        "predicted": 1.3,
+        "range": [
+          1,
+          6
+        ]
+      },
+      "organization": {
+        "predicted": 1.556,
+        "range": [
+          1,
+          6
+        ]
+      },
+      "word_choice": {
+        "predicted": 1.259,
+        "range": [
+          1,
+          6
+        ]
+      },
+      "sentence_fluency": {
+        "predicted": 1.504,
+        "range": [
+          1,
+          6
+        ]
+      },
+      "conventions": {
+        "predicted": 1.76,
+        "range": [
+          1,
+          6
+        ]
+      }
+    },
+    "document_coverage": {
+      "token_coverage": 1.0,
+      "window_limit_applied": false,
+      "window_count": 1,
+      "source_conditioned": false
+    },
+    "auxiliary_signals": {
+      "relevance": 0.10498,
+      "adequacy": 0.00019,
+      "interpretation": "auxiliary training targets; not calibrated probabilities or grades"
+    },
+    "score_supporting_passage_indices": [],
+    "score_weakening_passage_indices": [],
+    "passages": [
+      {
+        "index": 1,
+        "start": 0,
+        "end": 13,
+        "text": "She is a dog.",
+        "coverage": {
+          "token_coverage": 1.0,
+          "window_limit_applied": false,
+          "window_count": 1,
+          "source_conditioned": false
+        },
+        "passage_effectiveness_transfer": {
+          "label": "Adequate",
+          "probabilities": {
+            "Ineffective": 0.24242,
+            "Adequate": 0.70354,
+            "Effective": 0.05404
+          }
+        },
+        "discourse_role_transfer": {
+          "label": "Claim",
+          "probabilities": {
+            "Lead": 0.02794,
+            "Position": 0.01701,
+            "Claim": 0.61398,
+            "Evidence": 0.21722,
+            "Counterclaim": 0.06652,
+            "Rebuttal": 0.04923,
+            "Concluding Statement": 0.0081
+          }
+        },
+        "retrieved_reading_candidates": [],
+        "removal_sensitivity": null,
+        "model_signal": "entire_response_removal_not_meaningful"
+      }
+    ],
+    "passage_ablation_count": 0,
+    "granularity": "sentence",
+    "minimum_normalized_delta": 0.015,
+    "limitations": [
+      "A positive removal delta means removing this text lowered this model's score. A negative delta means removal raised it. Deltas are not additive points, human-rater reasons, or causal evidence.",
+      "Discourse roles and effectiveness were supervised on PERSUADE argumentative/explanatory passages; transfer to original prompts, particularly narratives, is unvalidated.",
+      "Retrieved reading snippets are possible context for checking evidence, not verification of factual support or entailment.",
+      "The full-essay <=8-word review flag and repetition flag are explicit routing rules, not learned penalties; raw model predictions remain available for diagnostics.",
+      "Only original prompts 1-8 are supported. Validated target-domain passage feedback and final held-out scoring require further evaluation."
+    ]
+  },
+  "source_snippets_policy": "Retrieved source passage offsets and scores retained; article text is available from the local run contexts, not reproduced in this report."
+}

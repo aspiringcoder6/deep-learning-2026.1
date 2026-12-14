@@ -30,13 +30,22 @@ The machine has an NVIDIA GeForce RTX 3050 Ti Laptop GPU with 4 GiB VRAM, driver
 
 From the project root in PowerShell:
 
+    # Only create this environment if it does not already exist:
     conda create -n essay-contextual python=3.12 pip -y
-    conda activate essay-contextual
-    python -m pip install torch --index-url https://download.pytorch.org/whl/cu126
-    python -m pip install -r requirements-contextual.txt
-    python -c "import torch,transformers; print(torch.__version__, transformers.__version__, torch.cuda.is_available()); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU')"
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_contextual_cuda.ps1 -DryRun
 
-The CUDA 12.6 package index is an example compatible with the observed Windows NVIDIA driver. Use the [official PyTorch installation selector](https://pytorch.org/get-started/locally/) for any other operating system or driver. If Conda activation does not work, prefix commands with `conda run -n essay-contextual --no-capture-output` instead. GPU training requires the CUDA test to print True. CPU mode is supported but can take substantially longer.
+The [CUDA setup script](../scripts/setup_contextual_cuda.ps1) explicitly uses `conda run -n essay-contextual`, installs a pinned CUDA 12.6 PyTorch wheel if required, verifies a real GPU tensor operation, and optionally performs the model's forward-only dry run. It never starts training. It stores the wheel, resumable partial download, pip temporary files/cache and Hugging Face cache under the Git-ignored `outputs/contextual-install/` directory on the project drive. The [wheel downloader](../scripts/download_contextual_torch.py) checks the official index SHA-256 before installing and retries transient file locks. Installation uses the persistent wheel and retries without downloading it again. If Windows reports WinError 32, rerun the same setup command after the lock clears; do not use --user or disable security software. Prefer this over bare python/pip or relying on Conda activation. The official CUDA 12.6 Windows x64 wheel (torch 2.11.0+cu126) is compatible with the inspected driver; use the [official PyTorch installation selector](https://pytorch.org/get-started/locally/) on other platforms. If the index download fails, download the matching wheel from [the official CUDA index](https://download.pytorch.org/whl/cu126/torch/) (Python 3.12 Windows x64: torch-2.11.0+cu126-cp312-cp312-win_amd64.whl), then pass -WheelPath with its local path.
+
+Always run the training commands in the verified environment. For PowerShell, prefix subsequent python commands in this guide with `conda run -n essay-contextual --no-capture-output` unless you have confirmed that activation selects the correct interpreter. For example:
+
+    conda run -n essay-contextual --no-capture-output python scripts/check_contextual_cuda.py
+    conda run -n essay-contextual --no-capture-output python scripts/train_contextual_aes.py --preset nli-frozen --device cuda --dry-run
+
+GPU training requires CUDA CHECK PASS. CPU mode is supported but can take substantially longer. To reuse the encoder downloaded by setup instead of downloading it again into the system-drive cache, set these variables in the terminal where you start training:
+
+    $env:HF_HOME = "$PWD\outputs\contextual-install\huggingface"
+    $env:HF_HUB_CACHE = "$env:HF_HOME\hub"
+    conda run -n essay-contextual --no-capture-output python scripts/train_contextual_aes.py --preset nli-frozen --device cuda
 
 No pretrained encoder is stored in the project. The script downloads the tokenizer and safetensors from Hugging Face on the first real model load. A local downloaded snapshot may also be supplied with --encoder PATH --local-files-only. Do not upload student essays to an external model API; this runner processes text locally.
 

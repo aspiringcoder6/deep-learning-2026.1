@@ -326,7 +326,9 @@ def gradient_step(model,optimizer,scaler,settings,args,group,collator,data,losse
         with amp():
             loss,components=task_loss(model,collator,task,data,losses,weights,cache)
         if not torch.isfinite(loss):raise RuntimeError(f"Non-finite {task.task} loss; use fp32/bf16 or reduce learning rate in a new run.")
-        tally(running,task,loss,components)
+        # TaskBatch contains a mutable list, so it cannot be a dict key.
+        # Aggregate (and checkpoint) metrics by the stable task-name string.
+        tally(running,task.task,loss,components)
         scaler.scale(loss/len(group)).backward()
     scaler.unscale_(optimizer)
     norm=torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad],args.max_grad_norm,

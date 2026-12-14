@@ -239,10 +239,10 @@
     "Original prompt passage scores are unvalidated transfer; ablation sensitivities do not sum to rubric points.",
     "Conservative full-essay insufficiency and repetition rules route manual review, not human grades."
   ],
-  "code_sha256": "31da0c8cc288b816a0fc0ee03c86f653ea03cbca96318fa2dcf2569e415b7238",
+  "code_sha256": "69e0f80d2a225ff776462230d7b6f9688b577a0d4beaea9a2c229ee6286ec8ea",
   "artifact_hashes": {
     "configs/contextual-training-v1.json": "2d09576cc491de9636989869f887df040c3e6b256c04e36f4997b6f23a303b95",
-    "docs/contextual-training-guide.md": "e68e06686906bbd1fa744b8cc32fccc5b21a61482f0a52c233d16ea32b101521",
+    "docs/contextual-training-guide.md": "48be2acfddc2a82e44d1c62e449b51e3a08049c1f25b84e164e9d2434b1f9afa",
     "requirements-contextual.txt": "b1541fbb26ab9cbd5a10ccc959306b50ac56045245ce63e2726f1567134de438",
     "scripts/evaluate_contextual_challenge.py": "0d0c07b9ed3802ba3f6f70c7796fe9c382d512e5175b9b64efed838873b1afde",
     "scripts/prepare_contextual_data.py": "f4d0bf71b78d42579382a8cf4fd80ec3c8a5136c3175a74afeaed157d080073f",
@@ -258,7 +258,62 @@
     "src/essay_scoring/contextual/prepare.py": "067de190ba0c792d2f40b5fc325ff5789eb120f87bbd4db99944ff92ab580f02",
     "src/essay_scoring/contextual/schedule.py": "4002ba0f2cc9973a7b551b4ed7536cc41f54a7bdb60ba8f6d9451fe4c538653f",
     "src/essay_scoring/contextual/schema.py": "575b19344a5f9d51725126244480fb1b4eaa5efc4f82069004388e9c3b726355",
-    "src/essay_scoring/contextual/training.py": "1ab254707a1df782d96cc99def0d0b3f23a4b09247562aebdab04b8f8ae80127",
-    "tests/test_contextual_pipeline.py": "758f3fce1717695b66230694bb6bcfc5d175f55a1198f75ce1e9e3c01fabbcc8"
+    "src/essay_scoring/contextual/training.py": "1e25e4ef3718d1116bd8620f42b1b87753da11e1838053a709c692d84c5c9cac",
+    "tests/test_contextual_pipeline.py": "5ca7355d780056a0c32096f8e3d1ab62bce4b5c5cc655657e4a6fa10a95d9faa",
+    "scripts/setup_contextual_cuda.ps1": "a188db2c60d3bad093a3edf466690b8a29c795b15d258786efb62e43c935fc6f",
+    "scripts/check_contextual_cuda.py": "d1d3bfa33ec286ac78046eee94a03dfc9ed6819f377b15b68b088f9f3250ed48",
+    "scripts/download_contextual_torch.py": "87cddc2c490de02ce871afdf3344e20b9d79d9b7500acff54bfa8f7cff244c5c",
+    "tests/test_contextual_wheel_download.py": "0e5567c6a449ac2af554ebe26a6451b37d5b78d1422c7e586876e7efb0f94e74"
+  },
+  "cuda_setup_followup": {
+    "date": "2026-12-14",
+    "status": "CUDA_SETUP_REQUIRED",
+    "project_venv_torch": "2.15.0+cpu",
+    "base_torch": "2.14.1+cpu",
+    "named_conda_environment": "essay-contextual",
+    "named_environment_python": "3.12.16",
+    "named_environment_torch_installed": false,
+    "nvidia_driver": "572.70",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU (4096 MiB)",
+    "pytorch_index_access": "Blocked by execution sandbox (WinError 10013)",
+    "setup_script_syntax": "PASS",
+    "environment_probe": "PASS: identified intended interpreter and missing torch; detected base CPU-only build",
+    "installation_performed": false,
+    "real_cuda_smoke_test_performed": false,
+    "actual_training_performed": false
+  },
+  "cuda_file_lock_followup": {
+    "date": "2026-12-14",
+    "reported_error": "WinError 32 on pip temporary CUDA wheel",
+    "reported_temp_file_present": false,
+    "recoverable_wheel_found": false,
+    "free_space_gib": {
+      "C": 3.07,
+      "D": 90.78
+    },
+    "recovery": "Persistent project-drive wheelhouse, resumable official-index download, SHA-256 check, install retry, project-drive temp/pip/Hugging Face caches.",
+    "offline_downloader_tests": {
+      "count": 4,
+      "status": "PASS",
+      "scope": "Fixture archive/index and mocked download/lock; no real package install."
+    },
+    "powershell_syntax": "PASS",
+    "selected_python_wheel_name": "torch-2.11.0+cu126-cp312-cp312-win_amd64.whl",
+    "actual_cuda_install_performed": false,
+    "training_performed": false
+  },
+  "training_runner_tally_fix": {
+    "date": "2026-12-14",
+    "observed_user_run": "CUDA:0 bf16, NLI DeBERTa loaded; failed before first optimizer update with unhashable TaskBatch",
+    "fix": "Use task.task (stable task name) as log accumulator key.",
+    "offline_contextual_tests": {
+      "count": 11,
+      "status": "PASS",
+      "scope": "Toy encoder only, including real accumulated optimizer step across seven task types, interrupted real toy optimizer run, resume, finetune and checkpoint verification."
+    },
+    "resume_identity_and_saved_resources": "PASS",
+    "run_config_backup": "outputs/contextual-aes-nli-frozen-v1/run_config.before-tally-fix.json",
+    "run_id": "19a9f38eb9fc27723ae3fe5d68c092b2de320162446ba760a5feeda4d32d0e63",
+    "actual_dataset_training_by_assistant": false
   }
 }

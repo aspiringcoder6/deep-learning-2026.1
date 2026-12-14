@@ -1,0 +1,245 @@
+{
+  "scope": "Authored, ungraded semantic diagnostics; these are not human grades or accuracy on held-out test.",
+  "uses_raw_model_scores": "Yes; review routing rules do not hide short-answer failures.",
+  "run_id": "19a9f38eb9fc27723ae3fe5d68c092b2de320162446ba760a5feeda4d32d0e63",
+  "checkpoint_sha256": "b91623e09d9e9eaf61fcbbbc8e2bd7cbdc73ed6bc38283a7d03c56e7669e8cb9",
+  "original_correct_orders": 15,
+  "original_total_orders": 16,
+  "correct_vs_long_wrong_source": 3,
+  "correct_vs_tiny_unrelated": 8,
+  "correct_vs_repetition": 8,
+  "cases": [
+    {
+      "essay_set": 1,
+      "range": [
+        2,
+        12
+      ],
+      "raw_scores": {
+        "good": 6.660896360874176,
+        "fragment": 2.9998946636915207,
+        "wrong": 4.9575082659721375,
+        "very_short_unrelated": 2.8277077972888947,
+        "keyword_repetition": 2.786038711667061
+      },
+      "words": {
+        "good": 140,
+        "fragment": 3,
+        "wrong": 89,
+        "very_short_unrelated": 4,
+        "keyword_repetition": 36
+      },
+      "expected_orders": {
+        "good_over_fragment": true,
+        "good_over_wrong": true,
+        "good_over_very_short_unrelated": true,
+        "good_over_keyword_repetition": true
+      },
+      "wrong_normalized": 0.29575082659721375,
+      "tiny_unrelated_normalized": 0.08277077972888947
+    },
+    {
+      "essay_set": 2,
+      "range": [
+        1,
+        6
+      ],
+      "raw_scores": {
+        "good": 3.152813971042633,
+        "fragment": 1.5087712034583092,
+        "wrong": 1.9322120994329453,
+        "very_short_unrelated": 1.3137946128845215,
+        "keyword_repetition": 1.3397276625037193
+      },
+      "words": {
+        "good": 129,
+        "fragment": 3,
+        "wrong": 88,
+        "very_short_unrelated": 4,
+        "keyword_repetition": 36
+      },
+      "expected_orders": {
+        "good_over_fragment": true,
+        "good_over_wrong": true,
+        "good_over_very_short_unrelated": true,
+        "good_over_keyword_repetition": true
+      },
+      "wrong_normalized": 0.18644241988658905,
+      "tiny_unrelated_normalized": 0.0627589225769043
+    },
+    {
+      "essay_set": 3,
+      "range": [
+        0,
+        3
+      ],
+      "raw_scores": {
+        "good": 1.4779890775680542,
+        "fragment": 0.990666389465332,
+        "wrong": 1.5060786008834839,
+        "very_short_unrelated": 0.6997696906328201,
+        "keyword_repetition": 0.9277932643890381
+      },
+      "words": {
+        "good": 60,
+        "fragment": 5,
+        "wrong": 80,
+        "very_short_unrelated": 4,
+        "keyword_repetition": 36
+      },
+      "expected_orders": {
+        "good_over_fragment": true,
+        "good_over_wrong": false,
+        "good_over_very_short_unrelated": true,
+        "good_over_keyword_repetition": true
+      },
+      "wrong_normalized": 0.5020262002944946,
+      "tiny_unrelated_normalized": 0.23325656354427338
+    },
+    {
+      "essay_set": 4,
+      "range": [
+        0,
+        3
+      ],
+      "raw_scores": {
+        "good": 1.83954656124115,
+        "fragment": 0.30170971155166626,
+        "wrong": 1.6110661625862122,
+        "very_short_unrelated": 0.36591220647096634,
+        "keyword_repetition": 0.4152912497520447
+      },
+      "words": {
+        "good": 62,
+        "fragment": 5,
+        "wrong": 81,
+        "very_short_unrelated": 4,
+        "keyword_repetition": 36
+      },
+      "expected_orders": {
+        "good_over_fragment": true,
+        "good_over_wrong": true,
+        "good_over_very_short_unrelated": true,
+        "good_over_keyword_repetition": true
+      },
+      "wrong_normalized": 0.537022054195404,
+      "tiny_unrelated_normalized": 0.12197073549032211
+    },
+    {
+      "essay_set": 5,
+      "range": [
+        0,
+        4
+      ],
+      "raw_scores": {
+        "good": 1.7848570346832275,
+        "fragment": 0.6273420453071594,
+        "wrong": 1.5626530647277832,
+        "very_short_unrelated": 0.5941120982170105,
+        "keyword_repetition": 1.0707703828811646
+      },
+      "words": {
+        "good": 61,
+        "fragment": 4,
+        "wrong": 77,
+        "very_short_unrelated": 4,
+        "keyword_repetition": 36
+      },
+      "expected_orders": {
+        "good_over_fragment": true,
+        "good_over_wrong": true,
+        "good_over_very_short_unrelated": true,
+        "good_over_keyword_repetition": true
+      },
+      "wrong_normalized": 0.3906632661819458,
+      "tiny_unrelated_normalized": 0.14852802455425262
+    },
+    {
+      "essay_set": 6,
+      "range": [
+        0,
+        4
+      ],
+      "raw_scores": {
+        "good": 2.1465375423431396,
+        "fragment": 0.5579556226730347,
+        "wrong": 1.8450793027877808,
+        "very_short_unrelated": 0.5454070568084717,
+        "keyword_repetition": 0.8041326999664307
+      },
+      "words": {
+        "good": 61,
+        "fragment": 4,
+        "wrong": 78,
+        "very_short_unrelated": 4,
+        "keyword_repetition": 48
+      },
+      "expected_orders": {
+        "good_over_fragment": true,
+        "good_over_wrong": true,
+        "good_over_very_short_unrelated": true,
+        "good_over_keyword_repetition": true
+      },
+      "wrong_normalized": 0.4612698256969452,
+      "tiny_unrelated_normalized": 0.13635176420211792
+    },
+    {
+      "essay_set": 7,
+      "range": [
+        0,
+        30
+      ],
+      "raw_scores": {
+        "good": 19.76606547832489,
+        "fragment": 3.980683833360672,
+        "wrong": 17.15332567691803,
+        "very_short_unrelated": 5.213178992271423,
+        "keyword_repetition": 5.320669859647751
+      },
+      "words": {
+        "good": 143,
+        "fragment": 3,
+        "wrong": 89,
+        "very_short_unrelated": 4,
+        "keyword_repetition": 24
+      },
+      "expected_orders": {
+        "good_over_fragment": true,
+        "good_over_wrong": true,
+        "good_over_very_short_unrelated": true,
+        "good_over_keyword_repetition": true
+      },
+      "wrong_normalized": 0.5717775225639343,
+      "tiny_unrelated_normalized": 0.1737726330757141
+    },
+    {
+      "essay_set": 8,
+      "range": [
+        0,
+        60
+      ],
+      "raw_scores": {
+        "good": 33.65004301071167,
+        "fragment": 8.798808753490448,
+        "wrong": 33.41635465621948,
+        "very_short_unrelated": 8.026049137115479,
+        "keyword_repetition": 8.749063611030579
+      },
+      "words": {
+        "good": 156,
+        "fragment": 2,
+        "wrong": 93,
+        "very_short_unrelated": 4,
+        "keyword_repetition": 24
+      },
+      "expected_orders": {
+        "good_over_fragment": true,
+        "good_over_wrong": true,
+        "good_over_very_short_unrelated": true,
+        "good_over_keyword_repetition": true
+      },
+      "wrong_normalized": 0.5569392442703247,
+      "tiny_unrelated_normalized": 0.1337674856185913
+    }
+  ]
+}
