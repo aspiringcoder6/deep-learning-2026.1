@@ -2,4 +2,3 @@
 *.csv text eol=lf
 /outputs/application/selected-v1/**/model.pt binary
 /outputs/application/selected-v1/**/model.pkl binary
-outputs/contextual-aes-nli-frozen-v1/finetune/last.pt filter=lfs diff=lfs merge=lfs -text
