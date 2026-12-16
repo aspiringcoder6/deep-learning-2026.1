@@ -1,0 +1,4543 @@
+{
+  "scope": "Validation scoring and newly authored controlled pairs. No human judgments on authored pairs yet.",
+  "provenance": {
+    "checkpoint_sha256": "b91623e09d9e9eaf61fcbbbc8e2bd7cbdc73ed6bc38283a7d03c56e7669e8cb9",
+    "validation_manifest_sha256": "52b1129c5e7e8d1edc7909dcde2a48995db96f8f627c1d9558bbe84bccb1c837",
+    "contextual_validation_predictions_sha256": "bde6a230b5cea76f05065a73b3cf2a2f76031b761dda9120af227b18d71b07c7",
+    "residual_validation_predictions_sha256": "3daf241a12870dc6b5b226a11b92ea226d8df446aa4e6d77ca4c876116543177",
+    "challenge_sha256": "fbfa50a9dd2e1a032eb36ca4d58c1f687f3f097f922d821f7abff28f196df4c6",
+    "nli_checkpoint": "fa2804872c3b4bd748f38c0185cc85775361e735",
+    "device": "cuda",
+    "precision": "bf16"
+  },
+  "policy": {
+    "top_k": 3,
+    "contradiction_threshold": 0.9,
+    "entailment_veto": 0.8,
+    "max_normalized_penalty": 0.1
+  },
+  "challenge": {
+    "summary": {
+      "rank": {
+        "fixed_blend": {
+          "equal_length_supported": {
+            "correct": 13,
+            "ties": 0,
+            "total": 16,
+            "mean_margin": 0.04118070541881025
+          },
+          "short_supported": {
+            "correct": 2,
+            "ties": 0,
+            "total": 16,
+            "mean_margin": -0.11541442712768912
+          }
+        },
+        "with_evidence": {
+          "equal_length_supported": {
+            "correct": 14,
+            "ties": 0,
+            "total": 16,
+            "mean_margin": 0.2628758439328522
+          },
+          "short_supported": {
+            "correct": 9,
+            "ties": 0,
+            "total": 16,
+            "mean_margin": 0.10628071138635278
+          }
+        }
+      },
+      "retrieval_gold_anchor_hits": {
+        "original_top1": 16,
+        "original_top3": 26,
+        "claim_top1": 23,
+        "claim_top3": 29
+      },
+      "retrieval_queries": 32,
+      "flagged": {
+        "equal_length_supported": 0,
+        "short_supported": 0,
+        "longer_contradicted": 10
+      }
+    },
+    "cases": [
+      {
+        "id": "pace",
+        "essay_set": 3,
+        "gold_source_span": [
+          2690,
+          2727
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": false,
+            "original_top3": false,
+            "claim_top1": false,
+            "claim_top3": false
+          },
+          "longer_contradicted": {
+            "original_top1": false,
+            "original_top3": false,
+            "claim_top1": false,
+            "claim_top3": false
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 1.2145851105451584,
+            "short_supported": 1.0242801904678345,
+            "longer_contradicted": 1.2928106635808945
+          },
+          "with_evidence": {
+            "equal_length_supported": 1.2145851105451584,
+            "short_supported": 1.0242801904678345,
+            "longer_contradicted": 1.2928106635808945
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  48
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      2301,
+                      2385
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.021569494158029556,
+                      "entailment": 0.00021187328093219548,
+                      "neutral": 0.9782186150550842
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2282,
+                      2385
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00328546529635787,
+                      "entailment": 0.0001119841545005329,
+                      "neutral": 0.9966025352478027
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1705,
+                      1826
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.002123650861904025,
+                      "entailment": 0.0001485223911004141,
+                      "neutral": 0.9977278113365173
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  49,
+                  125
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      3006,
+                      3302
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0030184790957719088,
+                      "entailment": 0.0030900598503649235,
+                      "neutral": 0.9938914775848389
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1521,
+                      1678
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00023395620519295335,
+                      "entailment": 0.0007671129424124956,
+                      "neutral": 0.9989989399909973
+                    }
+                  },
+                  {
+                    "source_span": [
+                      3063,
+                      3302
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.002283693291246891,
+                      "entailment": 0.001545224222354591,
+                      "neutral": 0.9961710572242737
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  48
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      2301,
+                      2385
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.021569494158029556,
+                      "entailment": 0.00021187328093219548,
+                      "neutral": 0.9782186150550842
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2282,
+                      2385
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00328546529635787,
+                      "entailment": 0.0001119841545005329,
+                      "neutral": 0.9966025352478027
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1705,
+                      1826
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.002123650861904025,
+                      "entailment": 0.0001485223911004141,
+                      "neutral": 0.9977278113365173
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  52
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      2301,
+                      2385
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.12078456580638885,
+                      "entailment": 0.0005681518814526498,
+                      "neutral": 0.8786472678184509
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2282,
+                      2385
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.006646635010838509,
+                      "entailment": 0.00013889273395761847,
+                      "neutral": 0.99321448802948
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1705,
+                      1826
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004432458896189928,
+                      "entailment": 0.0002946453168988228,
+                      "neutral": 0.9952729344367981
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  53,
+                  129
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      3006,
+                      3302
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0030184790957719088,
+                      "entailment": 0.0030900598503649235,
+                      "neutral": 0.9938914775848389
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1521,
+                      1678
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00023395620519295335,
+                      "entailment": 0.0007671129424124956,
+                      "neutral": 0.9989989399909973
+                    }
+                  },
+                  {
+                    "source_span": [
+                      3063,
+                      3302
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.002283693291246891,
+                      "entailment": 0.001545224222354591,
+                      "neutral": 0.9961710572242737
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          }
+        }
+      },
+      {
+        "id": "factory",
+        "essay_set": 3,
+        "gold_source_span": [
+          3929,
+          3972
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 1.4027502536773682,
+            "short_supported": 1.108991414308548,
+            "longer_contradicted": 1.2489671856164932
+          },
+          "with_evidence": {
+            "equal_length_supported": 1.4027502536773682,
+            "short_supported": 1.108991414308548,
+            "longer_contradicted": 1.2489671856164932
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  53
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      3852,
+                      4140
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.007898095063865185,
+                      "entailment": 0.027892010286450386,
+                      "neutral": 0.9642099142074585
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4872,
+                      5074
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.007714416831731796,
+                      "entailment": 0.005302036181092262,
+                      "neutral": 0.9869835376739502
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4032,
+                      4140
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.4799897074699402,
+                      "entailment": 0.0010176689829677343,
+                      "neutral": 0.5189926028251648
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  54,
+                  140
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      3406,
+                      3615
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00889828521758318,
+                      "entailment": 0.0020010480657219887,
+                      "neutral": 0.9891006350517273
+                    }
+                  },
+                  {
+                    "source_span": [
+                      3304,
+                      3479
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0069540757685899734,
+                      "entailment": 0.0005077025853097439,
+                      "neutral": 0.9925381541252136
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4159,
+                      4257
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.007055012974888086,
+                      "entailment": 0.001611516927368939,
+                      "neutral": 0.9913334250450134
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  53
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      3852,
+                      4140
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.007898095063865185,
+                      "entailment": 0.027892010286450386,
+                      "neutral": 0.9642099142074585
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4872,
+                      5074
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.007714416831731796,
+                      "entailment": 0.005302036181092262,
+                      "neutral": 0.9869835376739502
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4032,
+                      4140
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.4799897074699402,
+                      "entailment": 0.0010176689829677343,
+                      "neutral": 0.5189926028251648
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  53
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      3852,
+                      4140
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.7843572497367859,
+                      "entailment": 0.006178741808980703,
+                      "neutral": 0.20946402847766876
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4032,
+                      4140
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.003477520775049925,
+                      "entailment": 0.0016948083648458123,
+                      "neutral": 0.9948276877403259
+                    }
+                  },
+                  {
+                    "source_span": [
+                      69,
+                      388
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.562024712562561,
+                      "entailment": 0.00027006861637346447,
+                      "neutral": 0.43770527839660645
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  54,
+                  140
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      3406,
+                      3615
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00889828521758318,
+                      "entailment": 0.0020010480657219887,
+                      "neutral": 0.9891006350517273
+                    }
+                  },
+                  {
+                    "source_span": [
+                      3304,
+                      3479
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0069540757685899734,
+                      "entailment": 0.0005077025853097439,
+                      "neutral": 0.9925381541252136
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4159,
+                      4257
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.007055012974888086,
+                      "entailment": 0.001611516927368939,
+                      "neutral": 0.9913334250450134
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          }
+        }
+      },
+      {
+        "id": "water-at-camp",
+        "essay_set": 3,
+        "gold_source_span": [
+          5251,
+          5277
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": false,
+            "claim_top3": true
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 1.3304644525051117,
+            "short_supported": 1.0541501194238663,
+            "longer_contradicted": 1.3944129198789597
+          },
+          "with_evidence": {
+            "equal_length_supported": 1.3304644525051117,
+            "short_supported": 1.0541501194238663,
+            "longer_contradicted": 1.0984717279672622
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  49
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      5203,
+                      5413
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004208361264318228,
+                      "entailment": 0.005488737486302853,
+                      "neutral": 0.9903028607368469
+                    }
+                  },
+                  {
+                    "source_span": [
+                      5076,
+                      5159
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9909161925315857,
+                      "entailment": 4.6415585529757664e-05,
+                      "neutral": 0.009037335403263569
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1928,
+                      2123
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.013019667007029057,
+                      "entailment": 6.318654050119221e-05,
+                      "neutral": 0.9869171380996704
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  50,
+                  118
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      4989,
+                      5074
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00024907771148718894,
+                      "entailment": 0.0006213082815520465,
+                      "neutral": 0.9991297125816345
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1928,
+                      2123
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.02705535665154457,
+                      "entailment": 0.0003997328458353877,
+                      "neutral": 0.9725448489189148
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1828,
+                      2047
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004775310400873423,
+                      "entailment": 0.003548708977177739,
+                      "neutral": 0.9916759729385376
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  49
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      5203,
+                      5413
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004208361264318228,
+                      "entailment": 0.005488737486302853,
+                      "neutral": 0.9903028607368469
+                    }
+                  },
+                  {
+                    "source_span": [
+                      5076,
+                      5159
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9909161925315857,
+                      "entailment": 4.6415585529757664e-05,
+                      "neutral": 0.009037335403263569
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1928,
+                      2123
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.013019667007029057,
+                      "entailment": 6.318654050119221e-05,
+                      "neutral": 0.9869171380996704
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  49
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      5076,
+                      5159
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.986470639705658,
+                      "entailment": 7.6183037890587e-05,
+                      "neutral": 0.013453129678964615
+                    }
+                  },
+                  {
+                    "source_span": [
+                      5203,
+                      5413
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9976174235343933,
+                      "entailment": 4.1238617995986715e-05,
+                      "neutral": 0.002341243904083967
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1928,
+                      2123
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004093705210834742,
+                      "entailment": 6.179646879900247e-05,
+                      "neutral": 0.9958444237709045
+                    }
+                  }
+                ],
+                "signal": 0.986470639705658
+              },
+              {
+                "claim_span": [
+                  50,
+                  118
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      4989,
+                      5074
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00024907771148718894,
+                      "entailment": 0.0006213082815520465,
+                      "neutral": 0.9991297125816345
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1928,
+                      2123
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.02705535665154457,
+                      "entailment": 0.0003997328458353877,
+                      "neutral": 0.9725448489189148
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1828,
+                      2047
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004775310400873423,
+                      "entailment": 0.003548708977177739,
+                      "neutral": 0.9916759729385376
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.986470639705658
+          }
+        }
+      },
+      {
+        "id": "snake",
+        "essay_set": 3,
+        "gold_source_span": [
+          2888,
+          2924
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 1.3268309980630875,
+            "short_supported": 1.1912816315889359,
+            "longer_contradicted": 1.326321691274643
+          },
+          "with_evidence": {
+            "equal_length_supported": 1.3268309980630875,
+            "short_supported": 1.1912816315889359,
+            "longer_contradicted": 1.0272465884685515
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  43
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      2763,
+                      2940
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00016314734239131212,
+                      "entailment": 0.997895359992981,
+                      "neutral": 0.0019415001152083278
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2776,
+                      3004
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0009014229872263968,
+                      "entailment": 0.9000670909881592,
+                      "neutral": 0.09903150796890259
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2469,
+                      2599
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9328675270080566,
+                      "entailment": 8.163585152942687e-05,
+                      "neutral": 0.06705081462860107
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  44,
+                  116
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      2941,
+                      3004
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0002673390263225883,
+                      "entailment": 0.03845590725541115,
+                      "neutral": 0.9612767100334167
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2776,
+                      3004
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0005248552770353854,
+                      "entailment": 0.7275933623313904,
+                      "neutral": 0.2718817889690399
+                    }
+                  },
+                  {
+                    "source_span": [
+                      878,
+                      1032
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0028668325394392014,
+                      "entailment": 0.0001137952203862369,
+                      "neutral": 0.997019350528717
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  43
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      2763,
+                      2940
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00016314734239131212,
+                      "entailment": 0.997895359992981,
+                      "neutral": 0.0019415001152083278
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2776,
+                      3004
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0009014229872263968,
+                      "entailment": 0.9000670909881592,
+                      "neutral": 0.09903150796890259
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2469,
+                      2599
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9328675270080566,
+                      "entailment": 8.163585152942687e-05,
+                      "neutral": 0.06705081462860107
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  47
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      2763,
+                      2940
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9969170093536377,
+                      "entailment": 0.002130230190232396,
+                      "neutral": 0.0009526979411020875
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2776,
+                      3004
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9991533756256104,
+                      "entailment": 0.00024908361956477165,
+                      "neutral": 0.0005975204985588789
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2469,
+                      2599
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9997766613960266,
+                      "entailment": 1.1840634215332102e-05,
+                      "neutral": 0.00021152637782506645
+                    }
+                  }
+                ],
+                "signal": 0.9969170093536377
+              },
+              {
+                "claim_span": [
+                  48,
+                  120
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      2941,
+                      3004
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0002673390263225883,
+                      "entailment": 0.03845590725541115,
+                      "neutral": 0.9612767100334167
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2776,
+                      3004
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0005248552770353854,
+                      "entailment": 0.7275933623313904,
+                      "neutral": 0.2718817889690399
+                    }
+                  },
+                  {
+                    "source_span": [
+                      878,
+                      1032
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0028668325394392014,
+                      "entailment": 0.0001137952203862369,
+                      "neutral": 0.997019350528717
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.9969170093536377
+          }
+        }
+      },
+      {
+        "id": "plant-resilience",
+        "essay_set": 4,
+        "gold_source_span": [
+          5368,
+          5416
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": false,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": false,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 0.5890675038099289,
+            "short_supported": 0.6515572965145111,
+            "longer_contradicted": 0.5433351807296276
+          },
+          "with_evidence": {
+            "equal_length_supported": 0.5890675038099289,
+            "short_supported": 0.6515572965145111,
+            "longer_contradicted": 0.24447438642382618
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  57
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      5329,
+                      5466
+                    ],
+                    "probabilities": {
+                      "contradiction": 9.309445158578455e-05,
+                      "entailment": 0.0005527272005565464,
+                      "neutral": 0.9993541836738586
+                    }
+                  },
+                  {
+                    "source_span": [
+                      5283,
+                      5444
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0001140671520261094,
+                      "entailment": 0.00048400720697827637,
+                      "neutral": 0.9994019269943237
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4710,
+                      4851
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.46092668175697327,
+                      "entailment": 0.0001954626350197941,
+                      "neutral": 0.5388778448104858
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  58,
+                  132
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      5445,
+                      5466
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0004654365766327828,
+                      "entailment": 0.0001940228248713538,
+                      "neutral": 0.9993404746055603
+                    }
+                  },
+                  {
+                    "source_span": [
+                      5329,
+                      5466
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0008524134755134583,
+                      "entailment": 0.06436275690793991,
+                      "neutral": 0.9347848892211914
+                    }
+                  },
+                  {
+                    "source_span": [
+                      5628,
+                      5656
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0007200278341770172,
+                      "entailment": 0.0011239475570619106,
+                      "neutral": 0.9981560111045837
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  57
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      5329,
+                      5466
+                    ],
+                    "probabilities": {
+                      "contradiction": 9.309445158578455e-05,
+                      "entailment": 0.0005527272005565464,
+                      "neutral": 0.9993541836738586
+                    }
+                  },
+                  {
+                    "source_span": [
+                      5283,
+                      5444
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0001140671520261094,
+                      "entailment": 0.00048400720697827637,
+                      "neutral": 0.9994019269943237
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4710,
+                      4851
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.46092668175697327,
+                      "entailment": 0.0001954626350197941,
+                      "neutral": 0.5388778448104858
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  60
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      5329,
+                      5466
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9962026476860046,
+                      "entailment": 3.207112240488641e-05,
+                      "neutral": 0.003765293164178729
+                    }
+                  },
+                  {
+                    "source_span": [
+                      5283,
+                      5444
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9852381348609924,
+                      "entailment": 3.37637793563772e-05,
+                      "neutral": 0.014728116802871227
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4710,
+                      4851
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0026008484419435263,
+                      "entailment": 9.436655818717554e-05,
+                      "neutral": 0.9973047971725464
+                    }
+                  }
+                ],
+                "signal": 0.9962026476860046
+              },
+              {
+                "claim_span": [
+                  61,
+                  135
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      5445,
+                      5466
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0004654365766327828,
+                      "entailment": 0.0001940228248713538,
+                      "neutral": 0.9993404746055603
+                    }
+                  },
+                  {
+                    "source_span": [
+                      5329,
+                      5466
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0008524134755134583,
+                      "entailment": 0.06436275690793991,
+                      "neutral": 0.9347848892211914
+                    }
+                  },
+                  {
+                    "source_span": [
+                      5628,
+                      5656
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0007200278341770172,
+                      "entailment": 0.0011239475570619106,
+                      "neutral": 0.9981560111045837
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.9962026476860046
+          }
+        }
+      },
+      {
+        "id": "childhood-hedge",
+        "essay_set": 4,
+        "gold_source_span": [
+          905,
+          932
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": false,
+            "original_top3": false,
+            "claim_top1": false,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": false,
+            "original_top3": false,
+            "claim_top1": false,
+            "claim_top3": false
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 0.9373965114355087,
+            "short_supported": 0.7989779859781265,
+            "longer_contradicted": 0.9518180564045906
+          },
+          "with_evidence": {
+            "equal_length_supported": 0.9373965114355087,
+            "short_supported": 0.7989779859781265,
+            "longer_contradicted": 0.9518180564045906
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  56
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      2897,
+                      2926
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0004654229269362986,
+                      "entailment": 0.00022331236687023193,
+                      "neutral": 0.9993112087249756
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2860,
+                      2916
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0009396241512149572,
+                      "entailment": 0.0003403092850930989,
+                      "neutral": 0.9987201690673828
+                    }
+                  },
+                  {
+                    "source_span": [
+                      874,
+                      1162
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00054345210082829,
+                      "entailment": 0.0013986378908157349,
+                      "neutral": 0.9980579018592834
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  57,
+                  132
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      115,
+                      266
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00035125002614222467,
+                      "entailment": 0.0005355923785828054,
+                      "neutral": 0.999113142490387
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1933,
+                      2096
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00016335316468030214,
+                      "entailment": 0.0006823904113844037,
+                      "neutral": 0.9991543292999268
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1325,
+                      1434
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0018434858648106456,
+                      "entailment": 0.9699876308441162,
+                      "neutral": 0.02816896326839924
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  56
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      2897,
+                      2926
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0004654229269362986,
+                      "entailment": 0.00022331236687023193,
+                      "neutral": 0.9993112087249756
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2860,
+                      2916
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0009396241512149572,
+                      "entailment": 0.0003403092850930989,
+                      "neutral": 0.9987201690673828
+                    }
+                  },
+                  {
+                    "source_span": [
+                      874,
+                      1162
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00054345210082829,
+                      "entailment": 0.0013986378908157349,
+                      "neutral": 0.9980579018592834
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  56
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      2897,
+                      2926
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00045112305087968707,
+                      "entailment": 0.0001940255897352472,
+                      "neutral": 0.9993547797203064
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2860,
+                      2916
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0009179945336654782,
+                      "entailment": 0.00021299187210388482,
+                      "neutral": 0.998869001865387
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1228,
+                      1434
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.02052426151931286,
+                      "entailment": 0.0011277679586783051,
+                      "neutral": 0.9783479571342468
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  57,
+                  132
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      115,
+                      266
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00035125002614222467,
+                      "entailment": 0.0005355923785828054,
+                      "neutral": 0.999113142490387
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1933,
+                      2096
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00016335316468030214,
+                      "entailment": 0.0006823904113844037,
+                      "neutral": 0.9991543292999268
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1325,
+                      1434
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0018434858648106456,
+                      "entailment": 0.9699876308441162,
+                      "neutral": 0.02816896326839924
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          }
+        }
+      },
+      {
+        "id": "planting",
+        "essay_set": 4,
+        "gold_source_span": [
+          6347,
+          6394
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": false,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": false,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 0.6296329870820045,
+            "short_supported": 0.45665718242526054,
+            "longer_contradicted": 0.6055701524019241
+          },
+          "with_evidence": {
+            "equal_length_supported": 0.6296329870820045,
+            "short_supported": 0.45665718242526054,
+            "longer_contradicted": 0.3063144832849502
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  52
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      6296,
+                      6524
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0021091599483042955,
+                      "entailment": 0.994797945022583,
+                      "neutral": 0.0030928782653063536
+                    }
+                  },
+                  {
+                    "source_span": [
+                      5658,
+                      5827
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.007856113836169243,
+                      "entailment": 0.00019562045054044574,
+                      "neutral": 0.9919482469558716
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2565,
+                      2697
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9997382760047913,
+                      "entailment": 2.7529244107427076e-05,
+                      "neutral": 0.00023412935843225569
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  53,
+                  129
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      5628,
+                      5656
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0006260516820475459,
+                      "entailment": 0.0004509281716309488,
+                      "neutral": 0.9989230036735535
+                    }
+                  },
+                  {
+                    "source_span": [
+                      529,
+                      611
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0007091177394613624,
+                      "entailment": 0.0007788134971633554,
+                      "neutral": 0.9985120892524719
+                    }
+                  },
+                  {
+                    "source_span": [
+                      115,
+                      266
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0017108677420765162,
+                      "entailment": 0.0018498891731724143,
+                      "neutral": 0.9964392781257629
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  52
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      6296,
+                      6524
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0021091599483042955,
+                      "entailment": 0.994797945022583,
+                      "neutral": 0.0030928782653063536
+                    }
+                  },
+                  {
+                    "source_span": [
+                      5658,
+                      5827
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.007856113836169243,
+                      "entailment": 0.00019562045054044574,
+                      "neutral": 0.9919482469558716
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2565,
+                      2697
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9997382760047913,
+                      "entailment": 2.7529244107427076e-05,
+                      "neutral": 0.00023412935843225569
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  52
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      6296,
+                      6524
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9975188970565796,
+                      "entailment": 0.0022164261899888515,
+                      "neutral": 0.0002647143555805087
+                    }
+                  },
+                  {
+                    "source_span": [
+                      5658,
+                      5827
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.022197451442480087,
+                      "entailment": 0.00017014295735862106,
+                      "neutral": 0.9776324033737183
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4391,
+                      4473
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9240167140960693,
+                      "entailment": 0.00013541719818022102,
+                      "neutral": 0.07584790885448456
+                    }
+                  }
+                ],
+                "signal": 0.9975188970565796
+              },
+              {
+                "claim_span": [
+                  53,
+                  129
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      5628,
+                      5656
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0006260516820475459,
+                      "entailment": 0.0004509281716309488,
+                      "neutral": 0.9989230036735535
+                    }
+                  },
+                  {
+                    "source_span": [
+                      529,
+                      611
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0007091177394613624,
+                      "entailment": 0.0007788134971633554,
+                      "neutral": 0.9985120892524719
+                    }
+                  },
+                  {
+                    "source_span": [
+                      115,
+                      266
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0017108677420765162,
+                      "entailment": 0.0018498891731724143,
+                      "neutral": 0.9964392781257629
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.9975188970565796
+          }
+        }
+      },
+      {
+        "id": "geese",
+        "essay_set": 4,
+        "gold_source_span": [
+          7303,
+          7322
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": false,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": false,
+            "original_top3": true,
+            "claim_top1": false,
+            "claim_top3": true
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 0.9472927674651146,
+            "short_supported": 0.8570147305727005,
+            "longer_contradicted": 0.8799688071012497
+          },
+          "with_evidence": {
+            "equal_length_supported": 0.9472927674651146,
+            "short_supported": 0.8570147305727005,
+            "longer_contradicted": 0.8799688071012497
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  43
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      6876,
+                      7060
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0022683809511363506,
+                      "entailment": 0.00047920775250531733,
+                      "neutral": 0.9972524046897888
+                    }
+                  },
+                  {
+                    "source_span": [
+                      6963,
+                      7251
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0017398251220583916,
+                      "entailment": 0.0006655423785559833,
+                      "neutral": 0.9975946545600891
+                    }
+                  },
+                  {
+                    "source_span": [
+                      7252,
+                      7391
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.01043770182877779,
+                      "entailment": 0.9395719170570374,
+                      "neutral": 0.04999038204550743
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  44,
+                  121
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      31,
+                      194
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004808457102626562,
+                      "entailment": 0.0005249420646578074,
+                      "neutral": 0.994666576385498
+                    }
+                  },
+                  {
+                    "source_span": [
+                      115,
+                      266
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.005176383536309004,
+                      "entailment": 0.0006428582710213959,
+                      "neutral": 0.9941807389259338
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1789,
+                      1931
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0068749552592635155,
+                      "entailment": 0.00031287281308323145,
+                      "neutral": 0.9928120970726013
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  43
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      6876,
+                      7060
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0022683809511363506,
+                      "entailment": 0.00047920775250531733,
+                      "neutral": 0.9972524046897888
+                    }
+                  },
+                  {
+                    "source_span": [
+                      6963,
+                      7251
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0017398251220583916,
+                      "entailment": 0.0006655423785559833,
+                      "neutral": 0.9975946545600891
+                    }
+                  },
+                  {
+                    "source_span": [
+                      7252,
+                      7391
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.01043770182877779,
+                      "entailment": 0.9395719170570374,
+                      "neutral": 0.04999038204550743
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  48
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      6876,
+                      7060
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0010318330023437738,
+                      "entailment": 0.00038556783692911267,
+                      "neutral": 0.9985826015472412
+                    }
+                  },
+                  {
+                    "source_span": [
+                      6963,
+                      7251
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0004371682880446315,
+                      "entailment": 0.0003798184043262154,
+                      "neutral": 0.9991829991340637
+                    }
+                  },
+                  {
+                    "source_span": [
+                      7252,
+                      7391
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.025266531854867935,
+                      "entailment": 0.0013118552742525935,
+                      "neutral": 0.9734216332435608
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  49,
+                  126
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      31,
+                      194
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004808457102626562,
+                      "entailment": 0.0005249420646578074,
+                      "neutral": 0.994666576385498
+                    }
+                  },
+                  {
+                    "source_span": [
+                      115,
+                      266
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.005176383536309004,
+                      "entailment": 0.0006428582710213959,
+                      "neutral": 0.9941807389259338
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1789,
+                      1931
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0068749552592635155,
+                      "entailment": 0.00031287281308323145,
+                      "neutral": 0.9928120970726013
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          }
+        }
+      },
+      {
+        "id": "kitchen",
+        "essay_set": 5,
+        "gold_source_span": [
+          606,
+          643
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 1.2078806459903717,
+            "short_supported": 1.0164922773838043,
+            "longer_contradicted": 1.164954960346222
+          },
+          "with_evidence": {
+            "equal_length_supported": 1.2078806459903717,
+            "short_supported": 1.0164922773838043,
+            "longer_contradicted": 0.7666353583335876
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  57
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      494,
+                      793
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00029516007634811103,
+                      "entailment": 0.997011661529541,
+                      "neutral": 0.002693118993192911
+                    }
+                  },
+                  {
+                    "source_span": [
+                      606,
+                      899
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0008140251156874001,
+                      "entailment": 0.9958642721176147,
+                      "neutral": 0.003321730764582753
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2773,
+                      3071
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.007036667782813311,
+                      "entailment": 9.542617772240192e-05,
+                      "neutral": 0.9928679466247559
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  58,
+                  132
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      794,
+                      1067
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0007880062330514193,
+                      "entailment": 0.06483897566795349,
+                      "neutral": 0.9343729615211487
+                    }
+                  },
+                  {
+                    "source_span": [
+                      900,
+                      1067
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00043668324360623956,
+                      "entailment": 0.0014888669829815626,
+                      "neutral": 0.9980744123458862
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4169,
+                      4535
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00013387162471190095,
+                      "entailment": 0.012168999761343002,
+                      "neutral": 0.9876970648765564
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  57
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      494,
+                      793
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00029516007634811103,
+                      "entailment": 0.997011661529541,
+                      "neutral": 0.002693118993192911
+                    }
+                  },
+                  {
+                    "source_span": [
+                      606,
+                      899
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0008140251156874001,
+                      "entailment": 0.9958642721176147,
+                      "neutral": 0.003321730764582753
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2773,
+                      3071
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.007036667782813311,
+                      "entailment": 9.542617772240192e-05,
+                      "neutral": 0.9928679466247559
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  58
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      606,
+                      899
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9957990050315857,
+                      "entailment": 0.00011544575681909919,
+                      "neutral": 0.0040855309925973415
+                    }
+                  },
+                  {
+                    "source_span": [
+                      494,
+                      793
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9987776875495911,
+                      "entailment": 8.878009975887835e-05,
+                      "neutral": 0.0011334683513268828
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2471,
+                      2772
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.034616559743881226,
+                      "entailment": 6.578963802894577e-05,
+                      "neutral": 0.9653176069259644
+                    }
+                  }
+                ],
+                "signal": 0.9957990050315857
+              },
+              {
+                "claim_span": [
+                  59,
+                  133
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      794,
+                      1067
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0007880062330514193,
+                      "entailment": 0.06483897566795349,
+                      "neutral": 0.9343729615211487
+                    }
+                  },
+                  {
+                    "source_span": [
+                      900,
+                      1067
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00043668324360623956,
+                      "entailment": 0.0014888669829815626,
+                      "neutral": 0.9980744123458862
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4169,
+                      4535
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00013387162471190095,
+                      "entailment": 0.012168999761343002,
+                      "neutral": 0.9876970648765564
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.9957990050315857
+          }
+        }
+      },
+      {
+        "id": "friend",
+        "essay_set": 5,
+        "gold_source_span": [
+          1689,
+          1745
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": false,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 1.2737324833869934,
+            "short_supported": 0.9723793268203735,
+            "longer_contradicted": 1.252316564321518
+          },
+          "with_evidence": {
+            "equal_length_supported": 1.2737324833869934,
+            "short_supported": 0.9723793268203735,
+            "longer_contradicted": 1.252316564321518
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  58
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      1658,
+                      1921
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.023655258119106293,
+                      "entailment": 0.9523169994354248,
+                      "neutral": 0.02402777597308159
+                    }
+                  },
+                  {
+                    "source_span": [
+                      355,
+                      605
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9853314161300659,
+                      "entailment": 0.003286598017439246,
+                      "neutral": 0.011382084339857101
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1815,
+                      2176
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.05043691396713257,
+                      "entailment": 0.2851870357990265,
+                      "neutral": 0.6643760204315186
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  59,
+                  136
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      1498,
+                      1656
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00011913765774806961,
+                      "entailment": 0.0038539047818630934,
+                      "neutral": 0.9960269927978516
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1378,
+                      1656
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00011863496183650568,
+                      "entailment": 0.008057133294641972,
+                      "neutral": 0.9918243288993835
+                    }
+                  },
+                  {
+                    "source_span": [
+                      0,
+                      56
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.002173732966184616,
+                      "entailment": 0.0002264405629830435,
+                      "neutral": 0.9975998997688293
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  58
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      1658,
+                      1921
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.023655258119106293,
+                      "entailment": 0.9523169994354248,
+                      "neutral": 0.02402777597308159
+                    }
+                  },
+                  {
+                    "source_span": [
+                      355,
+                      605
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9853314161300659,
+                      "entailment": 0.003286598017439246,
+                      "neutral": 0.011382084339857101
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1815,
+                      2176
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.05043691396713257,
+                      "entailment": 0.2851870357990265,
+                      "neutral": 0.6643760204315186
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  58
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      1658,
+                      1921
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.7341054677963257,
+                      "entailment": 0.2163267582654953,
+                      "neutral": 0.04956774413585663
+                    }
+                  },
+                  {
+                    "source_span": [
+                      355,
+                      605
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.10552231967449188,
+                      "entailment": 0.11476733535528183,
+                      "neutral": 0.7797103524208069
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1815,
+                      2176
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004568731877952814,
+                      "entailment": 0.9413928985595703,
+                      "neutral": 0.054038383066654205
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  59,
+                  136
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      1498,
+                      1656
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00011913765774806961,
+                      "entailment": 0.0038539047818630934,
+                      "neutral": 0.9960269927978516
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1378,
+                      1656
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00011863496183650568,
+                      "entailment": 0.008057133294641972,
+                      "neutral": 0.9918243288993835
+                    }
+                  },
+                  {
+                    "source_span": [
+                      0,
+                      56
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.002173732966184616,
+                      "entailment": 0.0002264405629830435,
+                      "neutral": 0.9975998997688293
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          }
+        }
+      },
+      {
+        "id": "welcome",
+        "essay_set": 5,
+        "gold_source_span": [
+          2231,
+          2282
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": false,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 1.2210759222507477,
+            "short_supported": 0.8690463900566101,
+            "longer_contradicted": 1.0846945941448212
+          },
+          "with_evidence": {
+            "equal_length_supported": 1.2210759222507477,
+            "short_supported": 0.8690463900566101,
+            "longer_contradicted": 0.684817761182785
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  56
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      2177,
+                      2469
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0011922302655875683,
+                      "entailment": 0.986906886100769,
+                      "neutral": 0.011900816112756729
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2331,
+                      2469
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0002392621390754357,
+                      "entailment": 0.8738681077957153,
+                      "neutral": 0.12589265406131744
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1922,
+                      2330
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.005610808730125427,
+                      "entailment": 0.9435930252075195,
+                      "neutral": 0.05079612135887146
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  57,
+                  162
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      1378,
+                      1656
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.005039355717599392,
+                      "entailment": 0.004145260900259018,
+                      "neutral": 0.9908154010772705
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4015,
+                      4346
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0038206172175705433,
+                      "entailment": 0.09006829559803009,
+                      "neutral": 0.9061111211776733
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1498,
+                      1656
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.011887901462614536,
+                      "entailment": 0.036332353949546814,
+                      "neutral": 0.9517797827720642
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  56
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      2177,
+                      2469
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0011922302655875683,
+                      "entailment": 0.986906886100769,
+                      "neutral": 0.011900816112756729
+                    }
+                  },
+                  {
+                    "source_span": [
+                      2331,
+                      2469
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0002392621390754357,
+                      "entailment": 0.8738681077957153,
+                      "neutral": 0.12589265406131744
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1922,
+                      2330
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.005610808730125427,
+                      "entailment": 0.9435930252075195,
+                      "neutral": 0.05079612135887146
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  56
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      2177,
+                      2469
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9996920824050903,
+                      "entailment": 3.425911199883558e-05,
+                      "neutral": 0.0002737122995313257
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4536,
+                      4608
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.995740532875061,
+                      "entailment": 3.632448351709172e-05,
+                      "neutral": 0.004223212134093046
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4347,
+                      4608
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9699550867080688,
+                      "entailment": 6.018992644385435e-05,
+                      "neutral": 0.029984701424837112
+                    }
+                  }
+                ],
+                "signal": 0.9996920824050903
+              },
+              {
+                "claim_span": [
+                  57,
+                  162
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      1378,
+                      1656
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.005039355717599392,
+                      "entailment": 0.004145260900259018,
+                      "neutral": 0.9908154010772705
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4015,
+                      4346
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0038206172175705433,
+                      "entailment": 0.09006829559803009,
+                      "neutral": 0.9061111211776733
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1498,
+                      1656
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.011887901462614536,
+                      "entailment": 0.036332353949546814,
+                      "neutral": 0.9517797827720642
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.9996920824050903
+          }
+        }
+      },
+      {
+        "id": "grandparents",
+        "essay_set": 5,
+        "gold_source_span": [
+          1859,
+          1920
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 1.2154553532600403,
+            "short_supported": 1.017533004283905,
+            "longer_contradicted": 1.1489524841308594
+          },
+          "with_evidence": {
+            "equal_length_supported": 1.2154553532600403,
+            "short_supported": 1.017533004283905,
+            "longer_contradicted": 0.7505782604217529
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  52
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      1658,
+                      1921
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.01446753554046154,
+                      "entailment": 0.9678065180778503,
+                      "neutral": 0.017725994810461998
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1815,
+                      2176
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004882551729679108,
+                      "entailment": 0.004658963531255722,
+                      "neutral": 0.9904584884643555
+                    }
+                  },
+                  {
+                    "source_span": [
+                      130,
+                      353
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9595975279808044,
+                      "entailment": 0.002571884775534272,
+                      "neutral": 0.037830498069524765
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  53,
+                  141
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      900,
+                      1067
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00651175994426012,
+                      "entailment": 0.004139126278460026,
+                      "neutral": 0.9893491268157959
+                    }
+                  },
+                  {
+                    "source_span": [
+                      794,
+                      1067
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0124048525467515,
+                      "entailment": 0.002155640162527561,
+                      "neutral": 0.9854394793510437
+                    }
+                  },
+                  {
+                    "source_span": [
+                      3572,
+                      3868
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.7228586673736572,
+                      "entailment": 0.0027751747984439135,
+                      "neutral": 0.27436619997024536
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  52
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      1658,
+                      1921
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.01446753554046154,
+                      "entailment": 0.9678065180778503,
+                      "neutral": 0.017725994810461998
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1815,
+                      2176
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004882551729679108,
+                      "entailment": 0.004658963531255722,
+                      "neutral": 0.9904584884643555
+                    }
+                  },
+                  {
+                    "source_span": [
+                      130,
+                      353
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9595975279808044,
+                      "entailment": 0.002571884775534272,
+                      "neutral": 0.037830498069524765
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  52
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      1658,
+                      1921
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9959355592727661,
+                      "entailment": 0.002111571840941906,
+                      "neutral": 0.0019528847187757492
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1815,
+                      2176
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9971651434898376,
+                      "entailment": 0.0002646204666234553,
+                      "neutral": 0.002570187905803323
+                    }
+                  },
+                  {
+                    "source_span": [
+                      130,
+                      353
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.05791604891419411,
+                      "entailment": 0.011010377667844296,
+                      "neutral": 0.9310736060142517
+                    }
+                  }
+                ],
+                "signal": 0.9959355592727661
+              },
+              {
+                "claim_span": [
+                  53,
+                  141
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      900,
+                      1067
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00651175994426012,
+                      "entailment": 0.004139126278460026,
+                      "neutral": 0.9893491268157959
+                    }
+                  },
+                  {
+                    "source_span": [
+                      794,
+                      1067
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0124048525467515,
+                      "entailment": 0.002155640162527561,
+                      "neutral": 0.9854394793510437
+                    }
+                  },
+                  {
+                    "source_span": [
+                      3572,
+                      3868
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.7228586673736572,
+                      "entailment": 0.0027751747984439135,
+                      "neutral": 0.27436619997024536
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.9959355592727661
+          }
+        }
+      },
+      {
+        "id": "frame",
+        "essay_set": 6,
+        "gold_source_span": [
+          4474,
+          4516
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": false,
+            "original_top3": false,
+            "claim_top1": false,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": false,
+            "original_top3": false,
+            "claim_top1": false,
+            "claim_top3": true
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 1.2392480075359344,
+            "short_supported": 1.0063567459583282,
+            "longer_contradicted": 1.2301828861236572
+          },
+          "with_evidence": {
+            "equal_length_supported": 1.2392480075359344,
+            "short_supported": 1.0063567459583282,
+            "longer_contradicted": 1.2301828861236572
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  73
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      5835,
+                      6096
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00021611702686641365,
+                      "entailment": 0.001971909310668707,
+                      "neutral": 0.9978119134902954
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4429,
+                      4647
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00030530625372193754,
+                      "entailment": 0.0001397793967043981,
+                      "neutral": 0.9995549321174622
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4257,
+                      4551
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.005326525308191776,
+                      "entailment": 0.0031313025392591953,
+                      "neutral": 0.9915422201156616
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  74,
+                  159
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      3513,
+                      3668
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00048761177458800375,
+                      "entailment": 0.0005030902102589607,
+                      "neutral": 0.999009370803833
+                    }
+                  },
+                  {
+                    "source_span": [
+                      6800,
+                      7013
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0001970121666090563,
+                      "entailment": 0.0007976763299666345,
+                      "neutral": 0.9990053772926331
+                    }
+                  },
+                  {
+                    "source_span": [
+                      6717,
+                      6886
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0013942491495981812,
+                      "entailment": 0.07123254239559174,
+                      "neutral": 0.9273731708526611
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  73
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      5835,
+                      6096
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00021611702686641365,
+                      "entailment": 0.001971909310668707,
+                      "neutral": 0.9978119134902954
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4429,
+                      4647
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00030530625372193754,
+                      "entailment": 0.0001397793967043981,
+                      "neutral": 0.9995549321174622
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4257,
+                      4551
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.005326525308191776,
+                      "entailment": 0.0031313025392591953,
+                      "neutral": 0.9915422201156616
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  69
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      5835,
+                      6096
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0005344251403585076,
+                      "entailment": 0.0025297587271779776,
+                      "neutral": 0.9969358444213867
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4429,
+                      4647
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.8127906918525696,
+                      "entailment": 9.422909351997077e-05,
+                      "neutral": 0.18711504340171814
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4257,
+                      4551
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9990498423576355,
+                      "entailment": 8.085722220130265e-05,
+                      "neutral": 0.0008692971314303577
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  70,
+                  155
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      3513,
+                      3668
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00048761177458800375,
+                      "entailment": 0.0005030902102589607,
+                      "neutral": 0.999009370803833
+                    }
+                  },
+                  {
+                    "source_span": [
+                      6800,
+                      7013
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0001970121666090563,
+                      "entailment": 0.0007976763299666345,
+                      "neutral": 0.9990053772926331
+                    }
+                  },
+                  {
+                    "source_span": [
+                      6717,
+                      6886
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0013942491495981812,
+                      "entailment": 0.07123254239559174,
+                      "neutral": 0.9273731708526611
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          }
+        }
+      },
+      {
+        "id": "urban-flight",
+        "essay_set": 6,
+        "gold_source_span": [
+          7345,
+          7392
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 1.2318479120731354,
+            "short_supported": 1.7086055278778076,
+            "longer_contradicted": 1.055156409740448
+          },
+          "with_evidence": {
+            "equal_length_supported": 1.2318479120731354,
+            "short_supported": 1.7086055278778076,
+            "longer_contradicted": 0.6553463816642762
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  68
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      7255,
+                      7604
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0002477307862136513,
+                      "entailment": 0.9937267303466797,
+                      "neutral": 0.006025458220392466
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1521,
+                      1814
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9892075657844543,
+                      "entailment": 7.881942292442545e-05,
+                      "neutral": 0.01071359682828188
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4552,
+                      4647
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.29090604186058044,
+                      "entailment": 0.00025711042690090835,
+                      "neutral": 0.7088367938995361
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  69,
+                  158
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      3670,
+                      3769
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00570458872243762,
+                      "entailment": 0.0006036124541424215,
+                      "neutral": 0.9936918020248413
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1521,
+                      1814
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004180835094302893,
+                      "entailment": 0.0003965481591876596,
+                      "neutral": 0.9954225420951843
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1084,
+                      1394
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004460819065570831,
+                      "entailment": 0.0016931359423324466,
+                      "neutral": 0.9938459992408752
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  68
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      7255,
+                      7604
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0002477307862136513,
+                      "entailment": 0.9937267303466797,
+                      "neutral": 0.006025458220392466
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1521,
+                      1814
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9892075657844543,
+                      "entailment": 7.881942292442545e-05,
+                      "neutral": 0.01071359682828188
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4552,
+                      4647
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.29090604186058044,
+                      "entailment": 0.00025711042690090835,
+                      "neutral": 0.7088367938995361
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  63
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      7255,
+                      7604
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9995250701904297,
+                      "entailment": 0.0002868001174647361,
+                      "neutral": 0.00018808810273185372
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1521,
+                      1814
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9759185910224915,
+                      "entailment": 0.0011075265938416123,
+                      "neutral": 0.022973831743001938
+                    }
+                  },
+                  {
+                    "source_span": [
+                      4552,
+                      4647
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9924216866493225,
+                      "entailment": 6.555590516654775e-05,
+                      "neutral": 0.0075127617456018925
+                    }
+                  }
+                ],
+                "signal": 0.9995250701904297
+              },
+              {
+                "claim_span": [
+                  64,
+                  153
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      3670,
+                      3769
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00570458872243762,
+                      "entailment": 0.0006036124541424215,
+                      "neutral": 0.9936918020248413
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1521,
+                      1814
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004180835094302893,
+                      "entailment": 0.0003965481591876596,
+                      "neutral": 0.9954225420951843
+                    }
+                  },
+                  {
+                    "source_span": [
+                      1084,
+                      1394
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.004460819065570831,
+                      "entailment": 0.0016931359423324466,
+                      "neutral": 0.9938459992408752
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.9995250701904297
+          }
+        }
+      },
+      {
+        "id": "balloon-gas",
+        "essay_set": 6,
+        "gold_source_span": [
+          6411,
+          6439
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": false,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": false,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 1.631832480430603,
+            "short_supported": 1.2761554419994354,
+            "longer_contradicted": 1.574696660041809
+          },
+          "with_evidence": {
+            "equal_length_supported": 1.631832480430603,
+            "short_supported": 1.2761554419994354,
+            "longer_contradicted": 1.178553056716919
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  63
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      6120,
+                      6440
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.001631499850191176,
+                      "entailment": 0.9727476239204407,
+                      "neutral": 0.0256208386272192
+                    }
+                  },
+                  {
+                    "source_span": [
+                      6284,
+                      6715
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0015601516934111714,
+                      "entailment": 0.9902011752128601,
+                      "neutral": 0.008238725364208221
+                    }
+                  },
+                  {
+                    "source_span": [
+                      7605,
+                      7754
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0024318359792232513,
+                      "entailment": 0.0010459196055307984,
+                      "neutral": 0.9965223073959351
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  64,
+                  160
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      6441,
+                      6715
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0003949726524297148,
+                      "entailment": 0.008137247525155544,
+                      "neutral": 0.9914677143096924
+                    }
+                  },
+                  {
+                    "source_span": [
+                      6284,
+                      6715
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9725213050842285,
+                      "entailment": 0.0192597396671772,
+                      "neutral": 0.00821904931217432
+                    }
+                  },
+                  {
+                    "source_span": [
+                      7632,
+                      7965
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00021308028954081237,
+                      "entailment": 0.0005032283370383084,
+                      "neutral": 0.9992837309837341
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  63
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      6120,
+                      6440
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.001631499850191176,
+                      "entailment": 0.9727476239204407,
+                      "neutral": 0.0256208386272192
+                    }
+                  },
+                  {
+                    "source_span": [
+                      6284,
+                      6715
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0015601516934111714,
+                      "entailment": 0.9902011752128601,
+                      "neutral": 0.008238725364208221
+                    }
+                  },
+                  {
+                    "source_span": [
+                      7605,
+                      7754
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0024318359792232513,
+                      "entailment": 0.0010459196055307984,
+                      "neutral": 0.9965223073959351
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  63
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      6120,
+                      6440
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9903590083122253,
+                      "entailment": 0.0003764641296584159,
+                      "neutral": 0.009264523163437843
+                    }
+                  },
+                  {
+                    "source_span": [
+                      6284,
+                      6715
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9920477271080017,
+                      "entailment": 0.00024347800354007632,
+                      "neutral": 0.007708698511123657
+                    }
+                  },
+                  {
+                    "source_span": [
+                      7605,
+                      7754
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.003881059819832444,
+                      "entailment": 0.0008796188049018383,
+                      "neutral": 0.9952393770217896
+                    }
+                  }
+                ],
+                "signal": 0.9903590083122253
+              },
+              {
+                "claim_span": [
+                  64,
+                  160
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      6441,
+                      6715
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0003949726524297148,
+                      "entailment": 0.008137247525155544,
+                      "neutral": 0.9914677143096924
+                    }
+                  },
+                  {
+                    "source_span": [
+                      6284,
+                      6715
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9725213050842285,
+                      "entailment": 0.0192597396671772,
+                      "neutral": 0.00821904931217432
+                    }
+                  },
+                  {
+                    "source_span": [
+                      7632,
+                      7965
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.00021308028954081237,
+                      "entailment": 0.0005032283370383084,
+                      "neutral": 0.9992837309837341
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.9903590083122253
+          }
+        }
+      },
+      {
+        "id": "newspapers",
+        "essay_set": 6,
+        "gold_source_span": [
+          8297,
+          8327
+        ],
+        "retrieval": {
+          "equal_length_supported": {
+            "original_top1": true,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          },
+          "longer_contradicted": {
+            "original_top1": false,
+            "original_top3": true,
+            "claim_top1": true,
+            "claim_top3": true
+          }
+        },
+        "scores": {
+          "fixed_blend": {
+            "equal_length_supported": 0.8932805955410004,
+            "short_supported": 0.7773725986480713,
+            "longer_contradicted": 0.8793234825134277
+          },
+          "with_evidence": {
+            "equal_length_supported": 0.8932805955410004,
+            "short_supported": 0.7773725986480713,
+            "longer_contradicted": 0.5178583145141602
+          }
+        },
+        "evidence": {
+          "equal_length_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  55
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      7967,
+                      8328
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0019431363325566053,
+                      "entailment": 0.9756006002426147,
+                      "neutral": 0.022456249222159386
+                    }
+                  },
+                  {
+                    "source_span": [
+                      8147,
+                      8440
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.005193137563765049,
+                      "entailment": 0.9443181157112122,
+                      "neutral": 0.050488829612731934
+                    }
+                  },
+                  {
+                    "source_span": [
+                      8329,
+                      8692
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.02864605188369751,
+                      "entailment": 0.00023100939870346338,
+                      "neutral": 0.9711229801177979
+                    }
+                  }
+                ],
+                "signal": 0.0
+              },
+              {
+                "claim_span": [
+                  56,
+                  136
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      7967,
+                      8328
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0008418752695433795,
+                      "entailment": 0.0009102842304855585,
+                      "neutral": 0.9982478618621826
+                    }
+                  },
+                  {
+                    "source_span": [
+                      8147,
+                      8440
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0013856798177585006,
+                      "entailment": 0.002047901973128319,
+                      "neutral": 0.9965664148330688
+                    }
+                  },
+                  {
+                    "source_span": [
+                      3427,
+                      3668
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.001852689078077674,
+                      "entailment": 0.00019990274449810386,
+                      "neutral": 0.9979475140571594
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "short_supported": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  55
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      7967,
+                      8328
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0019431363325566053,
+                      "entailment": 0.9756006002426147,
+                      "neutral": 0.022456249222159386
+                    }
+                  },
+                  {
+                    "source_span": [
+                      8147,
+                      8440
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.005193137563765049,
+                      "entailment": 0.9443181157112122,
+                      "neutral": 0.050488829612731934
+                    }
+                  },
+                  {
+                    "source_span": [
+                      8329,
+                      8692
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.02864605188369751,
+                      "entailment": 0.00023100939870346338,
+                      "neutral": 0.9711229801177979
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.0
+          },
+          "longer_contradicted": {
+            "claims": [
+              {
+                "claim_span": [
+                  0,
+                  60
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      7967,
+                      8328
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.903662919998169,
+                      "entailment": 0.0010916675673797727,
+                      "neutral": 0.0952453687787056
+                    }
+                  },
+                  {
+                    "source_span": [
+                      8147,
+                      8440
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.9840721487998962,
+                      "entailment": 0.000985554652288556,
+                      "neutral": 0.014942346140742302
+                    }
+                  },
+                  {
+                    "source_span": [
+                      3029,
+                      3142
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.030211498960852623,
+                      "entailment": 0.00010235813533654436,
+                      "neutral": 0.9696862101554871
+                    }
+                  }
+                ],
+                "signal": 0.903662919998169
+              },
+              {
+                "claim_span": [
+                  61,
+                  141
+                ],
+                "evidence": [
+                  {
+                    "source_span": [
+                      7967,
+                      8328
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0008418752695433795,
+                      "entailment": 0.0009102842304855585,
+                      "neutral": 0.9982478618621826
+                    }
+                  },
+                  {
+                    "source_span": [
+                      8147,
+                      8440
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.0013856798177585006,
+                      "entailment": 0.002047901973128319,
+                      "neutral": 0.9965664148330688
+                    }
+                  },
+                  {
+                    "source_span": [
+                      3427,
+                      3668
+                    ],
+                    "probabilities": {
+                      "contradiction": 0.001852689078077674,
+                      "entailment": 0.00019990274449810386,
+                      "neutral": 0.9979475140571594
+                    }
+                  }
+                ],
+                "signal": 0.0
+              }
+            ],
+            "signal": 0.903662919998169
+          }
+        }
+      }
+    ]
+  },
+  "validation": {
+    "validation_essays": 1294,
+    "source_validation_essays": 708,
+    "flagged_by_prompt": {
+      "3": 53,
+      "4": 28,
+      "5": 23,
+      "6": 50
+    },
+    "metrics": {
+      "fixed_blend": {
+        "macro": {
+          "qwk": 0.7796754630344982,
+          "nmse": 0.014551192879537314,
+          "mae": 0.8984846624007725,
+          "prediction_length_corr": 0.8117584853555805,
+          "human_length_corr": 0.6896005107858814,
+          "residual_length_corr": -0.09409843963306135,
+          "length_matched_pair_accuracy": 0.8241406071146427,
+          "length_conflict_pair_accuracy": 0.7781266560099441
+        },
+        "sets": {
+          "1": {
+            "qwk": 0.8479087452471483,
+            "mse": 0.5672071900582186,
+            "mae": 0.6100906706258152,
+            "nmse": 0.005672071900582186,
+            "mean_prediction": 8.579731034763743,
+            "mean_actual": 8.5,
+            "prediction_length_corr": 0.8925250203155779,
+            "human_length_corr": 0.8378055160338362,
+            "residual_length_corr": -0.09754253495035337,
+            "length_matched_pair_accuracy": 0.8,
+            "length_conflict_pair_accuracy": 0.8,
+            "length_matched_pair_n": 75,
+            "length_conflict_pair_n": 20
+          },
+          "2": {
+            "qwk": 0.7432572614107884,
+            "mse": 0.2469891550547606,
+            "mae": 0.3965547442022297,
+            "nmse": 0.009879566202190423,
+            "mean_prediction": 3.369821216497156,
+            "mean_actual": 3.4055555555555554,
+            "prediction_length_corr": 0.80173824069613,
+            "human_length_corr": 0.6995211430886046,
+            "residual_length_corr": -0.11543935194139043,
+            "length_matched_pair_accuracy": 0.7168141592920354,
+            "length_conflict_pair_accuracy": 0.6875,
+            "length_matched_pair_n": 113,
+            "length_conflict_pair_n": 48
+          },
+          "3": {
+            "qwk": 0.7062097085238856,
+            "mse": 0.287593605961392,
+            "mae": 0.42241066668269245,
+            "nmse": 0.03195484510682133,
+            "mean_prediction": 1.7151920872545519,
+            "mean_actual": 1.7267441860465116,
+            "prediction_length_corr": 0.9134746203468788,
+            "human_length_corr": 0.7270873430348722,
+            "residual_length_corr": -0.16230638786074955,
+            "length_matched_pair_accuracy": 0.7777777777777778,
+            "length_conflict_pair_accuracy": 0.6578947368421053,
+            "length_matched_pair_n": 99,
+            "length_conflict_pair_n": 38
+          },
+          "4": {
+            "qwk": 0.8043986897519888,
+            "mse": 0.24571945122013084,
+            "mae": 0.4194844637531787,
+            "nmse": 0.027302161246681205,
+            "mean_prediction": 1.339291058247909,
+            "mean_actual": 1.3863636363636365,
+            "prediction_length_corr": 0.8364269757863907,
+            "human_length_corr": 0.7267396839044435,
+            "residual_length_corr": -0.1774524296894244,
+            "length_matched_pair_accuracy": 0.7734375,
+            "length_conflict_pair_accuracy": 0.7457627118644068,
+            "length_matched_pair_n": 128,
+            "length_conflict_pair_n": 59
+          },
+          "5": {
+            "qwk": 0.7954866008462623,
+            "mse": 0.2178914877523009,
+            "mae": 0.3743298086855147,
+            "nmse": 0.013618217984518807,
+            "mean_prediction": 2.271056329872873,
+            "mean_actual": 2.3,
+            "prediction_length_corr": 0.9195271738895813,
+            "human_length_corr": 0.8153157957521385,
+            "residual_length_corr": -0.11950919477253334,
+            "length_matched_pair_accuracy": 0.7,
+            "length_conflict_pair_accuracy": 0.5151515151515151,
+            "length_matched_pair_n": 110,
+            "length_conflict_pair_n": 33
+          },
+          "6": {
+            "qwk": 0.7475062344139651,
+            "mse": 0.30335086786017923,
+            "mae": 0.44790304203828174,
+            "nmse": 0.018959429241261202,
+            "mean_prediction": 2.7023227800925573,
+            "mean_actual": 2.7,
+            "prediction_length_corr": 0.7834255338661793,
+            "human_length_corr": 0.6950519806493595,
+            "residual_length_corr": -0.1756760544627203,
+            "length_matched_pair_accuracy": 0.8625954198473282,
+            "length_conflict_pair_accuracy": 0.8793103448275862,
+            "length_matched_pair_n": 131,
+            "length_conflict_pair_n": 58
+          },
+          "7": {
+            "qwk": 0.839220188332406,
+            "mse": 5.407453899989924,
+            "mae": 1.7988768925842566,
+            "nmse": 0.006008282111099915,
+            "mean_prediction": 15.632412581203075,
+            "mean_actual": 15.634615384615385,
+            "prediction_length_corr": 0.748458604942788,
+            "human_length_corr": 0.6318507711297159,
+            "residual_length_corr": 0.026595008591893322,
+            "length_matched_pair_accuracy": 0.9625,
+            "length_conflict_pair_accuracy": 0.9393939393939394,
+            "length_matched_pair_n": 80,
+            "length_conflict_pair_n": 33
+          },
+          "8": {
+            "qwk": 0.7534162757495411,
+            "mse": 10.853889275316392,
+            "mae": 2.7182270106342106,
+            "nmse": 0.003014969243143442,
+            "mean_prediction": 36.477782279253006,
+            "mean_actual": 35.666666666666664,
+            "prediction_length_corr": 0.598491713001118,
+            "human_length_corr": 0.38343185269408053,
+            "residual_length_corr": 0.06854342802078728,
+            "length_matched_pair_accuracy": 1,
+            "length_conflict_pair_accuracy": 1,
+            "length_matched_pair_n": 18,
+            "length_conflict_pair_n": 6
+          }
+        },
+        "source_macro": {
+          "qwk": 0.7634003083840255,
+          "nmse": 0.022958663394820635,
+          "mae": 0.4160319952899169,
+          "prediction_length_corr": 0.8632135759722575,
+          "human_length_corr": 0.7410487008352035,
+          "residual_length_corr": -0.1587360166963569,
+          "length_matched_pair_accuracy": 0.7784526744062765,
+          "length_conflict_pair_accuracy": 0.6995298271714033
+        }
+      },
+      "with_evidence": {
+        "macro": {
+          "qwk": 0.7601106021815957,
+          "nmse": 0.015831223265243582,
+          "mae": 0.9107050326207371,
+          "prediction_length_corr": 0.7979922708375973,
+          "human_length_corr": 0.6896005107858814,
+          "residual_length_corr": -0.11469902259402229,
+          "length_matched_pair_accuracy": 0.8008951666653019,
+          "length_conflict_pair_accuracy": 0.7564211283099226
+        },
+        "sets": {
+          "1": {
+            "qwk": 0.8479087452471483,
+            "mse": 0.5672071900582186,
+            "mae": 0.6100906706258152,
+            "nmse": 0.005672071900582186,
+            "mean_prediction": 8.579731034763743,
+            "mean_actual": 8.5,
+            "prediction_length_corr": 0.8925250203155779,
+            "human_length_corr": 0.8378055160338362,
+            "residual_length_corr": -0.09754253495035337,
+            "length_matched_pair_accuracy": 0.8,
+            "length_conflict_pair_accuracy": 0.8,
+            "length_matched_pair_n": 75,
+            "length_conflict_pair_n": 20
+          },
+          "2": {
+            "qwk": 0.7432572614107884,
+            "mse": 0.2469891550547606,
+            "mae": 0.3965547442022297,
+            "nmse": 0.009879566202190423,
+            "mean_prediction": 3.369821216497156,
+            "mean_actual": 3.4055555555555554,
+            "prediction_length_corr": 0.80173824069613,
+            "human_length_corr": 0.6995211430886046,
+            "residual_length_corr": -0.11543935194139043,
+            "length_matched_pair_accuracy": 0.7168141592920354,
+            "length_conflict_pair_accuracy": 0.6875,
+            "length_matched_pair_n": 113,
+            "length_conflict_pair_n": 48
+          },
+          "3": {
+            "qwk": 0.6492907801418439,
+            "mse": 0.3117668645877469,
+            "mae": 0.44664109316329625,
+            "nmse": 0.03464076273197188,
+            "mean_prediction": 1.6238314325206502,
+            "mean_actual": 1.7267441860465116,
+            "prediction_length_corr": 0.8822245702104686,
+            "human_length_corr": 0.7270873430348722,
+            "residual_length_corr": -0.2232838247402111,
+            "length_matched_pair_accuracy": 0.6868686868686869,
+            "length_conflict_pair_accuracy": 0.5526315789473685,
+            "length_matched_pair_n": 99,
+            "length_conflict_pair_n": 38
+          },
+          "4": {
+            "qwk": 0.7711944531988655,
+            "mse": 0.27127066238727926,
+            "mae": 0.43865511284887115,
+            "nmse": 0.030141184709697694,
+            "mean_prediction": 1.2927756264509465,
+            "mean_actual": 1.3863636363636365,
+            "prediction_length_corr": 0.8144586538523243,
+            "human_length_corr": 0.7267396839044435,
+            "residual_length_corr": -0.21866325799223799,
+            "length_matched_pair_accuracy": 0.75,
+            "length_conflict_pair_accuracy": 0.711864406779661,
+            "length_matched_pair_n": 128,
+            "length_conflict_pair_n": 59
+          },
+          "5": {
+            "qwk": 0.7759601706970128,
+            "mse": 0.2391591415349545,
+            "mae": 0.38929444207085506,
+            "nmse": 0.014947446345934656,
+            "mean_prediction": 2.2209423501624,
+            "mean_actual": 2.3,
+            "prediction_length_corr": 0.9045149588979478,
+            "human_length_corr": 0.8153157957521385,
+            "residual_length_corr": -0.1265590581297069,
+            "length_matched_pair_accuracy": 0.6818181818181818,
+            "length_conflict_pair_accuracy": 0.5151515151515151,
+            "length_matched_pair_n": 110,
+            "length_conflict_pair_n": 33
+          },
+          "6": {
+            "qwk": 0.7006369426751593,
+            "mse": 0.3575280460372553,
+            "mae": 0.48730029483636217,
+            "nmse": 0.022345502877328456,
+            "mean_prediction": 2.593593346476555,
+            "mean_actual": 2.7,
+            "prediction_length_corr": 0.7415264047844237,
+            "human_length_corr": 0.6950519806493595,
+            "residual_length_corr": -0.23124258961095914,
+            "length_matched_pair_accuracy": 0.8091603053435115,
+            "length_conflict_pair_accuracy": 0.8448275862068966,
+            "length_matched_pair_n": 131,
+            "length_conflict_pair_n": 58
+          },
+          "7": {
+            "qwk": 0.839220188332406,
+            "mse": 5.407453899989924,
+            "mae": 1.7988768925842566,
+            "nmse": 0.006008282111099915,
+            "mean_prediction": 15.632412581203075,
+            "mean_actual": 15.634615384615385,
+            "prediction_length_corr": 0.748458604942788,
+            "human_length_corr": 0.6318507711297159,
+            "residual_length_corr": 0.026595008591893322,
+            "length_matched_pair_accuracy": 0.9625,
+            "length_conflict_pair_accuracy": 0.9393939393939394,
+            "length_matched_pair_n": 80,
+            "length_conflict_pair_n": 33
+          },
+          "8": {
+            "qwk": 0.7534162757495411,
+            "mse": 10.853889275316392,
+            "mae": 2.7182270106342106,
+            "nmse": 0.003014969243143442,
+            "mean_prediction": 36.477782279253006,
+            "mean_actual": 35.666666666666664,
+            "prediction_length_corr": 0.598491713001118,
+            "human_length_corr": 0.38343185269408053,
+            "residual_length_corr": 0.06854342802078728,
+            "length_matched_pair_accuracy": 1,
+            "length_conflict_pair_accuracy": 1,
+            "length_matched_pair_n": 18,
+            "length_conflict_pair_n": 6
+          }
+        },
+        "source_macro": {
+          "qwk": 0.7242705866782204,
+          "nmse": 0.025518724166233173,
+          "mae": 0.44047273572984613,
+          "prediction_length_corr": 0.835681146936291,
+          "human_length_corr": 0.7410487008352035,
+          "residual_length_corr": -0.19993718261827878,
+          "length_matched_pair_accuracy": 0.731961793507595,
+          "length_conflict_pair_accuracy": 0.6561187717713604
+        }
+      }
+    }
+  }
+}

@@ -22,6 +22,12 @@
 <textarea id="essay" placeholder="Paste your essay here. Choose the assigned prompt first."></textarea>
 <div class="muted" id="wordCounter">0 words</div>
 <div class="buttons"><button id="analyze" type="button" disabled>Analyze essay</button><button id="sample" type="button" class="secondary">Try a sample</button><span id="status" class="muted" aria-live="polite"></span></div>
+<details id="rankerExperiment" class="note hidden">
+<summary>Source ranker experiment</summary>
+<p>Run the fitted ranker separately on this source-based response.</p>
+<button id="rankSource" type="button" class="secondary">Run experimental ranker</button>
+<p id="rankerResult" role="status"></p>
+</details>
 </section>
 <section class="card" id="scorePanel" aria-live="polite">
 <h2>2. Model assessment</h2>
@@ -48,6 +54,7 @@
 <script>
 const $=id=>document.getElementById(id);
 let prompts=[];
+let experimentEnabled=false;
 const fmt=x=>Number(x).toFixed(2);
 const signed=x=>(Number(x)>=0?"+":"")+fmt(x);
 const nice=x=>x.replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase());
@@ -75,7 +82,40 @@ $("spanCoverage").textContent="Analyzed "+data.span_count_analyzed+" of "+data.s
 $("promptSelect").addEventListener("change",promptInfo);$("essay").addEventListener("input",words);
 $("sample").addEventListener("click",()=>{if(!prompts.length)return;$("promptSelect").value="1";promptInfo();$("essay").value="Computers make information easier to access. Students can use educational resources to review difficult lessons, develop new skills and collaborate with classmates.\n\nHowever, constant notifications can interrupt concentration. Schools should teach students to use digital tools responsibly instead of banning technology completely.\n\nMy dog likes playing outside. She sleeps next to the sofa every evening.";words();});
 $("analyze").addEventListener("click",async()=>{const essay=$("essay").value;if(!essay.trim()){$("status").textContent="Please enter an essay.";$("status").className="error";return}const set=selection();if(!set)return;$("analyze").disabled=true;$("status").textContent="Scoring and reviewing passages…";$("status").className="loading";try{const res=await fetch("/api/review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({essay_set:set.essay_set,essay})});const data=await res.json();if(!res.ok)throw Error(data.error||"Request failed");render(data,essay);$("status").textContent="Review complete.";$("status").className="muted"}catch(e){$("status").textContent=e.message;$("status").className="error"}finally{$("analyze").disabled=false}});
-fetch("/api/prompts").then(r=>r.json()).then(data=>{prompts=data.prompts;$("promptSelect").replaceChildren();for(const p of prompts){const o=element("option","",p.essay_set+" — "+p.summary);o.value=p.essay_set;$("promptSelect").append(o)}promptInfo();$("analyze").disabled=false}).catch(()=>{$("status").textContent="Cannot load prompt metadata.";$("status").className="error"});
+fetch("/api/prompts").then(r=>r.json()).then(data=>{prompts=data.prompts;experimentEnabled=data.experimental_source_ranker;$("promptSelect").replaceChildren();for(const p of prompts){const o=element("option","",p.essay_set+" — "+p.summary);o.value=p.essay_set;$("promptSelect").append(o)}promptInfo();updateExperiment();$("analyze").disabled=false}).catch(()=>{$("status").textContent="Cannot load prompt metadata.";$("status").className="error"});
+function updateExperiment() {
+  $("rankerExperiment").classList.toggle("hidden", !experimentEnabled || !selection()?.source_required);
+  $("rankerResult").textContent = "";
+}
+$("promptSelect").addEventListener("change", updateExperiment);
+$("sample").addEventListener("click", updateExperiment);
+$("essay").addEventListener("input", () => { $("rankerResult").textContent = ""; });
+$("rankSource").addEventListener("click", async () => {
+  const essaySet = selection()?.essay_set;
+  const essay = $("essay").value.trim();
+  if (!essay) {
+    $("rankerResult").textContent = "Enter an essay to run the experiment.";
+    return;
+  }
+  $("rankSource").disabled = true;
+  $("rankerResult").textContent = "Running the experimental ranker.";
+  const matches = () => essaySet === selection()?.essay_set && essay === $("essay").value.trim();
+  try {
+    const response = await fetch("/api/experimental/source-rank", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({essay_set: essaySet, essay}),
+    });
+    if (!response.ok) throw new Error("The experiment could not finish.");
+    const result = await response.json();
+    if (matches()) $("rankerResult").textContent = "Experimental estimate " + fmt(result.score) + " / " +
+      result.rubric.max + " · Frozen blend " + fmt(result.blend_score) + " / " + result.rubric.max;
+  } catch (error) {
+    if (matches()) $("rankerResult").textContent = error.message;
+  } finally {
+    $("rankSource").disabled = false;
+  }
+});
 </script>
 </body>
 </html>

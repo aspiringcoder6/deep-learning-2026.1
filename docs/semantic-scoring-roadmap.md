@@ -97,14 +97,27 @@ Reports: `reports/semantic-baseline-v1/`, `reports/semantic-comparison-v1/` (com
 
 ### Review prototype and reproduction
 
-The original demo/API and model selection are unchanged. Start the opt-in detailed review interface (eight prompts, estimated trait scores, length diagnostics, highlighted score/trait perturbation attribution) from the repository root:
+Start Folio, the old-library themed interface for the experimental essay reviewer, from the repository root:
 
 ```powershell
 $env:PYTHONPATH = 'src'
 & 'D:/miniConda/python.exe' -B -m essay_scoring.experimental.semantic_review --port 8001
 ```
 
-Open `http://127.0.0.1:8001/`. The new UI defaults to `outputs/semantic-experiments/residual-seed42-v1`; to inspect the less length-sensitive candidate, pass `--runs-root outputs/semantic-experiments/residual-debiased-seed42-v2` (different port if both servers run). Experimental labels and limits are visible. The attribution API preserves character spans and reports deltas on omitted passages while keeping explicit length features fixed; it does not claim human-grade sentences or additive point totals. Source-dependent prompts explicitly warn that the source passage is not yet used in the scorer. No external services receive essay text.
+Open `http://127.0.0.1:8001/` to explore a sample report or review your own draft on one of the eight prompts. A review uses the original score range for that prompt and includes estimated trait scores and a repeated-wording check. Expand **How passages affect the score** to see selected omission tests. Choose a check or result to highlight its passage. To keep an essay and its report, select **Save to history** in the report or check the save option when submitting. Search history by title or essay text, filter by topic, and reopen a saved essay to revise it. History stays in the browser profile at this server address across page reloads and server restarts.
+
+The server defaults to `outputs/semantic-experiments/residual-seed42-v1`. Pass `--runs-root outputs/semantic-experiments/residual-debiased-seed42-v2` to use the length-controlled candidate. Open `http://127.0.0.1:8001/semantic-review.html` for the research view with raw model sensitivity and trait deltas. The experimental model uses the essay text for source-based prompts. Check factual details against the assigned reading.
+
+Select **Revise draft** from a report, submit the new version, and choose **Compare drafts** to see text edits and estimated score and trait changes on the same prompt. Saving both reports keeps the comparison available in History. Comparisons between unsaved drafts are available for the current session.
+
+For prompts 3–6, the writing desk opens the assigned reading, and the report shows excerpts with wording that overlaps the essay. Select an essay excerpt to find it in your response, or open the full reading to check the context. The local readings are loaded from `data/external/asap-plus-plus/context/normalized/sources`. Use `--source-dir` to select another folder with the four `Prompt-N.txt` files. When the local files are unavailable, Folio links to the original reading.
+
+The source ranker is available as a separate experiment in the research view. In the contextual environment, start a second server with the fitted artifact and open `http://127.0.0.1:8003/semantic-review.html`. Choose a source-based prompt, then select **Run experimental ranker**.
+
+```powershell
+$env:PYTHONPATH = 'src'
+python -m essay_scoring.experimental.semantic_review --port 8003 --experimental-source-ranker reports/source-ranker-v1/evaluation.json
+```
 
 Commands (use new output paths for reruns):
 

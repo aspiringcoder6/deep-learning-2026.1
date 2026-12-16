@@ -1,0 +1,175 @@
+{
+  "topic": 3,
+  "title": "A difficult shortcut",
+  "essay": "The setting makes the cyclist's shortcut much harder than the old men promised. At first the empty towns seem amusing, but the desert heat turns that emptiness into a problem. The rider uses up most of his water, and the abandoned buildings give him nowhere to refill his bottles.\n\nThe broken pump and the hills make things worse. The pump gives him hot, brackish water instead of relief. The road then rises into hills, so he has to work harder just as his supply of water is running low. Even the sign about the speed limit feels ironic when he is moving so slowly. These details make the middle of the ride feel isolated.\n\nThe fish camp changes the mood. The cyclist drinks from the bathroom sink, and ordinary running water feels like a reward. The setting affects his decisions as well as his body. By the end he has a reason to trust his map instead of taking another stranger's advice.",
+  "review": {
+    "essay_set": 3,
+    "prediction": {
+      "score": 2.7610872387886047,
+      "normalized_score": 0.9203624129295349,
+      "baseline_score": 2.7853580117225647,
+      "traits": {
+        "content": {
+          "score": 1.8354291915893555,
+          "min": 0,
+          "max": 3
+        },
+        "prompt_adherence": {
+          "score": 1.7974601984024048,
+          "min": 0,
+          "max": 3
+        },
+        "language": {
+          "score": 1.6891717314720154,
+          "min": 0,
+          "max": 3
+        },
+        "narrativity": {
+          "score": 1.805098056793213,
+          "min": 0,
+          "max": 3
+        }
+      },
+      "relevance_signal": 0.6330834627151489,
+      "adequacy_signal": null,
+      "signals_calibrated": false,
+      "source_passage_conditioned": false
+    },
+    "spans": [
+      {
+        "start": 282,
+        "end": 624,
+        "text": "The broken pump and the hills make things worse. The pump gives him hot, brackish water instead of relief. The road then rises into hills, so he has to work harder just as his supply of water is running low. Even the sign about the speed limit feels ironic when he is moving so slowly. These details make the middle of the ride feel isolated.",
+        "score_without_span": 2.4455081820487976,
+        "delta_raw": 0.31557905673980713,
+        "delta_normalized": 0.10519301891326904,
+        "trait_deltas": [
+          {
+            "trait": "content",
+            "delta_raw": 0.01660376787185669,
+            "delta_normalized": 0.0055345892906188965
+          },
+          {
+            "trait": "prompt_adherence",
+            "delta_raw": 0.01178508996963501,
+            "delta_normalized": 0.00392836332321167
+          },
+          {
+            "trait": "narrativity",
+            "delta_raw": -0.010030210018157959,
+            "delta_normalized": -0.0033434033393859863
+          },
+          {
+            "trait": "language",
+            "delta_raw": 0.003919780254364014,
+            "delta_normalized": 0.0013065934181213379
+          }
+        ],
+        "exact_repeated_span": false,
+        "model_sensitivity": "positive"
+      },
+      {
+        "start": 0,
+        "end": 280,
+        "text": "The setting makes the cyclist's shortcut much harder than the old men promised. At first the empty towns seem amusing, but the desert heat turns that emptiness into a problem. The rider uses up most of his water, and the abandoned buildings give him nowhere to refill his bottles.",
+        "score_without_span": 2.4818215370178223,
+        "delta_raw": 0.27926570177078247,
+        "delta_normalized": 0.09308856725692749,
+        "trait_deltas": [
+          {
+            "trait": "content",
+            "delta_raw": 0.022740840911865234,
+            "delta_normalized": 0.007580280303955078
+          },
+          {
+            "trait": "prompt_adherence",
+            "delta_raw": 0.018596291542053223,
+            "delta_normalized": 0.006198763847351074
+          },
+          {
+            "trait": "language",
+            "delta_raw": 0.007983505725860596,
+            "delta_normalized": 0.0026611685752868652
+          },
+          {
+            "trait": "narrativity",
+            "delta_raw": -0.0019825100898742676,
+            "delta_normalized": -0.0006608366966247559
+          }
+        ],
+        "exact_repeated_span": false,
+        "model_sensitivity": "positive"
+      },
+      {
+        "start": 626,
+        "end": 892,
+        "text": "The fish camp changes the mood. The cyclist drinks from the bathroom sink, and ordinary running water feels like a reward. The setting affects his decisions as well as his body. By the end he has a reason to trust his map instead of taking another stranger's advice.",
+        "score_without_span": 2.5280136466026306,
+        "delta_raw": 0.23307359218597412,
+        "delta_normalized": 0.07769119739532471,
+        "trait_deltas": [
+          {
+            "trait": "prompt_adherence",
+            "delta_raw": 0.010911762714385986,
+            "delta_normalized": 0.003637254238128662
+          },
+          {
+            "trait": "language",
+            "delta_raw": 0.009472489356994629,
+            "delta_normalized": 0.003157496452331543
+          },
+          {
+            "trait": "narrativity",
+            "delta_raw": -0.009047091007232666,
+            "delta_normalized": -0.0030156970024108887
+          },
+          {
+            "trait": "content",
+            "delta_raw": 0.0030217766761779785,
+            "delta_normalized": 0.0010072588920593262
+          }
+        ],
+        "exact_repeated_span": false,
+        "model_sensitivity": "positive"
+      }
+    ],
+    "status": "experimental_unvalidated_feedback",
+    "span_count_total": 3,
+    "span_count_analyzed": 3,
+    "span_limit": 30,
+    "input_diagnostics": {
+      "word_count": 162,
+      "unique_word_count": 107,
+      "length_z_from_train": 0.9570420563328527,
+      "source_required": true,
+      "source_passage_conditioned": false,
+      "truncated": false
+    },
+    "limitation": "Score sensitivity after omission with explicit length features held constant; not additive or human-validated strong/weak judgments. Context and visible chunk count still change.",
+    "rubric": {
+      "min": 0,
+      "max": 3
+    },
+    "model": "Trait-refined HAN (experimental)"
+  },
+  "notes": [
+    {
+      "start": 331,
+      "end": 388,
+      "title": "Keep this specific detail",
+      "detail": "The pump gives you a concrete example of how the setting limits the cyclist’s choices."
+    },
+    {
+      "start": 568,
+      "end": 624,
+      "title": "Explain what isolation changes",
+      "detail": "Connect the empty towns and steep road to the risk of running out of water."
+    },
+    {
+      "start": 749,
+      "end": 803,
+      "title": "Sharpen the closing connection",
+      "detail": "Name the decision here and explain how the contrast between the dry route and the fish camp led to it."
+    }
+  ]
+}

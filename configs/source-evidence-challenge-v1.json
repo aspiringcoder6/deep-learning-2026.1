@@ -1,0 +1,133 @@
+{
+  "scope": "Fresh authored source-fact pairs for ASAP-AES sets 3–6. Independent rubric grades are pending.",
+  "cases": [
+    {
+      "essay_set": 3,
+      "id": "pace",
+      "supported": "The cyclist was traveling twelve miles per hour.",
+      "contradicted": "The cyclist was traveling fifty-five miles per hour.",
+      "extension": "His pace mattered because the difficult ride was using up his limited water.",
+      "anchor": "I was doing a water-depleting 12 mph."
+    },
+    {
+      "essay_set": 3,
+      "id": "factory",
+      "supported": "The old juice factory was abandoned when he found it.",
+      "contradicted": "The old juice factory was operating when he found it.",
+      "extension": "The sight of the building briefly raised his hopes during the dry stretch of the ride.",
+      "anchor": "abandoned years earlier, by the looks of it"
+    },
+    {
+      "essay_set": 3,
+      "id": "water-at-camp",
+      "supported": "He finally drank water from the fish camp's sink.",
+      "contradicted": "He finally drank water from the fish camp's pond.",
+      "extension": "Finding somewhere to drink ended the cyclist's struggle with thirst.",
+      "anchor": "drank deeply from the sink"
+    },
+    {
+      "essay_set": 3,
+      "id": "snake",
+      "supported": "A large snake blocked most of the pavement.",
+      "contradicted": "A large snake stayed entirely off the pavement.",
+      "extension": "The cyclist was dehydrated and had to watch his balance along the route.",
+      "anchor": "blocked the majority of the pavement"
+    },
+    {
+      "essay_set": 4,
+      "id": "plant-resilience",
+      "supported": "Her mother says the hibiscus can survive the cold months.",
+      "contradicted": "Her mother says the hibiscus cannot survive the cold months.",
+      "extension": "The discussion about the plant helps explain why it matters in the ending.",
+      "anchor": "strong enough to make it through the cold months"
+    },
+    {
+      "essay_set": 4,
+      "id": "childhood-hedge",
+      "supported": "A hibiscus hedge surrounded Saeng's garden in childhood.",
+      "contradicted": "A hibiscus hedge surrounded Saeng's school in childhood.",
+      "extension": "The familiar plant connects her new surroundings to her childhood memories.",
+      "anchor": "had surrounded their garden"
+    },
+    {
+      "essay_set": 4,
+      "id": "planting",
+      "supported": "Saeng lowers the hibiscus into a hole in the garden.",
+      "contradicted": "Saeng raises the hibiscus from a hole in the garden.",
+      "extension": "Working with the plant connects this part of the story to her final promise.",
+      "anchor": "carefully lowered the “winter hibiscus” into it"
+    },
+    {
+      "essay_set": 4,
+      "id": "geese",
+      "supported": "The geese formed a V as they flew overhead.",
+      "contradicted": "The geese formed a circle as they flew overhead.",
+      "extension": "Seeing the birds helps Saeng recognize the seasonal patterns of her new home.",
+      "anchor": "their distinctive V"
+    },
+    {
+      "essay_set": 5,
+      "id": "kitchen",
+      "supported": "Both of the narrator's parents shared the cooking duties.",
+      "contradicted": "Only the narrator's mother handled all the cooking duties.",
+      "extension": "The kitchen scenes contribute to the memoir's warm picture of family life.",
+      "anchor": "My parents both shared cooking duties"
+    },
+    {
+      "essay_set": 5,
+      "id": "friend",
+      "supported": "Alegria lived above the narrator's family in the building.",
+      "contradicted": "Alegria lived below the narrator's family in the building.",
+      "extension": "The neighbors' regular presence makes the home feel welcoming and close-knit.",
+      "anchor": "Alegria (my babysitter and first friend), lived above us"
+    },
+    {
+      "essay_set": 5,
+      "id": "welcome",
+      "supported": "His parents often let people stay with them temporarily.",
+      "contradicted": "His parents never let people stay with them temporarily.",
+      "extension": "These details about the household show how the author presents his family's attitude toward other people.",
+      "anchor": "there was often someone staying with us temporarily"
+    },
+    {
+      "essay_set": 5,
+      "id": "grandparents",
+      "supported": "Sergio and Edelmira lived in the basement apartment.",
+      "contradicted": "Sergio and Edelmira lived in the upstairs apartment.",
+      "extension": "The way the author talks about neighbors helps create a warm feeling of extended family.",
+      "anchor": "my surrogate grandparents who lived in the basement apartment"
+    },
+    {
+      "essay_set": 6,
+      "id": "frame",
+      "supported": "The building's steel frame needed strengthening to support docking loads.",
+      "contradicted": "The building's steel frame needed weakening to support docking loads.",
+      "extension": "The force exerted by a tethered airship was an obstacle the designers had to address.",
+      "anchor": "would have to be modified and strengthened"
+    },
+    {
+      "essay_set": 6,
+      "id": "urban-flight",
+      "supported": "An existing law prohibited airships from flying too low over cities.",
+      "contradicted": "An existing law permitted airships to fly very low over cities.",
+      "extension": "The rules about approaching the building affected whether the docking plan could operate.",
+      "anchor": "an existing law against airships flying too low"
+    },
+    {
+      "essay_set": 6,
+      "id": "balloon-gas",
+      "supported": "Hydrogen raised safety concerns because it is highly flammable.",
+      "contradicted": "Hydrogen raised safety concerns because it is highly corrosive.",
+      "extension": "The risk was especially important because an accident could occur over a densely populated area.",
+      "anchor": "hydrogen is highly flammable"
+    },
+    {
+      "essay_set": 6,
+      "id": "newspapers",
+      "supported": "The newspapers were delivered on a rope from the blimp.",
+      "contradicted": "The newspapers were delivered on a gangplank from the blimp.",
+      "extension": "The publicity stunt showed the difficulty of using the mast for routine service.",
+      "anchor": "a rope dangling from the blimp"
+    }
+  ]
+}

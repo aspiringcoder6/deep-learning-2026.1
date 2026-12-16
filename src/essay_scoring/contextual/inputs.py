@@ -77,19 +77,23 @@ def input_spans(text,granularity="sentence"):
 
 class SourceRetriever:
     """Small deterministic, prompt-aware BM25-like retriever, with exact source offsets."""
-    def __init__(self,tokenizer,context,cfg):
+    def __init__(self,tokenizer,context,cfg,*,windows=None,prompt_weight=.5):
         self.windows=[];self.counts=[];self.df=Counter()
         if context["source_text"]:
-            self.windows,_,_=text_windows(tokenizer,context["source_text"],cfg.source_tokens,cfg.source_overlap)
+            if windows is None:
+                windows,_,_=text_windows(tokenizer,context["source_text"],cfg.source_tokens,cfg.source_overlap)
+            self.windows=windows
             for w in self.windows:
                 c=Counter(x for x in tokens(w["text"]) if x not in STOP)
                 self.counts.append(c);self.df.update(c.keys())
         self.avg=sum(sum(c.values()) for c in self.counts)/max(1,len(self.counts))
         self.prompt=set(tokens(context["prompt"]))-STOP
+        self.prompt_weight=prompt_weight
     def retrieve(self,text,k):
         if not self.windows:return []
         query=Counter({w:2. for w in set(tokens(text))-STOP})
-        for w in self.prompt:query[w]+=.5
+        if self.prompt_weight:
+            for w in self.prompt:query[w]+=self.prompt_weight
         scores=[]
         for i,c in enumerate(self.counts):
             size=sum(c.values());score=0.
