@@ -24,6 +24,7 @@ FOLIO_FILES = {
     "/folio-diff.js": ("folio-diff.js", "text/javascript; charset=utf-8"),
     "/folio-sample.json": ("folio-sample.json", "application/json; charset=utf-8"),
     "/folio-library.webp": ("folio-library.webp", "image/webp"),
+    "/folio-paper.webp": ("folio-paper.webp", "image/webp"),
 }
 MAX_REQUEST_BYTES=1_048_576
 

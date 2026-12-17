@@ -24,12 +24,17 @@ const reportLayout = byId("report-layout");
 const reportTabs = document.querySelector(".report-tabs");
 const saveButton = byId("save-review");
 const editButton = byId("edit-review");
+const topicShelf = byId("topic-shelf");
+const editor = document.querySelector(".editor");
+const scorePanel = document.querySelector(".score-panel");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let latestReport = null;
 let latestOrigin = null;
 let draftOrigin = null;
 let visibleReport = null;
 let screen = "home";
 let samplePromise;
+let bookLift;
 
 function element(tag, className, value) {
   const node = document.createElement(tag);
@@ -79,25 +84,77 @@ function initTopics() {
   for (const topic of topics) {
     promptChoice.add(new Option(topic.title, topic.id));
     byId("history-topic").add(new Option(topic.title, topic.id));
+    const link = element("a", "topic-book");
+    link.href = "#write/" + topic.id;
+    link.dataset.topic = topic.id;
+    link.setAttribute("aria-label", topic.title);
+    const volume = element("span", "book-volume");
+    const cover = element("span", "book-cover");
+    cover.append(element("span", "book-ornament"), element("strong", "book-title", topic.title),
+      element("span", "book-kind", topic.kind === "Source-based response" ? "Reading" : topic.kind));
+    cover.setAttribute("aria-hidden", "true");
+    const description = element("span", "sr-only", topic.kind + ". " + topic.summary);
+    description.id = "shelf-topic-" + topic.id;
+    link.setAttribute("aria-describedby", description.id);
+    volume.append(cover);
+    link.append(volume, description);
+    link.addEventListener("pointerenter", () => previewTopic(topic));
+    link.addEventListener("focus", () => previewTopic(topic));
+    link.addEventListener("click", openTopic);
+    topicShelf.append(link);
   }
   promptChoice.value = "3";
-  for (const id of [2, 3, 7]) {
-    const topic = topicFor(id);
-    const card = element("a", "topic-card");
-    card.href = "#write/" + id;
-    const spine = element("span", "book-spine");
-    spine.setAttribute("aria-hidden", "true");
-    const label = element("span");
-    label.append(element("span", "card-kind", topic.kind), element("strong", "", topic.title));
-    const arrow = element("span", "topic-arrow", "↗");
-    arrow.setAttribute("aria-hidden", "true");
-    card.append(spine, label, arrow);
-    byId("featured-topics").append(card);
-  }
   updateEditor();
+  previewTopic(topicFor(promptChoice.value));
 }
 
-function show(name, nav = name) {
+function previewTopic(topic) {
+  for (const book of topicShelf.children) book.toggleAttribute("data-preview", Number(book.dataset.topic) === topic.id);
+  byId("catalog-kind").textContent = topic.kind;
+  byId("catalog-title").textContent = topic.title;
+  byId("catalog-summary").textContent = topic.summary;
+  byId("catalog-range").textContent = "Rubric " + topic.min + "–" + topic.max;
+}
+
+async function openTopic(event) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey ||
+      event.altKey || reducedMotion.matches) return;
+  const link = event.currentTarget;
+  const volume = link.querySelector(".book-volume");
+  if (!volume.animate) return;
+  event.preventDefault();
+  bookLift?.cancel();
+  link.setAttribute("data-opening", "");
+  const origin = location.hash;
+  const lift = volume.animate([
+    { transform: getComputedStyle(volume).transform, opacity: 1 },
+    { transform: "translateY(-35px) rotateX(15deg) rotateY(-20deg) scale(1.08)", opacity: .17 },
+  ], { duration: 190, easing: "cubic-bezier(.22, .72, .29, 1)", fill: "forwards" });
+  bookLift = lift;
+  try {
+    await lift.finished;
+    if (location.hash === origin && bookLift === lift) {
+      history.pushState(null, "", link.hash);
+      route();
+    }
+  } catch { /* The user picked another book or navigated away. */ }
+  finally {
+    if (bookLift === lift) bookLift = null;
+    lift.cancel();
+    link.removeAttribute("data-opening");
+  }
+}
+
+function animateArrival(panel, animation) {
+  if (reducedMotion.matches) return;
+  panel.classList.remove(animation);
+  // Make repeated openings restart the CSS animation.
+  void panel.offsetWidth;
+  panel.classList.add(animation);
+}
+
+function show(name, nav = name, { focusTarget = byId("main"), scrollTop = true } = {}) {
+  const previous = screen;
   for (const section of document.querySelectorAll("[data-screen]")) {
     section.hidden = section.dataset.screen !== name;
   }
@@ -108,8 +165,10 @@ function show(name, nav = name) {
   screen = name;
   document.title = ({ home: "Essay practice", write: "Writing desk", report: "Essay review", history: "Essay history",
     compare: "Compare drafts" })[name] + " - Folio";
-  window.scrollTo(0, 0);
-  byId("main").focus({ preventScroll: true });
+  if (scrollTop) window.scrollTo(0, 0);
+  focusTarget.focus({ preventScroll: true });
+  if (previous !== name && name === "write") animateArrival(editor, "page-turn");
+  if (previous !== name && name === "report") animateArrival(scorePanel, "score-arrival");
 }
 
 function go(hash) {
@@ -578,6 +637,7 @@ async function openSample() {
 }
 
 function route() {
+  bookLift?.cancel();
   const [page, value, reference] = location.hash.slice(1).split("/");
   if (page === "write") {
     const topic = topicFor(value);
@@ -602,6 +662,12 @@ function route() {
       showHistory();
       status("history-status", "This saved review is unavailable in this browser.", "error");
     }
+  } else if (page === "shelf") {
+    const fromHome = screen === "home" && !byId("shelf").closest("[hidden]");
+    show("home", "home", { focusTarget: byId("shelf-title"), scrollTop: false });
+    byId("shelf").scrollIntoView({ block: "start", behavior: fromHome && !reducedMotion.matches ? "smooth" : "instant" });
+    const hovered = topicShelf.querySelector(".topic-book:hover");
+    previewTopic(topicFor(hovered?.dataset.topic || promptChoice.value));
   } else if (page === "history") {
     show("history");
     showHistory();
@@ -696,6 +762,19 @@ editButton.addEventListener("click", () => {
   byId("save-automatically").checked = false;
   status("editor-status");
   go("#write");
+});
+
+byId("new-draft").addEventListener("click", () => {
+  if ((titleInput.value || essayInput.value) &&
+      !window.confirm("Start a blank draft? The title and text on the writing desk will be cleared.")) return;
+  titleInput.value = "";
+  essayInput.value = "";
+  draftOrigin = null;
+  byId("save-automatically").checked = false;
+  status("editor-status");
+  updateEditor();
+  animateArrival(editor, "page-turn");
+  titleInput.focus();
 });
 
 saveButton.addEventListener("click", async () => {
